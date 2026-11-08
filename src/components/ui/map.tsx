@@ -1,6 +1,8 @@
 "use client";
 
-import MapLibreGL, { type PopupOptions, type MarkerOptions } from "maplibre-gl";
+import * as MapLibreGL from "maplibre-gl";
+import type { PopupOptions, MarkerOptions } from "maplibre-gl";
+import type * as GeoJSON from "geojson";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { useTheme } from "next-themes";
 import {
@@ -368,18 +370,21 @@ function MarkerPopup({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [map]);
 
-  if (popup.isOpen()) {
-    const prev = prevPopupOptions.current;
+  // Sync the imperative MapLibre object after commit, not during render.
+  useEffect(() => {
+    if (popup.isOpen()) {
+      const prev = prevPopupOptions.current;
 
-    if (prev.offset !== popupOptions.offset) {
-      popup.setOffset(popupOptions.offset ?? 16);
-    }
-    if (prev.maxWidth !== popupOptions.maxWidth && popupOptions.maxWidth) {
-      popup.setMaxWidth(popupOptions.maxWidth ?? "none");
-    }
+      if (prev.offset !== popupOptions.offset) {
+        popup.setOffset(popupOptions.offset ?? 16);
+      }
+      if (prev.maxWidth !== popupOptions.maxWidth && popupOptions.maxWidth) {
+        popup.setMaxWidth(popupOptions.maxWidth ?? "none");
+      }
 
-    prevPopupOptions.current = popupOptions;
-  }
+      prevPopupOptions.current = popupOptions;
+    }
+  });
 
   const handleClose = () => popup.remove();
 
@@ -456,18 +461,21 @@ function MarkerTooltip({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [map]);
 
-  if (tooltip.isOpen()) {
-    const prev = prevTooltipOptions.current;
+  // Sync the imperative MapLibre object after commit, not during render.
+  useEffect(() => {
+    if (tooltip.isOpen()) {
+      const prev = prevTooltipOptions.current;
 
-    if (prev.offset !== popupOptions.offset) {
-      tooltip.setOffset(popupOptions.offset ?? 16);
-    }
-    if (prev.maxWidth !== popupOptions.maxWidth && popupOptions.maxWidth) {
-      tooltip.setMaxWidth(popupOptions.maxWidth ?? "none");
-    }
+      if (prev.offset !== popupOptions.offset) {
+        tooltip.setOffset(popupOptions.offset ?? 16);
+      }
+      if (prev.maxWidth !== popupOptions.maxWidth && popupOptions.maxWidth) {
+        tooltip.setMaxWidth(popupOptions.maxWidth ?? "none");
+      }
 
-    prevTooltipOptions.current = popupOptions;
-  }
+      prevTooltipOptions.current = popupOptions;
+    }
+  });
 
   return createPortal(
     <div
@@ -785,24 +793,27 @@ function MapPopup({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [map]);
 
-  if (popup.isOpen()) {
-    const prev = popupOptionsRef.current;
+  // Sync the imperative MapLibre object after commit, not during render.
+  useEffect(() => {
+    if (popup.isOpen()) {
+      const prev = popupOptionsRef.current;
 
-    if (
-      popup.getLngLat().lng !== longitude ||
-      popup.getLngLat().lat !== latitude
-    ) {
-      popup.setLngLat([longitude, latitude]);
-    }
+      if (
+        popup.getLngLat().lng !== longitude ||
+        popup.getLngLat().lat !== latitude
+      ) {
+        popup.setLngLat([longitude, latitude]);
+      }
 
-    if (prev.offset !== popupOptions.offset) {
-      popup.setOffset(popupOptions.offset ?? 16);
+      if (prev.offset !== popupOptions.offset) {
+        popup.setOffset(popupOptions.offset ?? 16);
+      }
+      if (prev.maxWidth !== popupOptions.maxWidth && popupOptions.maxWidth) {
+        popup.setMaxWidth(popupOptions.maxWidth ?? "none");
+      }
+      popupOptionsRef.current = popupOptions;
     }
-    if (prev.maxWidth !== popupOptions.maxWidth && popupOptions.maxWidth) {
-      popup.setMaxWidth(popupOptions.maxWidth ?? "none");
-    }
-    popupOptionsRef.current = popupOptions;
-  }
+  });
 
   const handleClose = () => {
     popup.remove();

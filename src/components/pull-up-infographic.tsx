@@ -1,7 +1,9 @@
 "use client";
 
 import { useTheme } from "next-themes";
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
+
+const noopSubscribe = () => () => {};
 import {
   AreaChart,
   Area,
@@ -131,11 +133,8 @@ interface PullUpInfographicProps {
 
 export function PullUpInfographic({ forceDark = false }: PullUpInfographicProps) {
   const { resolvedTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  // false during SSR and hydration, true once on the client
+  const mounted = useSyncExternalStore(noopSubscribe, () => true, () => false);
 
   // Default to dark theme colors during SSR to avoid hydration mismatch
   const isDark = forceDark || !mounted || resolvedTheme === "dark";
