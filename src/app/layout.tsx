@@ -40,9 +40,6 @@ export const metadata: Metadata = {
     creator: "@pasha_barbashin",
     images: ["/og-image.png"],
   },
-  icons: {
-    icon: "/favicon.ico",
-  },
 };
 
 const jsonLd = {
