@@ -1,0 +1,98 @@
+/**
+ * Who Pasha is and what he made, in plain sentences. The homepage takes its links from here; search engines get it
+ * as structured data and AI agents as /llms.txt. /cv is left out on purpose: it is shared by link only.
+ */
+
+export const SITE = "https://barbash.in";
+export const NAME = "Pasha Barbashin";
+export const EMAIL = "pasha@barbash.in";
+/** Change it when the content changes. The sitemap and the structured data show it. */
+export const UPDATED = "2026-12-17";
+
+export const ABOUT =
+  "Pasha Barbashin does AI strategy at BCG X in London and builds health and productivity apps, including Sōka and Brim.";
+
+const store = (path: string) => `https://chromewebstore.google.com/detail/${path}`;
+const post = (id: string) => `https://www.linkedin.com/feed/update/urn:li:activity:${id}/`;
+
+export const PROFILES = {
+  linkedin: "https://www.linkedin.com/in/bassotov/",
+  x: "https://x.com/pasha_barbashin",
+  github: "https://github.com/bassotov",
+  youtube: "https://www.youtube.com/@pasha_barbashin",
+  telegram: "https://t.me/bassotov_blog",
+  spotify: "https://open.spotify.com/artist/1mkiGsuSOF25ft6cRMEktM",
+};
+
+export const WORK = {
+  xWizard: {
+    name: "X-Wizard",
+    href: post("7508099091944366080"),
+    about: "An AI agent for BCG X teams that pulls data and drafts spreadsheets, decks and emails.",
+  },
+  xTower: {
+    name: "X Tower",
+    href: post("7527073601527767041"),
+    about: "A platform that joins eight data sources at BCG X, so the team finds insights in one place.",
+  },
+};
+
+type Product = { name: string; href: string; about: string; category: string; system: string };
+
+export const PRODUCTS = {
+  soka: {
+    name: "Sōka",
+    href: "https://soka.health",
+    about: "Organises lab results from any lab and shows them as health trends.",
+    category: "HealthApplication",
+    system: "Web",
+  },
+  brim: {
+    name: "Brim",
+    href: "https://brimwater.app",
+    about: "An iPhone app that reminds you to drink water.",
+    category: "HealthApplication",
+    system: "iOS",
+  },
+  waterReminder: {
+    name: "Water Reminder",
+    href: store("water-reminder-app/enkkifoeojgicbebdcegjolkfmlddkae"),
+    about: "A Chrome extension that nudges you to drink water.",
+    category: "HealthApplication",
+    system: "Chrome",
+  },
+  twitterScreenshot: {
+    name: "Twitter Screenshot",
+    href: store("twitter-screenshot/ggddbhbgmlkapnmphojkeoeefdcglfna"),
+    about: "A Chrome extension that turns a tweet into an image.",
+    category: "MultimediaApplication",
+    system: "Chrome",
+  },
+  meetTranscript: {
+    name: "Google Meet Transcript",
+    href: store("google-meet-transcript/bhhiklmmeaocmkdckggfljkcpajcpegl"),
+    about: "A Chrome extension that transcribes Google Meet calls on your own device.",
+    category: "BusinessApplication",
+    system: "Chrome",
+  },
+} satisfies Record<string, Product>;
+
+export const NEWSLETTER = {
+  name: "Above Average",
+  href: "https://pasha.beehiiv.com/",
+  about: "A newsletter with personal stories and AI productivity tips.",
+};
+
+export const PAGES = {
+  home: { path: "/", title: "Pasha Barbashin: AI strategy at BCG X, maker of Sōka and Brim", about: ABOUT },
+  pullUps: {
+    path: "/pull-ups",
+    title: "My First 10 Pull-Ups: a year from zero, charted",
+    about: "How Pasha Barbashin went from zero pull-ups in January 2024 to ten in a row on 1 December: 979 reps in 85 sessions, month by month.",
+  },
+  wrapped: {
+    path: "/wrapped",
+    title: "2025 Wrapped",
+    about: "Pasha Barbashin’s 2025 in numbers: 280 GitHub contributions after starting to code in July, WHOOP records, X and LinkedIn, and three Spotify listeners.",
+  },
+};

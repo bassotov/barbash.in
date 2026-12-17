@@ -7,6 +7,7 @@ import { ArrowDownToLine, ChevronLeft } from "lucide-react";
 import { SEEN_COOKIE } from "@/components/cv/camera";
 import { CvText } from "@/components/cv/cv-text";
 import { Desk } from "@/components/cv/desk";
+import { NAME } from "@/content/profile";
 import { type Cv, CV_FILENAME, getCv } from "@/lib/cv";
 import { sans } from "@/lib/fonts";
 import { cn } from "@/lib/utils";
@@ -20,6 +21,15 @@ export const metadata: Metadata = {
   title: "CV",
   alternates: { canonical: "https://barbash.in/cv" },
   robots: { index: false, follow: false },
+  openGraph: {
+    type: "profile",
+    locale: "en_GB",
+    siteName: NAME,
+    url: "/cv",
+    title: `CV | ${NAME}`,
+    images: [{ url: "/og/cv.jpg", width: 1200, height: 630, alt: `The CV of ${NAME}, on a desk` }],
+  },
+  twitter: { card: "summary_large_image", title: `CV | ${NAME}`, images: ["/og/cv.jpg"] },
 };
 
 const serif = Tinos({ subsets: ["latin"], weight: ["400", "700"] });

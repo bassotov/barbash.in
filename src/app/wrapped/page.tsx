@@ -11,7 +11,10 @@ import x from "@/assets/wrapped/x.webp";
 import { MonthBars } from "@/components/fun/wrapped/month-bars";
 import { TuesdayLine } from "@/components/fun/wrapped/tuesday-line";
 import { YearHeatmap } from "@/components/fun/wrapped/year-heatmap";
+import { JsonLd } from "@/components/site/json-ld";
 import { SiteShell } from "@/components/site/site-shell";
+import { PAGES } from "@/content/profile";
+import { articleGraph, pageMetadata } from "@/lib/seo";
 import { body } from "@/content/wrapped-2025";
 import { THEME_COLOR } from "@/lib/theme";
 import { cn } from "@/lib/utils";
@@ -19,24 +22,7 @@ import css from "./wrapped.module.css";
 
 export const viewport: Viewport = { themeColor: THEME_COLOR, viewportFit: "cover" };
 
-export const metadata: Metadata = {
-  title: "2025 Wrapped",
-  description: "My 2025 in review — GitHub contributions, Spotify, WHOOP, Twitter, LinkedIn highlights.",
-  alternates: {
-    canonical: "https://barbash.in/wrapped",
-  },
-  openGraph: {
-    title: "2025 Wrapped | Pasha Barbashin",
-    description: "My 2025 in review — GitHub contributions, Spotify, WHOOP, Twitter, LinkedIn highlights.",
-    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Pasha Barbashin" }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "2025 Wrapped | Pasha Barbashin",
-    description: "My 2025 in review — GitHub contributions, Spotify, WHOOP, Twitter, LinkedIn highlights.",
-    images: ["/og-image.png"],
-  },
-};
+export const metadata: Metadata = pageMetadata(PAGES.wrapped, "wrapped", "2025 Wrapped by Pasha Barbashin");
 
 /** Order in the opening: lower numbers come into focus first. */
 const at = (i: number) => ({ "--i": i }) as CSSProperties;
@@ -84,6 +70,7 @@ function Part({ i, name, href, picture, lead, children }: PartProps) {
 export default function WrappedPage() {
   return (
     <SiteShell>
+      <JsonLd data={articleGraph(PAGES.wrapped, "wrapped")} />
       <main>
         <h1 className={cn(css.intro, css.focus)} style={at(0)}>
           In <b>2025</b> I started coding, launched three projects and had my music played in three countries.

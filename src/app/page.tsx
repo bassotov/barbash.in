@@ -1,4 +1,4 @@
-import type { Viewport } from "next";
+import type { Metadata, Viewport } from "next";
 import { getImageProps, type StaticImageData } from "next/image";
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
@@ -26,12 +26,17 @@ import xWizard from "@/assets/previews/x-wizard.webp";
 import { Opening } from "@/components/home/opening";
 import { OtherTools } from "@/components/home/other-tools";
 import { SayHi } from "@/components/home/say-hi";
+import { JsonLd } from "@/components/site/json-ld";
 import { SiteShell } from "@/components/site/site-shell";
+import { EMAIL, NEWSLETTER, PAGES, PRODUCTS, PROFILES, WORK } from "@/content/profile";
+import { homeGraph, pageMetadata } from "@/lib/seo";
 import { THEME_COLOR } from "@/lib/theme";
 import { cn } from "@/lib/utils";
 import css from "./home.module.css";
 
 export const viewport: Viewport = { themeColor: THEME_COLOR, viewportFit: "cover" };
+
+export const metadata: Metadata = pageMetadata(PAGES.home, "home", PAGES.home.title);
 
 type Row = {
   name: string;
@@ -54,18 +59,15 @@ type Row = {
   preview?: StaticImageData;
 };
 
-const SOKA = { href: "https://soka.health", icon: sokaLogo };
-const BRIM = { href: "https://brimwater.app", icon: brimLogo };
+const SOKA = { href: PRODUCTS.soka.href, icon: sokaLogo };
+const BRIM = { href: PRODUCTS.brim.href, icon: brimLogo };
 
 const links = [
-  { label: "Email", href: "mailto:pasha@barbash.in" },
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/bassotov/" },
-  { label: "X", href: "https://x.com/pasha_barbashin" },
-  { label: "GitHub", href: "https://github.com/bassotov" },
+  { label: "Email", href: `mailto:${EMAIL}` },
+  { label: "LinkedIn", href: PROFILES.linkedin },
+  { label: "X", href: PROFILES.x },
+  { label: "GitHub", href: PROFILES.github },
 ];
-
-const post = (id: string) => `https://www.linkedin.com/feed/update/urn:li:activity:${id}/`;
-const store = (path: string) => `https://chromewebstore.google.com/detail/${path}`;
 
 // User counts are the store's, rounded to ten (checked 2026-12-17).
 const groups: { title: string; rows: Row[]; extra?: ReactNode }[] = [
@@ -79,7 +81,7 @@ const groups: { title: string; rows: Row[]; extra?: ReactNode }[] = [
         fact: "2026",
         sub: true,
         preview: xWizard,
-        href: post("7508099091944366080"),
+        href: WORK.xWizard.href,
       },
       {
         name: "X Tower",
@@ -87,7 +89,7 @@ const groups: { title: string; rows: Row[]; extra?: ReactNode }[] = [
         fact: "2026",
         sub: true,
         preview: xTower,
-        href: post("7527073601527767041"),
+        href: WORK.xTower.href,
       },
       { name: "BCG", what: "Consultant", fact: "2018 – 2024" },
     ],
@@ -110,7 +112,7 @@ const groups: { title: string; rows: Row[]; extra?: ReactNode }[] = [
         rating: ["5.0", 7],
         users: 170,
         preview: waterReminder,
-        href: store("water-reminder-app/enkkifoeojgicbebdcegjolkfmlddkae"),
+        href: PRODUCTS.waterReminder.href,
         icon: waterReminderLogo,
       },
       {
@@ -119,7 +121,7 @@ const groups: { title: string; rows: Row[]; extra?: ReactNode }[] = [
         rating: ["4.8", 13],
         users: 400,
         preview: twitterScreenshot,
-        href: store("twitter-screenshot/ggddbhbgmlkapnmphojkeoeefdcglfna"),
+        href: PRODUCTS.twitterScreenshot.href,
         icon: twitterScreenshotLogo,
       },
       {
@@ -128,7 +130,7 @@ const groups: { title: string; rows: Row[]; extra?: ReactNode }[] = [
         rating: ["5.0", 2],
         users: 630,
         preview: meetTranscript,
-        href: store("google-meet-transcript/bhhiklmmeaocmkdckggfljkcpajcpegl"),
+        href: PRODUCTS.meetTranscript.href,
         icon: meetTranscriptLogo,
       },
     ],
@@ -144,7 +146,7 @@ const groups: { title: string; rows: Row[]; extra?: ReactNode }[] = [
         fact: "50 readers",
         preview: aboveAverage,
         icon: aboveAverageLogo,
-        href: "https://pasha.beehiiv.com/",
+        href: NEWSLETTER.href,
       },
     ],
   },
@@ -203,6 +205,7 @@ function Mark({ href, icon, children }: { href: string; icon: StaticImageData; c
 export default function Home() {
   return (
     <>
+      <JsonLd data={homeGraph} />
       <Opening />
       <SiteShell opening under={<SayHi />}>
         <main>
