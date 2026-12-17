@@ -146,6 +146,24 @@ button.row {
   cursor: pointer;
 }
 
+/* A rounded corner from the job above to what was made there. */
+.sub {
+  position: relative;
+  padding-left: 24px;
+}
+
+.sub::before {
+  content: "";
+  position: absolute;
+  top: 1px;
+  left: 4px;
+  width: 11px;
+  height: 14px;
+  border: solid color-mix(in srgb, var(--mid) 55%, transparent);
+  border-width: 0 0 1.5px 1.5px;
+  border-bottom-left-radius: 6px;
+}
+
 .text {
   display: flex;
   gap: 9px;
@@ -193,6 +211,32 @@ button.row {
 .fact {
   min-width: 88px;
   text-align: right;
+}
+
+.factLinks {
+  display: flex;
+  gap: 14px;
+}
+
+.factLinks a {
+  /* A bigger target. The negative margin keeps the row as it was. */
+  margin-block: -8px;
+  padding-block: 8px;
+  /* Grey like the facts above it. The underline alone says it is a link. */
+  text-decoration: underline color-mix(in srgb, currentColor 60%, transparent) 1.5px;
+  text-underline-offset: 5px;
+  transition:
+    color 0.15s,
+    text-decoration-color 0.15s;
+}
+
+.factLinks a:hover {
+  color: var(--ink);
+  text-decoration-color: var(--orange);
+}
+
+.narrow {
+  display: none;
 }
 
 .chevron {
@@ -373,16 +417,20 @@ button.row {
   }
   .group {
     grid-template-columns: minmax(0, 1fr);
-    padding-top: 18px;
+    padding-top: 22px;
   }
   .row {
-    gap: 12px;
-    min-height: 58px;
+    gap: 14px;
+    min-height: 68px;
+  }
+  /* One line of text and no icon. */
+  .row:not(:has(.what, .icon)) {
+    min-height: 52px;
   }
   .row .icon {
-    width: 28px;
-    height: 28px;
-    border-radius: 7px;
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
   }
   .text {
     flex-direction: column;
@@ -391,6 +439,25 @@ button.row {
   .text,
   .facts {
     line-height: 1.4;
+  }
+  .wide {
+    display: none;
+  }
+  .narrow {
+    display: inline;
+  }
+  .sub {
+    padding-left: 28px;
+  }
+  /* Turns in level with the name. */
+  .sub::before {
+    top: 2px;
+    width: 14px;
+    height: 20px;
+  }
+  /* The fact shares the second line with the description: same grey, same baseline. */
+  .row:has(.what) .facts {
+    padding-top: 1.4em;
   }
   /* No room for ratings next to two lines of text. */
   .rating {
@@ -414,6 +481,18 @@ button.row {
     --start: 1.85s;
     --veil: 0;
     animation-delay: calc(var(--start) + var(--i) * 90ms);
+  }
+}
+
+/* The smallest phones: just enough room to keep every row at two lines. */
+@media (max-width: 359px) {
+  .row {
+    gap: 9px;
+  }
+  .row .icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
   }
 }
 

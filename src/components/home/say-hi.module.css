@@ -46,14 +46,15 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) 400px;
   gap: 40px;
-  align-items: end;
+  align-items: start;
 }
 
+/* Three sizes in this room: headlines, text, and the email. Each headline has its action right under it. */
 .title {
-  font-size: 36px;
+  font-size: 32px;
   font-weight: 500;
-  line-height: 1.16;
-  letter-spacing: -0.03em;
+  line-height: 1.2;
+  letter-spacing: -0.028em;
   text-wrap: balance;
 }
 
@@ -99,17 +100,25 @@
   opacity: 0.55;
 }
 
-.letter {
-  font-size: 20.5px;
-  font-weight: 500;
-  line-height: 1.3;
-  letter-spacing: -0.016em;
-  text-wrap: balance;
+/* What the field is for, with an arrow up to it. */
+.about {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+  padding-left: 12px;
+  color: var(--room-mid);
 }
 
-.about {
-  margin-top: 2px;
-  color: var(--room-mid);
+.about svg {
+  flex: none;
+  width: 20px;
+  height: 24px;
+  margin-top: -3px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 /* Exactly the size of the subscribe field. */
@@ -117,7 +126,7 @@
   width: 400px;
   max-width: 100%;
   height: 47px;
-  margin-top: 16px;
+  margin-top: 26px;
   overflow: hidden;
   border-radius: 9px;
   /* The field's own page is light. Without this, browsers put a solid sheet behind it in dark. */
@@ -128,7 +137,7 @@
    from the width. */
 .mail {
   container-type: inline-size;
-  margin-top: 44px;
+  margin-top: 26px;
 }
 
 .mail a {
@@ -218,7 +227,6 @@
   outline-offset: 3px;
 }
 
-/* The newsletter title reaches under the ring here. */
 @media (min-width: 1024px) and (max-width: 1279px) {
   .postmark {
     width: 316px;
@@ -256,11 +264,23 @@
 }
 
 @media (max-width: 560px) {
+  .room {
+    font-size: clamp(15px, 4.25vw, 17px);
+  }
   .inner {
     padding: 138px 20px 20px;
   }
+  /* The same size as the intro at the top of the page. */
   .title {
-    font-size: 30px;
+    font-size: min(calc((100vw - 40px) * 0.0658), 27px);
+    line-height: 1.3;
+    letter-spacing: -0.022em;
+  }
+  .title > span {
+    display: block;
+  }
+  .mail {
+    margin-top: 44px;
   }
   .copy {
     min-height: 44px;

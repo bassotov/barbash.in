@@ -11,6 +11,8 @@ import soka from "@/assets/previews/soka.webp";
 import twitterScreenshot from "@/assets/previews/twitter-screenshot.webp";
 import waterReminder from "@/assets/previews/water-reminder.webp";
 import wrapped from "@/assets/previews/wrapped.webp";
+import xTower from "@/assets/previews/x-tower.webp";
+import xWizard from "@/assets/previews/x-wizard.webp";
 import { Opening } from "@/components/home/opening";
 import { OtherTools } from "@/components/home/other-tools";
 import { SayHi } from "@/components/home/say-hi";
@@ -23,11 +25,17 @@ export const viewport: Viewport = { themeColor: THEME_COLOR, viewportFit: "cover
 
 type Row = {
   name: string;
-  what: string;
+  what?: string;
+  /** Replaces `what` on phones when that is too long beside the fact. */
+  whatShort?: string;
   /** Left out, the row is plain text. */
   href?: string;
   /** Anything that is not a user count: dates, a kind of thing. */
   fact?: string;
+  /** Something made in the job above: indented, with a line down to it. */
+  sub?: boolean;
+  /** Links in place of a fact, one per year for example. Leave `href` out then: links cannot nest. */
+  links?: { label: string; href: string }[];
   /** Rounded users, shown as a number column. */
   users?: number;
   /** Chrome Web Store score and how many people gave it. */
@@ -46,6 +54,7 @@ const links = [
   { label: "GitHub", href: "https://github.com/bassotov" },
 ];
 
+const post = (id: string) => `https://www.linkedin.com/feed/update/urn:li:activity:${id}/`;
 const store = (path: string) => `https://chromewebstore.google.com/detail/${path}`;
 
 // User counts are the store's, rounded to ten (checked 2026-12-17).
@@ -54,6 +63,22 @@ const groups: { title: string; rows: Row[]; extra?: ReactNode }[] = [
     title: "Work",
     rows: [
       { name: "BCG X", what: "AI Strategy & Portfolio", fact: "2024 – Now" },
+      {
+        name: "X-Wizard",
+        what: "AI agent for the team",
+        fact: "2026",
+        sub: true,
+        preview: xWizard,
+        href: post("7508099091944366080"),
+      },
+      {
+        name: "X Tower",
+        what: "Insights in one place",
+        fact: "2026",
+        sub: true,
+        preview: xTower,
+        href: post("7527073601527767041"),
+      },
       { name: "BCG", what: "Consultant", fact: "2018 – 2024" },
     ],
   },
@@ -61,7 +86,14 @@ const groups: { title: string; rows: Row[]; extra?: ReactNode }[] = [
     title: "Products",
     rows: [
       { name: "Sōka", what: "Lab results as trends", users: 105, preview: soka, ...SOKA },
-      { name: "Brim", what: "Reminds you to drink water", users: 100, preview: brim, ...BRIM },
+      {
+        name: "Brim",
+        what: "Reminds you to drink water",
+        whatShort: "Reminds you to drink",
+        users: 100,
+        preview: brim,
+        ...BRIM,
+      },
       {
         name: "Water Reminder",
         what: "Water nudges in Chrome",
@@ -98,8 +130,10 @@ const groups: { title: string; rows: Row[]; extra?: ReactNode }[] = [
       {
         name: "Above Average",
         what: "Personal stories, AI productivity",
+        whatShort: "Personal stories",
         fact: "50 readers",
         preview: aboveAverage,
+        icon: "/icons/above-average-logo.png",
         href: "https://pasha.beehiiv.com/",
       },
     ],
@@ -107,8 +141,8 @@ const groups: { title: string; rows: Row[]; extra?: ReactNode }[] = [
   {
     title: "Fun",
     rows: [
-      { name: "My First 10 Pull-Ups", what: "Progress, charted", href: "/pull-ups", preview: pullUps },
-      { name: "2025 Wrapped", what: "The year in stats", href: "/wrapped", preview: wrapped },
+      { name: "My First 10 Pull-Ups", fact: "Charts and video", href: "/pull-ups", preview: pullUps },
+      { name: "Year Wrapped", links: [{ label: "2025", href: "/wrapped" }], preview: wrapped },
     ],
   },
 ];
@@ -185,11 +219,12 @@ export default function Home() {
                 <ul>
                   {group.rows.map((row) => (
                     <li key={row.name} className={css.item}>
-                      <Anchor href={row.href} className={css.row}>
+                      <Anchor href={row.href} className={cn(css.row, row.sub && css.sub)}>
                         {row.icon && <Icon src={row.icon} />}
                         <span className={css.text}>
                           <span className={css.name}>{row.name}</span>
-                          <span className={css.what}>{row.what}</span>
+                          {row.what && <span className={cn(css.what, row.whatShort && css.wide)}>{row.what}</span>}
+                          {row.whatShort && <span className={cn(css.what, css.narrow)}>{row.whatShort}</span>}
                         </span>
                         <span className={css.facts}>
                           {row.rating && (
@@ -209,6 +244,15 @@ export default function Home() {
                             </span>
                           )}
                           {row.fact && <span className={css.fact}>{row.fact}</span>}
+                          {row.links && (
+                            <span className={css.factLinks}>
+                              {row.links.map((link) => (
+                                <Anchor key={link.href} href={link.href}>
+                                  {link.label}
+                                </Anchor>
+                              ))}
+                            </span>
+                          )}
                         </span>
                       </Anchor>
                       {row.preview && (

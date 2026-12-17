@@ -37,11 +37,16 @@ export function SayHi() {
           </div>
 
           <div>
-            <h3 className={css.letter}>Subscribe to “Above{"\u00a0"}Average” newsletter</h3>
-            <p className={css.about}>Personal stories, AI productivity</p>
+            <h2 className={css.title}>Above Average newsletter</h2>
             <div className={css.form}>
               <NewsletterSubscribe />
             </div>
+            <p className={css.about}>
+              <svg viewBox="0 0 22 26" aria-hidden>
+                <path d="M20.5 23.6C12.2 23.4 7.6 17.4 7.9 3.2M2.4 8.9C4.6 7 6.5 5 7.9 2.6c1.7 2.2 3.6 3.9 6 5.5" />
+              </svg>
+              Put your email here to get personal stories and AI tips in your inbox.
+            </p>
           </div>
         </div>
 

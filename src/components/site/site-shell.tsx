@@ -6,7 +6,7 @@ import { BrowserBars } from "./browser-bars";
 import css from "./site-shell.module.css";
 
 type Props = {
-  /** Homepage only: writes the signature in and brings the page into focus. */
+  /** Homepage only: marks "home" as current, writes the signature in and brings the page into focus. */
   opening?: boolean;
   /** Sits under the page and is uncovered by scrolling on. */
   under?: ReactNode;
@@ -27,6 +27,9 @@ export function SiteShell({ opening, under, children }: Props) {
               Pasha Barbashin
             </Link>
             <nav className={css.nav} aria-label="Main">
+              <Link href="/" aria-current={opening ? "page" : undefined}>
+                home
+              </Link>
               <a href="https://pasha.beehiiv.com/" target="_blank" rel="noreferrer">
                 newsletter
               </a>

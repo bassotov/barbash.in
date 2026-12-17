@@ -75,7 +75,8 @@
   transition: color 0.15s;
 }
 
-.nav a:hover {
+.nav a:hover,
+.nav a[aria-current] {
   color: var(--ink);
 }
 
@@ -106,6 +107,8 @@
 
 @media (max-width: 560px) {
   .site {
+    /* 17px on most iPhones, back to 15px on the smallest, where rows would start to wrap. */
+    font-size: clamp(15px, 4.25vw, 17px);
     border-radius: 0 0 22px 22px;
   }
   .column {

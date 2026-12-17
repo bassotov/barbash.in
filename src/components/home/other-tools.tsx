@@ -38,7 +38,6 @@ export function OtherTools() {
         </span>
         <span className={css.text}>
           <span className={css.name}>Other tools</span>
-          <span className={css.what}>Workouts, decks, contacts</span>
         </span>
         <ChevronDown className={css.chevron} aria-hidden />
       </button>
