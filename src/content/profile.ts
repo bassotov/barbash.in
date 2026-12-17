@@ -97,7 +97,7 @@ export const PAGES = {
     path: NEWSLETTER.path,
     title: "Above Average, a newsletter by Pasha Barbashin",
     about:
-      "Above Average is Pasha Barbashin’s newsletter: building AI workflows at work, personal projects, the failures and the lessons. Every issue so far.",
+      "Above Average is Pasha Barbashin’s newsletter: building AI workflows at work, personal projects, failures, lessons and other people’s wins that inspired him. Every issue so far.",
   },
   wrapped: {
     path: "/wrapped",

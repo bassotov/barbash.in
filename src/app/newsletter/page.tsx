@@ -32,7 +32,7 @@ export default async function NewsletterPage() {
         {/* Pasha's own words. */}
         <h1 className={cn(css.intro, css.focus)} style={at(0)}>
           <b>Above Average</b> is a newsletter about my own journey: building AI workflows at work, personal projects,
-          failures and lessons. Sharing a story whenever I have one worth telling.
+          failures, lessons and other people’s wins that inspired me. Sharing a story whenever I have one worth telling.
         </h1>
         <p className={cn(css.actions, css.focus)} style={at(1)}>
           <a href="#subscribe">
