@@ -261,6 +261,13 @@
   pointer-events: none;
 }
 
+/* A first visit, before the text has come: no empty sheet. */
+@media screen {
+  .stage:not(:has(article)) :is(.world, .long) {
+    opacity: 0;
+  }
+}
+
 @media screen and (max-width: 759.98px) {
   .scene {
     --bar-top: calc(env(safe-area-inset-top, 0px) + 10px);

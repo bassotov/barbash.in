@@ -334,6 +334,16 @@ button.row {
       visibility 0.3s;
   }
 
+  /* While an element blurs, Safari draws its children only as far as its own box, so their shadow would be missing
+     until the blur ends. This empty box makes room: the shadow reaches 42px, and the blur spreads it a little more. */
+  .preview::before,
+  .tools::before {
+    content: "";
+    position: absolute;
+    inset: -52px;
+    pointer-events: none;
+  }
+
   .preview {
     pointer-events: none;
   }

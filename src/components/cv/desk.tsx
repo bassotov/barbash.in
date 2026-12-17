@@ -1,9 +1,9 @@
 "use client";
 
+import { clsx } from "clsx";
 import { Footprints, Glasses } from "lucide-react";
 import { type CSSProperties, type ReactNode, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import { scene } from "@/app/cv/scene";
-import { cn } from "@/lib/utils";
 import { createCamera, FIRST_PAINT_SCRIPT, PHONE } from "./camera";
 import css from "./desk.module.css";
 import { fitToSheet } from "./fit";
@@ -93,15 +93,21 @@ export function Desk({ bar, print, flow, sansClass }: Props) {
     fit();
     document.fonts.ready.then(fit);
     addEventListener("resize", fit);
-    return () => removeEventListener("resize", fit);
-  }, [print]);
+    // The text may come after the sheet.
+    const watcher = new MutationObserver(fit);
+    watcher.observe(sheet.current!, { childList: true });
+    return () => {
+      removeEventListener("resize", fit);
+      watcher.disconnect();
+    };
+  }, []);
 
   const Icon = wide ? Glasses : Footprints;
 
   return (
     <div className={css.scene} style={geometry}>
       <InlineScript html={FIRST_PAINT_SCRIPT} />
-      <header ref={header} className={cn(css.bar, sansClass)} data-lens={lens || undefined}>
+      <header ref={header} className={clsx(css.bar, sansClass)} data-lens={lens || undefined}>
         {bar}
       </header>
       {lens && <Lens />}
@@ -114,7 +120,15 @@ export function Desk({ bar, print, flow, sansClass }: Props) {
             </picture>
             <picture>
               <source media={PHONE} srcSet={NOTHING} />
-              <img ref={closeUp} className={css.close} style={closeRect} src={close.image.src} alt="" />
+              {/* Low, so it does not compete with the photo the opening waits for. */}
+              <img
+                ref={closeUp}
+                className={css.close}
+                style={closeRect}
+                src={close.image.src}
+                alt=""
+                fetchPriority="low"
+              />
             </picture>
             <div
               ref={sheet}
@@ -125,7 +139,9 @@ export function Desk({ bar, print, flow, sansClass }: Props) {
             >
               {print}
             </div>
-            <InlineScript html={`(${fitToSheet})(document.currentScript.previousElementSibling)`} />
+            <InlineScript
+              html={`{let s=document.currentScript.previousElementSibling,f=${fitToSheet};f(s);new MutationObserver(()=>f(s)).observe(s,{childList:true})}`}
+            />
             <button
               type="button"
               className={css.target}
@@ -148,7 +164,7 @@ export function Desk({ bar, print, flow, sansClass }: Props) {
           </div>
         </main>
       </div>
-      <button type="button" ref={pill} className={cn(css.pill, sansClass)} onClick={() => camera.current?.toggle()}>
+      <button type="button" ref={pill} className={clsx(css.pill, sansClass)} onClick={() => camera.current?.toggle()}>
         <Icon aria-hidden />
         {wide ? "Read the CV" : "Step back"}
       </button>

@@ -14,6 +14,10 @@ type Phase = "opening" | "landing" | "read" | "moving" | "wide";
 type Pose = { s: number; x: number; y: number };
 
 const SEEN_KEY = "cv-opening-seen";
+/** Tells the server to send the page with its text in one piece from now on. Why: app/cv/page.tsx. */
+export const SEEN_COOKIE = "cv-seen";
+/** Longer than Craft may take (lib/cv.ts), shorter than the timer in FIRST_PAINT_SCRIPT. */
+const TEXT_WAIT_MS = 4500;
 const PHOTO_WAIT_MS = 1500;
 const FADE_MS = 450;
 const BEAT_MS = 400;
@@ -79,6 +83,8 @@ export function createCamera({ world, sheet, long, photo, close, screen, bar, on
 
   // Zero where scrollbars float over the page, as on phones and most Macs.
   document.documentElement.style.setProperty("--scrollbar", `${screen.offsetWidth - screen.clientWidth}px`);
+
+  document.cookie = `${SEEN_COOKIE}=1; path=/cv; SameSite=Lax`;
 
   const setPhase = (next: Phase) => {
     phase = next;
@@ -178,6 +184,20 @@ export function createCamera({ world, sheet, long, photo, close, screen, bar, on
     if (left > SKIP_MS) running.forEach((animation) => animation.updatePlaybackRate(left / SKIP_MS));
   };
 
+  /** On a first visit the text comes a moment after the page. */
+  const printed = (paper: HTMLElement) =>
+    new Promise<void>((resolve) => {
+      const look = () => {
+        if (!paper.querySelector("article")) return;
+        watcher.disconnect();
+        resolve();
+      };
+      const watcher = new MutationObserver(look);
+      watcher.observe(paper, { childList: true });
+      signal.addEventListener("abort", () => watcher.disconnect());
+      look();
+    });
+
   const open = async () => {
     setPhase("opening");
     scrollTo(0, 0);
@@ -203,6 +223,8 @@ export function createCamera({ world, sheet, long, photo, close, screen, bar, on
         setTimeout(resolve, ms);
       });
 
+    await Promise.race([Promise.all([printed(sheet), printed(long)]), pause(TEXT_WAIT_MS)]);
+    if (signal.aborted) return;
     const ready = await Promise.race([
       photo.decode().then(
         () => true,

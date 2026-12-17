@@ -1,9 +1,9 @@
 "use client";
 
+import { clsx } from "clsx";
 import { Monitor, Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
 import { useId, useSyncExternalStore } from "react";
-import { cn } from "@/lib/utils";
 
 const themes = [
   { value: "light", label: "Light", Icon: Sun },
@@ -25,7 +25,7 @@ export function ThemeSwitcher({ className }: { className?: string }) {
   );
 
   return (
-    <div role="radiogroup" aria-label="Theme" className={cn("flex", className)}>
+    <div role="radiogroup" aria-label="Theme" className={clsx("flex", className)}>
       {themes.map(({ value, label, Icon }) => (
         <label
           key={value}

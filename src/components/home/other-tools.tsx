@@ -1,8 +1,8 @@
 "use client";
 
 import { ChevronDown, Puzzle } from "lucide-react";
+import { clsx } from "clsx";
 import { useId, useState } from "react";
-import { cn } from "@/lib/utils";
 import css from "@/app/home.module.css";
 
 const tools = [
@@ -33,7 +33,7 @@ export function OtherTools() {
         aria-controls={id}
         onClick={() => setOpen((value) => !value)}
       >
-        <span className={cn(css.icon, css.tile)} aria-hidden>
+        <span className={clsx(css.icon, css.tile)} aria-hidden>
           <Puzzle />
         </span>
         <span className={css.text}>
@@ -41,7 +41,7 @@ export function OtherTools() {
         </span>
         <ChevronDown className={css.chevron} aria-hidden />
       </button>
-      <div id={id} className={cn(css.tools, open && css.toolsOpen)}>
+      <div id={id} className={clsx(css.tools, open && css.toolsOpen)}>
         <ul>
           {tools.map((tool) => (
             <li key={tool.name}>

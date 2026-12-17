@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import Image, { type StaticImageData } from "next/image";
+import { getImageProps, type StaticImageData } from "next/image";
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import pullUps from "@/assets/previews/pull-ups.webp";
@@ -54,6 +54,8 @@ type PartProps = {
 
 function Part({ i, name, href, picture, lead, children }: PartProps) {
   const portrait = picture.height > picture.width;
+  // Why not <Image>, and why decoding is sync: Preview in app/page.tsx.
+  const { props: image } = getImageProps({ src: picture, alt: "", sizes: "280px" });
   return (
     <section className={cn(css.block, css.focus)} style={at(i)}>
       <div className={css.sharp}>
@@ -73,7 +75,7 @@ function Part({ i, name, href, picture, lead, children }: PartProps) {
       </div>
       {/* Decorative: the text says it all. Hidden on phones, where lazy loading also skips the download. */}
       <span className={cn(css.picture, portrait && css.portrait)} aria-hidden>
-        <Image src={picture} alt="" sizes="280px" />
+        <img {...image} alt="" decoding="sync" />
       </span>
     </section>
   );

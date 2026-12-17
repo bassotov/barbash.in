@@ -1,8 +1,18 @@
 import type { Viewport } from "next";
-import Image, { type StaticImageData } from "next/image";
+import { getImageProps, type StaticImageData } from "next/image";
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
-// Imported, not linked from public/, so a new screenshot gets a new URL and never shows a cached old one.
+// Imported, not linked from public/, so a new picture gets a new URL and never shows a cached old one.
+// The icons and the portrait are already the size and format they are shown in (128 and 256px webp), so they skip the
+// image optimizer: the first visitor after a deploy would wait for it.
+import aboveAverageLogo from "@/assets/icons/above-average-logo.webp";
+import bcgXLogo from "@/assets/icons/bcg-x.webp";
+import brimLogo from "@/assets/icons/brim.webp";
+import meetTranscriptLogo from "@/assets/icons/meet-transcript.webp";
+import sokaLogo from "@/assets/icons/soka.webp";
+import twitterScreenshotLogo from "@/assets/icons/twitter-screenshot.webp";
+import waterReminderLogo from "@/assets/icons/water-reminder.webp";
+import portrait from "@/assets/portrait.webp";
 import aboveAverage from "@/assets/previews/above-average.webp";
 import brim from "@/assets/previews/brim.webp";
 import meetTranscript from "@/assets/previews/meet-transcript.webp";
@@ -40,12 +50,12 @@ type Row = {
   users?: number;
   /** Chrome Web Store score and how many people gave it. */
   rating?: [score: string, count: number];
-  icon?: string;
+  icon?: StaticImageData;
   preview?: StaticImageData;
 };
 
-const SOKA = { href: "https://soka.health", icon: "/icons/soka.png" };
-const BRIM = { href: "https://brimwater.app", icon: "/icons/brim.png" };
+const SOKA = { href: "https://soka.health", icon: sokaLogo };
+const BRIM = { href: "https://brimwater.app", icon: brimLogo };
 
 const links = [
   { label: "Email", href: "mailto:pasha@barbash.in" },
@@ -101,7 +111,7 @@ const groups: { title: string; rows: Row[]; extra?: ReactNode }[] = [
         users: 170,
         preview: waterReminder,
         href: store("water-reminder-app/enkkifoeojgicbebdcegjolkfmlddkae"),
-        icon: "/icons/water-reminder.png",
+        icon: waterReminderLogo,
       },
       {
         name: "Twitter Screenshot",
@@ -110,7 +120,7 @@ const groups: { title: string; rows: Row[]; extra?: ReactNode }[] = [
         users: 400,
         preview: twitterScreenshot,
         href: store("twitter-screenshot/ggddbhbgmlkapnmphojkeoeefdcglfna"),
-        icon: "/icons/twitter-screenshot.png",
+        icon: twitterScreenshotLogo,
       },
       {
         name: "Meet Transcript",
@@ -119,7 +129,7 @@ const groups: { title: string; rows: Row[]; extra?: ReactNode }[] = [
         users: 630,
         preview: meetTranscript,
         href: store("google-meet-transcript/bhhiklmmeaocmkdckggfljkcpajcpegl"),
-        icon: "/icons/meet-transcript.png",
+        icon: meetTranscriptLogo,
       },
     ],
     extra: <OtherTools />,
@@ -133,7 +143,7 @@ const groups: { title: string; rows: Row[]; extra?: ReactNode }[] = [
         whatShort: "Personal stories",
         fact: "50 readers",
         preview: aboveAverage,
-        icon: "/icons/above-average-logo.png",
+        icon: aboveAverageLogo,
         href: "https://pasha.beehiiv.com/",
       },
     ],
@@ -165,9 +175,23 @@ function Anchor({ href, className, children }: { href?: string; className?: stri
   );
 }
 
-const Icon = ({ src }: { src: string }) => <Image src={src} alt="" width={56} height={56} className={css.icon} />;
+const Icon = ({ src }: { src: StaticImageData }) => (
+  <img src={src.src} alt="" width={56} height={56} loading="lazy" decoding="async" className={css.icon} />
+);
 
-function Mark({ href, icon, children }: { href: string; icon: string; children: ReactNode }) {
+/** Decorative: hidden on phones, where lazy loading also skips the download. */
+function Preview({ src }: { src: StaticImageData }) {
+  // Not <Image>, which would send its code to the browser for nothing.
+  const { props } = getImageProps({ src, alt: "", width: 280, height: 175 });
+  return (
+    <span className={css.preview} aria-hidden>
+      {/* Decoded together with the rest of the frame, or the first hover would show the shadow around an empty box. */}
+      <img {...props} alt="" decoding="sync" />
+    </span>
+  );
+}
+
+function Mark({ href, icon, children }: { href: string; icon: StaticImageData; children: ReactNode }) {
   return (
     <Anchor href={href} className={css.mark}>
       <Icon src={icon} />
@@ -182,19 +206,19 @@ export default function Home() {
       <Opening />
       <SiteShell opening under={<SayHi />}>
         <main>
-          <Image
-            src="/pic.jpg"
+          <img
+            src={portrait.src}
             alt="Pasha Barbashin"
             width={128}
             height={128}
-            priority
+            fetchPriority="high"
             className={cn(css.pic, css.focus)}
             style={at(0)}
           />
           <h1 className={cn(css.intro, css.focus)} style={at(1)}>
             <span>
               Hey, I’m <b>Pasha</b>. I do AI strategy at{" "}
-              <Mark href="https://www.bcg.com/x" icon="/icons/bcg-x.png">
+              <Mark href="https://www.bcg.com/x" icon={bcgXLogo}>
                 BCG X
               </Mark>{" "}
               in London.
@@ -255,12 +279,7 @@ export default function Home() {
                           )}
                         </span>
                       </Anchor>
-                      {row.preview && (
-                        // Decorative: hidden on phones, where lazy loading also skips the download.
-                        <span className={css.preview} aria-hidden>
-                          <Image src={row.preview} alt="" width={280} height={175} />
-                        </span>
-                      )}
+                      {row.preview && <Preview src={row.preview} />}
                     </li>
                   ))}
                   {group.extra}

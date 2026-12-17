@@ -62,6 +62,13 @@
       visibility 0.3s;
   }
 
+  /* Room for the shadow while the blur runs. Why: home.module.css, .preview::before. */
+  .picture::before {
+    content: "";
+    position: absolute;
+    inset: -52px;
+  }
+
   .portrait {
     width: 200px;
   }

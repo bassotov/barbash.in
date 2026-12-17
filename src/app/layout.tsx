@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Script from "next/script";
 import { ThemeProvider } from "@/components/theme-provider";
 import { sans } from "@/lib/fonts";
 import "./globals.css";
@@ -79,8 +78,6 @@ export default function RootLayout({
         >
           {children}
         </ThemeProvider>
-        <Script src="https://subscribe-forms.beehiiv.com/embed.js" strategy="lazyOnload" />
-        <Script src="https://subscribe-forms.beehiiv.com/attribution.js" strategy="lazyOnload" />
         <Analytics/>
       </body>
     </html>
