@@ -242,6 +242,13 @@
   color: var(--mid);
 }
 
+/* Room above the pinned footer, so the end of an issue is still sharp when it reaches the middle of the window. */
+@media (min-width: 768px) and (min-height: 680px) {
+  .all {
+    margin-bottom: 48px;
+  }
+}
+
 .all a {
   font-weight: 500;
   color: var(--ink);
