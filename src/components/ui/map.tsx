@@ -24,6 +24,9 @@ import { X, Minus, Plus, Locate, Maximize, Loader2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import React from "react";
 
+// maplibre-gl 6 ships its worker as a separate file, so the bundler has to be told to emit it.
+MapLibreGL.setWorkerUrl(new URL("maplibre-gl/dist/maplibre-gl-worker.mjs", import.meta.url).toString());
+
 type MapContextValue = {
   map: MapLibreGL.Map | null;
   isLoaded: boolean;

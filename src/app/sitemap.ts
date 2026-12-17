@@ -20,11 +20,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "yearly",
       priority: 0.7,
     },
-    {
-      url: "https://barbash.in/hampstead",
-      lastModified: new Date("2026-03-01"),
-      changeFrequency: "monthly",
-      priority: 0.7,
-    },
   ];
 }
