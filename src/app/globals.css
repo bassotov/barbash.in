@@ -2,6 +2,13 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* How far a row in a list has fallen out of focus, 0 to 1. Registered so it can be animated: see .row in home.module.css. */
+@property --soft {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
 /* The site's own colours. Everything below (shadcn, charts) is derived from these, so a theme is one block. */
 :root {
   color-scheme: light;

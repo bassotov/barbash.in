@@ -139,7 +139,22 @@
   /* Coming back into focus is the slow half. The delay also bridges the gaps between groups. */
   transition:
     opacity 0.8s cubic-bezier(0.3, 0, 0.2, 1) 0.12s,
-    filter 0.8s cubic-bezier(0.3, 0, 0.2, 1) 0.12s;
+    --soft 0.8s cubic-bezier(0.3, 0, 0.2, 1) 0.12s;
+}
+
+/* Out of focus without a filter: the letters fade out as a blurred copy of them, their shadow, fades in. Only colours
+   change, so every browser draws it smoothly. A filter blur this small moves in visible steps in Safari, and there a
+   blurred row also left a magenta line where it met its hidden picture. */
+.row,
+.row * {
+  -webkit-text-fill-color: color-mix(in srgb, currentColor calc(100% - var(--soft) * 100%), transparent);
+  text-shadow: 0 0 3px color-mix(in srgb, currentColor calc(var(--soft) * 100%), transparent);
+}
+
+/* Icons, stars and the corner line cannot take the soft copy, so they fade a little further instead. */
+.row :is(img, svg),
+.sub::before {
+  opacity: calc(1 - var(--soft) * 0.4);
 }
 
 button.row {
@@ -255,19 +270,26 @@ button.row {
 @media (hover: hover) {
   .ledger:has(.item:hover) .item:not(:hover) .row {
     opacity: 0.45;
-    filter: blur(1.5px);
+    --soft: 1;
     transition-duration: 0.6s;
     transition-delay: 0.05s;
   }
+  /* A row comes into focus only once the pointer rests on it, so the rows it crosses on the way stay still. */
   .item:hover .row {
     transition-duration: 0.45s;
-    transition-delay: 0s;
+    transition-delay: 0.08s;
+  }
+  /* The space above a group belongs to the row below it, so crossing it never leaves the list without a row in focus. */
+  .group + .group .item:first-child::before {
+    content: "";
+    position: absolute;
+    inset: -18px 0 100%;
   }
 }
 
 .ledger:has(:focus-visible) .item:not(:has(:focus-visible)) .row {
   opacity: 0.45;
-  filter: blur(1.5px);
+  --soft: 1;
 }
 
 .preview {
@@ -380,7 +402,7 @@ button.row {
     opacity: 1;
     filter: blur(0);
     transition-duration: 0.55s;
-    transition-delay: 0.06s;
+    transition-delay: 0.08s;
     transition-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
   }
 }
@@ -514,7 +536,9 @@ button.row {
   .focus {
     animation: none;
   }
-  .row,
+  .row {
+    --soft: 0 !important;
+  }
   .preview,
   .tools {
     filter: none !important;
