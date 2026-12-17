@@ -58,20 +58,14 @@
   grid-template-columns: 104px minmax(0, 1fr);
   padding: 14px 0;
   border-bottom: 1px solid var(--line);
-  transition:
-    opacity 0.8s cubic-bezier(0.3, 0, 0.2, 1) 0.12s,
-    --soft 0.8s cubic-bezier(0.3, 0, 0.2, 1) 0.12s;
-}
-
-/* Out of focus the homepage's way, with a soft copy of the letters instead of a filter. Why: home.module.css, .row. */
-.row,
-.row * {
-  -webkit-text-fill-color: color-mix(in srgb, currentColor calc(100% - var(--soft) * 100%), transparent);
-  text-shadow: 0 0 3px color-mix(in srgb, currentColor calc(var(--soft) * 100%), transparent);
+  /* Out of focus, colours move toward the paper: no opacity and no filter, so no browser has a reason to move the text.
+     Why: home.module.css, .row. Leaving the list waits 0.1s, so crossing a gap never flashes. */
+  color: color-mix(in oklab, var(--ink) calc(100% - var(--soft) * 72%), var(--paper));
+  transition: --soft 0.22s cubic-bezier(0.3, 0, 0.2, 1) 0.1s;
 }
 
 .row time {
-  color: var(--mid);
+  color: color-mix(in oklab, var(--mid) calc(100% - var(--soft) * 62%), var(--paper));
   font-variant-numeric: tabular-nums;
 }
 
@@ -83,27 +77,25 @@
 
 .subtitle {
   display: block;
-  color: var(--mid);
+  color: color-mix(in oklab, var(--mid) calc(100% - var(--soft) * 62%), var(--paper));
   text-wrap: pretty;
 }
 
-/* Rack focus, as on the homepage: the issue you point at stays sharp, its picture comes into focus beside it. */
+/* The issue you point at stays as it is, its picture grows in beside it, the rest fade toward the paper, quickly. */
 @media (hover: hover) {
   .issues:has(.issue:hover) .issue:not(:hover) .row {
-    opacity: 0.45;
     --soft: 1;
-    transition-duration: 0.6s;
-    transition-delay: 0.05s;
+    transition-duration: 0.14s;
+    transition-delay: 0s;
   }
   /* An issue comes into focus only once the pointer rests on it, so the ones it crosses on the way stay still. */
   .issue:hover .row {
-    transition-duration: 0.45s;
-    transition-delay: 0.08s;
+    transition-duration: 0.12s;
+    transition-delay: 0.04s;
   }
 }
 
 .issues:has(:focus-visible) .issue:not(:has(:focus-visible)) .row {
-  opacity: 0.45;
   --soft: 1;
 }
 
@@ -125,6 +117,8 @@
     translate: 0 -50%;
     scale: 0.96;
     transform-origin: left center;
+    /* A layer for good, so Safari never creates one as it starts to animate and drops it as it ends. */
+    will-change: opacity, scale;
     pointer-events: none;
     transition:
       opacity 0.3s,

@@ -121,19 +121,27 @@
   grid-template-columns: 104px minmax(0, 1fr);
   line-height: 30px;
   cursor: default;
-  transition:
-    opacity 0.45s cubic-bezier(0.3, 0, 0.2, 1),
-    filter 0.45s cubic-bezier(0.3, 0, 0.2, 1);
+  /* Out of focus the newsletter's way: colours move toward the paper, quickly. No opacity and no filter, so no browser
+     has a reason to move the text. Coming back waits 0.1s, so moving between dates never flashes. */
+  color: color-mix(in oklab, var(--ink) calc(100% - var(--soft) * 72%), var(--paper));
+  transition: --soft 0.22s cubic-bezier(0.3, 0, 0.2, 1) 0.1s;
+}
+
+/* The date you point at comes into focus only once the pointer rests on it. */
+.dates li:hover {
+  transition-duration: 0.12s;
+  transition-delay: 0.04s;
 }
 
 .dates span {
-  color: var(--mid);
+  color: color-mix(in oklab, var(--mid) calc(100% - var(--soft) * 62%), var(--paper));
   font-variant-numeric: tabular-nums;
 }
 
-.behind {
-  opacity: 0.45;
-  filter: blur(1.5px);
+.dates .behind {
+  --soft: 1;
+  transition-duration: 0.14s;
+  transition-delay: 0s;
 }
 
 .text {
@@ -186,8 +194,5 @@
   .month,
   .dates li {
     transition: none;
-  }
-  .behind {
-    filter: none;
   }
 }
