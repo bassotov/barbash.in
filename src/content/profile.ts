@@ -79,7 +79,10 @@ export const PRODUCTS = {
 
 export const NEWSLETTER = {
   name: "Above Average",
-  href: "https://pasha.beehiiv.com/",
+  path: "/newsletter",
+  href: `${SITE}/newsletter`,
+  /** Where it is written and sent. The issues are also there, but this site is their home. */
+  beehiiv: "https://pasha.beehiiv.com/",
   about: "A newsletter with personal stories and AI productivity tips.",
 };
 
@@ -89,6 +92,12 @@ export const PAGES = {
     path: "/pull-ups",
     title: "My First 10 Pull-Ups: a year from zero, charted",
     about: "How Pasha Barbashin went from zero pull-ups in January 2024 to ten in a row on 1 December: 979 reps in 85 sessions, month by month.",
+  },
+  newsletter: {
+    path: NEWSLETTER.path,
+    title: "Above Average, a newsletter by Pasha Barbashin",
+    about:
+      "Above Average is Pasha Barbashin’s newsletter: building AI workflows at work, personal projects, the failures and the lessons. Every issue so far.",
   },
   wrapped: {
     path: "/wrapped",

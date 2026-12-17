@@ -1,3 +1,12 @@
+.frame {
+  position: relative;
+}
+
+.end {
+  position: absolute;
+  bottom: 0;
+}
+
 .site {
   position: relative;
   z-index: 1;

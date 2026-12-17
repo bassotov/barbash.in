@@ -146,7 +146,7 @@ const groups: { title: string; rows: Row[]; extra?: ReactNode }[] = [
         fact: "50 readers",
         preview: aboveAverage,
         icon: aboveAverageLogo,
-        href: NEWSLETTER.href,
+        href: NEWSLETTER.path,
       },
     ],
   },

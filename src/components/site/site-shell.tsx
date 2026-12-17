@@ -8,15 +8,17 @@ import css from "./site-shell.module.css";
 type Props = {
   /** Homepage only: marks "home" as current, writes the signature in and brings the page into focus. */
   opening?: boolean;
+  /** The newsletter's pages: the library is the link's own page, an issue is inside it. */
+  newsletter?: "page" | "issue";
   /** Sits under the page and is uncovered by scrolling on. */
   under?: ReactNode;
   children: ReactNode;
 };
 
 /** The frame every page except /cv shares: paper background, signature, nav. Colours: globals.css. */
-export function SiteShell({ opening, under, children }: Props) {
+export function SiteShell({ opening, newsletter, under, children }: Props) {
   return (
-    <div id="top">
+    <div id="top" className={css.frame}>
       <BrowserBars />
       {/* Safari colours its bars and the overscroll area from these, not from the wrapper. */}
       <style>{`:root,body{background-color:var(--paper)}:root{overscroll-behavior-y:none;scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}}`}</style>
@@ -30,15 +32,17 @@ export function SiteShell({ opening, under, children }: Props) {
               <Link href="/" aria-current={opening ? "page" : undefined}>
                 home
               </Link>
-              <a href="https://pasha.beehiiv.com/" target="_blank" rel="noreferrer">
+              <Link href="/newsletter" aria-current={newsletter === "page" ? "page" : newsletter && "true"}>
                 newsletter
-              </a>
+              </Link>
             </nav>
           </header>
           {children}
         </div>
       </div>
       {under}
+      {/* The bottom of the page, where the subscribe field is. The footer is pinned there, so it can't be the target itself. */}
+      <i id="subscribe" className={css.end} />
     </div>
   );
 }

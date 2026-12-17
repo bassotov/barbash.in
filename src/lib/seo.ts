@@ -54,9 +54,76 @@ export const homeGraph = {
       operatingSystem: system,
       creator: PERSON,
     })),
-    { "@type": "Periodical", name: NEWSLETTER.name, url: NEWSLETTER.href, description: NEWSLETTER.about, author: PERSON },
+    {
+      "@type": "Periodical",
+      "@id": `${NEWSLETTER.href}#periodical`,
+      name: NEWSLETTER.name,
+      url: NEWSLETTER.href,
+      description: NEWSLETTER.about,
+      author: PERSON,
+      sameAs: [NEWSLETTER.beehiiv],
+    },
   ],
 };
+
+const AUTHOR = { "@type": "Person", ...PERSON, name: NAME, url: SITE };
+
+type Issue = { path: string; metaTitle: string; about: string; date: Date; image?: string };
+
+/** An issue of the newsletter. Its share card is the thumbnail set in beehiiv. */
+export function issueMetadata({ path, metaTitle, about, date, image }: Issue): Metadata {
+  const url = SITE + path;
+  const images = image ? [{ url: image, width: 1200, height: 630, alt: metaTitle }] : [{ url: "/og/newsletter.jpg", width: 1200, height: 630, alt: NEWSLETTER.name }];
+  return {
+    title: { absolute: `${metaTitle} | ${NEWSLETTER.name}` },
+    description: about,
+    alternates: { canonical: url },
+    openGraph: {
+      type: "article",
+      locale: "en_GB",
+      siteName: NAME,
+      url,
+      title: metaTitle,
+      description: about,
+      images,
+      publishedTime: date.toISOString(),
+      authors: [SITE],
+    },
+    twitter: { card: "summary_large_image", creator: "@pasha_barbashin", title: metaTitle, description: about, images },
+  };
+}
+
+export const issueGraph = ({ path, metaTitle, about, date, image }: Issue) => ({
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  headline: metaTitle,
+  description: about,
+  url: SITE + path,
+  mainEntityOfPage: SITE + path,
+  ...(image && { image }),
+  datePublished: date.toISOString(),
+  inLanguage: "en",
+  author: AUTHOR,
+  isPartOf: { "@type": "Periodical", "@id": `${NEWSLETTER.href}#periodical`, name: NEWSLETTER.name, url: NEWSLETTER.href },
+});
+
+export const libraryGraph = (issues: { path: string; title: string; date: Date }[]) => ({
+  "@context": "https://schema.org",
+  "@type": "Blog",
+  "@id": `${NEWSLETTER.href}#periodical`,
+  name: NEWSLETTER.name,
+  url: NEWSLETTER.href,
+  description: NEWSLETTER.about,
+  inLanguage: "en",
+  author: AUTHOR,
+  sameAs: [NEWSLETTER.beehiiv],
+  blogPost: issues.map(({ path, title, date }) => ({
+    "@type": "BlogPosting",
+    headline: title,
+    url: SITE + path,
+    datePublished: date.toISOString(),
+  })),
+});
 
 export const articleGraph = ({ path, title, about }: Page, image: string) => ({
   "@context": "https://schema.org",
@@ -69,5 +136,5 @@ export const articleGraph = ({ path, title, about }: Page, image: string) => ({
   dateModified: UPDATED,
   inLanguage: "en",
   // Spelled out, because a page is often read without the homepage that defines the @id.
-  author: { "@type": "Person", ...PERSON, name: NAME, url: SITE },
+  author: AUTHOR,
 });

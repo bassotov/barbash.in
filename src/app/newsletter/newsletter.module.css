@@ -1,0 +1,306 @@
+/* The newsletter's two pages. Colours: globals.css. The library uses the homepage's sizes: 23px for the opening line, 15px
+   for the rest. An issue is set for reading: post-body.module.css. */
+
+.intro {
+  margin: 40px 0 0;
+  font-size: 23px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: -0.012em;
+  color: var(--mid);
+  text-wrap: pretty;
+}
+
+.intro b {
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.actions {
+  display: flex;
+  gap: 4px 0;
+  margin: 14px 0 0 -9px;
+}
+
+.actions a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 9px;
+  font-weight: 500;
+  text-decoration: underline transparent 1.5px;
+  text-underline-offset: 5px;
+  transition: text-decoration-color 0.15s;
+}
+
+.actions a:hover {
+  text-decoration-color: var(--orange);
+}
+
+.actions svg {
+  width: 15px;
+  height: 15px;
+  color: var(--mid);
+}
+
+/* The issues: date on the left, as the homepage puts its labels, title and subtitle on the right. */
+.issues {
+  margin-top: 26px;
+  border-top: 1px solid var(--line);
+}
+
+.issue {
+  position: relative;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr);
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+  transition:
+    opacity 0.8s cubic-bezier(0.3, 0, 0.2, 1) 0.12s,
+    filter 0.8s cubic-bezier(0.3, 0, 0.2, 1) 0.12s;
+}
+
+.row time {
+  color: var(--mid);
+  font-variant-numeric: tabular-nums;
+}
+
+.title {
+  display: block;
+  font-weight: 500;
+  text-wrap: pretty;
+}
+
+.subtitle {
+  display: block;
+  color: var(--mid);
+  text-wrap: pretty;
+}
+
+/* Rack focus, as on the homepage: the issue you point at stays sharp, its picture comes into focus beside it. */
+@media (hover: hover) {
+  .issues:has(.issue:hover) .issue:not(:hover) .row {
+    opacity: 0.45;
+    filter: blur(1.5px);
+    transition-duration: 0.6s;
+    transition-delay: 0.05s;
+  }
+  .issue:hover .row {
+    transition-duration: 0.45s;
+    transition-delay: 0s;
+  }
+}
+
+.issues:has(:focus-visible) .issue:not(:has(:focus-visible)) .row {
+  opacity: 0.45;
+  filter: blur(1.5px);
+}
+
+.preview {
+  display: none;
+}
+
+@media (hover: hover) and (min-width: 1280px) {
+  .preview {
+    position: absolute;
+    top: 50%;
+    left: 100%;
+    display: block;
+    width: 308px;
+    padding-left: 28px;
+    visibility: hidden;
+    opacity: 0;
+    filter: blur(10px);
+    translate: 0 -50%;
+    pointer-events: none;
+    transition:
+      opacity 0.3s,
+      filter 0.3s,
+      visibility 0.3s;
+  }
+
+  /* Room for the shadow while the blur runs. Why: home.module.css, .preview::before. */
+  .preview::before {
+    content: "";
+    position: absolute;
+    inset: -52px;
+  }
+
+  .preview img {
+    display: block;
+    width: 280px;
+    height: auto;
+    aspect-ratio: 1200 / 630;
+    object-fit: cover;
+    border-radius: 10px;
+    background: var(--wash);
+    box-shadow:
+      0 0 0 1px var(--edge),
+      0 18px 40px -16px var(--shade);
+  }
+
+  .issue:is(:hover, :has(:focus-visible)) .preview {
+    visibility: visible;
+    opacity: 1;
+    filter: blur(0);
+    transition-duration: 0.55s;
+    transition-delay: 0.06s;
+    transition-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+}
+
+/* An issue. */
+.head {
+  margin-top: 44px;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 8px;
+  color: var(--mid);
+  font-variant-numeric: tabular-nums;
+}
+
+.meta a {
+  transition: color 0.15s;
+}
+
+.meta a:hover {
+  color: var(--ink);
+}
+
+.heading {
+  margin-top: 10px;
+  font-size: 34px;
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.lede {
+  margin-top: 14px;
+  font-size: 20.5px;
+  line-height: 1.5;
+  letter-spacing: -0.012em;
+  color: var(--mid);
+  text-wrap: pretty;
+}
+
+.text {
+  margin-top: 36px;
+}
+
+/* The way on: the issues either side, then the footer with the subscribe field. */
+.next {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 56px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.next a {
+  display: block;
+  margin: -8px -10px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  transition: background 0.15s;
+}
+
+.next a:hover {
+  background: var(--wash);
+}
+
+.older {
+  grid-column: 2;
+  text-align: right;
+}
+
+.next small {
+  display: block;
+  font-size: inherit;
+  color: var(--mid);
+}
+
+.next span {
+  display: block;
+  font-weight: 500;
+  text-wrap: pretty;
+}
+
+.all {
+  margin-top: 28px;
+  color: var(--mid);
+}
+
+.all a {
+  font-weight: 500;
+  color: var(--ink);
+  text-decoration: underline var(--line) 1.5px;
+  text-underline-offset: 5px;
+  transition: text-decoration-color 0.15s;
+}
+
+.all a:hover {
+  text-decoration-color: var(--orange);
+}
+
+/* The homepage's focus pull, without the wait for the signature. */
+.focus {
+  animation: focus 0.95s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  animation-delay: calc(var(--i) * 110ms);
+}
+
+@keyframes focus {
+  from {
+    filter: blur(14px);
+    opacity: 0.25;
+  }
+}
+
+@media (max-width: 560px) {
+  .intro {
+    margin-top: 28px;
+    font-size: 21px;
+  }
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+  .row time {
+    order: 2;
+  }
+  .head {
+    margin-top: 32px;
+  }
+  .heading {
+    font-size: 29px;
+  }
+  .lede {
+    font-size: 19px;
+  }
+  .next {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .older {
+    grid-column: 1;
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .focus {
+    animation: none;
+  }
+  .row,
+  .preview {
+    filter: none !important;
+  }
+}

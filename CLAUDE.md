@@ -21,7 +21,7 @@ No test script — do not fabricate one. Type errors surface only via `npm run b
 
 ## Navigation
 
-- Routes live in `src/app/`: `/` (`page.tsx`), `/pull-ups`, `/wrapped`, `/cv` + `/cv.pdf` (text lives in Craft, not the repo: `lib/cv.ts`), plus `robots.ts` / `sitemap.ts` / `llms.txt` (facts in `content/profile.ts`).
+- Routes live in `src/app/`: `/` (`page.tsx`), `/newsletter` + `/newsletter/[slug]` (issues read from the beehiiv API: `lib/newsletter.ts`), `/pull-ups`, `/wrapped`, `/cv` + `/cv.pdf` (text lives in Craft, not the repo: `lib/cv.ts`), plus `robots.ts` / `sitemap.ts` / `llms.txt` (facts in `content/profile.ts`).
 - `/hampstead` is retired and redirects home (`next.config.ts`). Charts are vendored bklit (`components/charts/`).
 - Components grouped under `components/` (`site/`, `home/`, `cv/`, `fun/`). `cn()` is in `lib/utils.ts`.
 - Full map: **see `docs/architecture.md`**. Read `page.tsx` directly for the home-page section layout — don't trust a copied tour.
