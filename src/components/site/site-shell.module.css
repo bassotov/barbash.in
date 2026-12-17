@@ -5,6 +5,8 @@
   /* Keeps the rounded end readable against the darker footer in dark mode. */
   box-shadow: inset 0 -1px 0 var(--edge);
   min-height: 100svh;
+  /* The previews beside the column may reach past a narrow window. They must not add a scrollbar. */
+  overflow-x: clip;
   border-radius: 0 0 28px 28px;
   background: var(--paper);
   color: var(--ink);
@@ -41,6 +43,35 @@
   max-width: 688px;
   margin: 0 auto;
   padding: 52px 24px 56px;
+}
+
+/* The footer takes the focus: over the last third of the scroll, when most of the page is gone, the rest falls back, and returns as
+   you scroll up. It starts slowly, because the first pixel of blur is the one you notice.
+   Tied to the scroll by the browser itself, so no script runs. It has no fill before its range, so a page at rest
+   has no filter and its text stays sharp. Same sizes as the pinned footer (say-hi.module.css). */
+@media (min-width: 768px) and (min-height: 680px) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .recede {
+      animation: recede cubic-bezier(0.4, 0, 0.75, 0.75) forwards;
+      animation-timeline: scroll(root);
+      animation-range: 65% 100%;
+    }
+    /* Keyboard users need to see where they are. */
+    .recede:has(:focus-visible) {
+      animation: none;
+    }
+  }
+}
+
+@keyframes recede {
+  from {
+    filter: blur(0);
+    opacity: 1;
+  }
+  to {
+    filter: blur(6px);
+    opacity: 0.4;
+  }
 }
 
 .top {

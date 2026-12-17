@@ -21,7 +21,7 @@ export function SiteShell({ opening, under, children }: Props) {
       {/* Safari colours its bars and the overscroll area from these, not from the wrapper. */}
       <style>{`:root,body{background-color:var(--paper)}:root{overscroll-behavior-y:none;scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}}`}</style>
       <div className={cn(css.site, opening && css.opening, !under && css.last)}>
-        <div className={css.column}>
+        <div className={cn(css.column, under && css.recede)}>
           <header className={css.top}>
             <Link href="/" className={cn(css.sign, hand.className)}>
               Pasha Barbashin

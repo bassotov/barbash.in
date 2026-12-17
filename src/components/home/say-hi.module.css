@@ -45,8 +45,18 @@
 .upper {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 400px;
-  gap: 40px;
-  align-items: start;
+  gap: 0 40px;
+}
+
+/* Both columns share the rows, so the pills and the field stay level however the headlines wrap. */
+.upper > div {
+  display: grid;
+  grid-row: span 2;
+  grid-template: subgrid / minmax(0, 1fr);
+}
+
+.upper > div + div .title > span {
+  display: block;
 }
 
 /* Three sizes in this room: headlines, text, and the email. Each headline has its action right under it. */
@@ -67,6 +77,7 @@
 .follow {
   display: flex;
   flex-wrap: wrap;
+  align-self: start;
   gap: 8px;
   margin-top: 26px;
 }
@@ -103,17 +114,19 @@
 /* What the field is for, with an arrow up to it. */
 .about {
   display: flex;
-  gap: 10px;
-  margin-top: 12px;
+  gap: 7px;
+  margin-top: 15px;
   padding-left: 12px;
   color: var(--room-mid);
+  text-wrap: balance;
 }
 
 .about svg {
   flex: none;
   width: 20px;
   height: 24px;
-  margin-top: -3px;
+  /* The tail, 22px down the drawing, meets the middle of the small letters on any type size. */
+  margin-top: calc(0.83em - 22px);
   fill: none;
   stroke: currentColor;
   stroke-width: 1.5;
@@ -241,12 +254,19 @@
   }
   .upper {
     grid-template-columns: minmax(0, 1fr);
-    gap: 52px;
+    gap: 0;
+  }
+  .upper > div + div {
+    margin-top: 52px;
   }
 }
 
 /* The left column is narrow here, so the headline takes a third row and the top gives some back. */
 @media (min-width: 768px) and (max-width: 1023px) {
+  .postmark {
+    top: 14px;
+    width: 290px;
+  }
   .inner {
     padding-top: 124px;
   }
