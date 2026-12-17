@@ -1,0 +1,178 @@
+.site {
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
+  /* Keeps the rounded end readable against the darker footer in dark mode. */
+  box-shadow: inset 0 -1px 0 var(--edge);
+  min-height: 100svh;
+  border-radius: 0 0 28px 28px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Nothing underneath to uncover. */
+.last {
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.site::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: var(--grain);
+  border-radius: inherit;
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.site :is(a, button):focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.column {
+  max-width: 688px;
+  margin: 0 auto;
+  padding: 52px 24px 56px;
+}
+
+.top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.sign {
+  position: relative;
+  z-index: 2;
+  /* Room for the tall P and the closing n, so the wipe doesn't clip them. */
+  margin: 0 -12px 0 -4px;
+  padding: 0 12px 0 4px;
+  font-size: 42px;
+  line-height: 1;
+  white-space: nowrap;
+  /* Licorice only comes in one thin weight. */
+  -webkit-text-stroke: 0.25px currentColor;
+}
+
+.nav {
+  display: flex;
+  margin-right: -9px;
+  color: var(--mid);
+}
+
+.nav a {
+  padding: 10px 9px;
+  white-space: nowrap;
+  transition: color 0.15s;
+}
+
+.nav a:hover {
+  color: var(--ink);
+}
+
+/* Opening, larger screens: the name is written in place, then the page comes into focus. */
+.opening .sign {
+  animation: write 0.95s cubic-bezier(0.6, 0, 0.3, 1) 0.1s backwards;
+}
+
+.opening .nav {
+  animation: arrive 0.95s cubic-bezier(0.2, 0.7, 0.2, 1) 0.85s backwards;
+}
+
+@keyframes write {
+  from {
+    clip-path: inset(-30% 100% -30% 0);
+  }
+  to {
+    clip-path: inset(-30% 0 -30% 0);
+  }
+}
+
+@keyframes arrive {
+  from {
+    filter: blur(14px);
+    opacity: 0.25;
+  }
+}
+
+@media (max-width: 560px) {
+  .site {
+    border-radius: 0 0 22px 22px;
+  }
+  .column {
+    padding: 24px 20px 48px;
+  }
+  .sign {
+    font-size: 36px;
+  }
+  /* Phones: written large in the middle of the screen, then the camera pulls back to the header. */
+  .opening .sign {
+    animation:
+      write 1.1s cubic-bezier(0.6, 0, 0.3, 1) 0.15s backwards,
+      settle 1.05s cubic-bezier(0.65, 0, 0.2, 1) 1.35s backwards;
+  }
+  .nav a {
+    min-width: 36px;
+    padding: 12px 7px;
+    text-align: center;
+  }
+  .nav {
+    margin-right: -7px;
+  }
+  .opening .nav {
+    animation: arrive-late 0.95s cubic-bezier(0.2, 0.7, 0.2, 1) 2.1s backwards;
+  }
+}
+
+/* 16px and 24px are where the header puts the name: column padding, less the name's own margin. */
+@keyframes settle {
+  from {
+    transform: translate(calc(50vw - 50% - 16px), calc(45svh - 50% - 24px)) scale(1.65);
+  }
+}
+
+@keyframes arrive-late {
+  from {
+    filter: blur(14px);
+    opacity: 0;
+  }
+}
+
+:global(html[data-opened]) .opening :is(.sign, .nav) {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .opening .sign,
+  .opening .nav {
+    animation: none;
+  }
+}
+
+@media (max-width: 389px) {
+  .top {
+    gap: 8px;
+  }
+  .sign {
+    font-size: 32px;
+  }
+}
+
+@media (max-width: 359px) {
+  .sign {
+    font-size: 28px;
+  }
+  .nav a {
+    min-width: 0;
+    padding: 12px 6px;
+  }
+}

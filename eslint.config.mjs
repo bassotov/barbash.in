@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Vendored from the bklit registry. Update with the shadcn CLI, do not hand-fix.
+    "src/components/charts/**",
   ]),
 ]);
 

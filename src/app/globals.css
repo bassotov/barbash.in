@@ -1,39 +1,106 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:is(.dark *));
+
+/* The site's own colours. Everything below (shadcn, charts) is derived from these, so a theme is one block. */
 :root {
-  --background: oklch(1.0000 0 0);
-  --foreground: oklch(0.1884 0.0128 248.5103);
-  --card: oklch(0.9784 0.0011 197.1387);
-  --card-foreground: oklch(0.1884 0.0128 248.5103);
-  --popover: oklch(1.0000 0 0);
-  --popover-foreground: oklch(0.1884 0.0128 248.5103);
-  --primary: #ff6900;
-  --primary-foreground: oklch(1.0000 0 0);
-  --secondary: oklch(0.1884 0.0128 248.5103);
-  --secondary-foreground: oklch(1.0000 0 0);
-  --muted: oklch(0.9222 0.0013 286.3737);
-  --muted-foreground: oklch(0.1884 0.0128 248.5103);
-  --accent: oklch(0.9636 0.0440 65.5);
-  --accent-foreground: #ff6900;
+  color-scheme: light;
+  --paper: #fcfbf8;
+  --ink: #1c1a17;
+  --mid: #6f6a62;
+  --line: #e6e2da;
+  --wash: #f1eee7;
+  --orange: #ff6900;
+  /* The dark room under the page (footer). */
+  --room: #1c1a17;
+  --room-ink: #f6f3ec;
+  --room-mid: #a8a195;
+  --room-line: #3b3731;
+  --room-wash: #28251f;
+  --grain: 0.5;
+  --edge: rgb(28 26 23 / 0.08);
+  --shade: rgb(28 26 23 / 0.35);
+}
+
+.dark {
+  color-scheme: dark;
+  --paper: #1a1815;
+  --ink: #f3efe7;
+  --mid: #a39c90;
+  --line: #35312b;
+  --wash: #28251f;
+  --orange: #ff7a1f;
+  --room: #0f0e0c;
+  --room-ink: #f3efe7;
+  --room-mid: #978f83;
+  --room-line: #35312b;
+  --room-wash: #28251f;
+  --grain: 0.18;
+  --edge: rgb(255 248 235 / 0.1);
+  --shade: rgb(0 0 0 / 0.7);
+}
+
+:root,
+.dark {
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: var(--paper);
+  --card-foreground: var(--ink);
+  --popover: var(--paper);
+  --popover-foreground: var(--ink);
+  --primary: var(--orange);
+  --primary-foreground: #1c1a17;
+  --secondary: var(--wash);
+  --secondary-foreground: var(--ink);
+  --muted: var(--wash);
+  --muted-foreground: var(--mid);
+  --accent: var(--wash);
+  --accent-foreground: var(--ink);
   --destructive: oklch(0.6188 0.2376 25.7658);
-  --destructive-foreground: oklch(1.0000 0 0);
-  --border: oklch(0.9317 0.0118 231.6594);
-  --input: oklch(0.9809 0.0025 228.7836);
-  --ring: #ff6900;
-  --chart-1: #ff6900;
-  --chart-2: oklch(0.6907 0.1554 160.3454);
-  --chart-3: oklch(0.8214 0.1600 82.5337);
-  --chart-4: oklch(0.7064 0.1822 151.7125);
-  --chart-5: oklch(0.5919 0.2186 10.5826);
-  --sidebar: oklch(0.9784 0.0011 197.1387);
-  --sidebar-foreground: oklch(0.1884 0.0128 248.5103);
-  --sidebar-primary: #ff6900;
-  --sidebar-primary-foreground: oklch(1.0000 0 0);
-  --sidebar-accent: oklch(0.9636 0.0440 65.5);
-  --sidebar-accent-foreground: #ff6900;
-  --sidebar-border: oklch(0.9271 0.0101 238.5177);
-  --sidebar-ring: #ff6900;
-  --font-sans: Open Sans, sans-serif;
+  --destructive-foreground: #ffffff;
+  --border: var(--line);
+  --input: var(--line);
+  --ring: var(--orange);
+  /* Charts (bklit). Orange is the one thing to look at; everything else is ink. */
+  --chart-1: var(--orange);
+  --chart-2: var(--ink);
+  --chart-3: var(--mid);
+  --chart-4: color-mix(in oklab, var(--orange) 55%, var(--paper));
+  --chart-5: color-mix(in oklab, var(--mid) 45%, var(--paper));
+  --chart-positive: oklch(0.65 0.14 150);
+  --chart-negative: oklch(0.62 0.2 27);
+  --chart-background: var(--paper);
+  --chart-foreground: var(--ink);
+  --chart-foreground-muted: var(--mid);
+  --chart-line-primary: var(--chart-1);
+  --chart-line-secondary: var(--chart-2);
+  --chart-crosshair: var(--mid);
+  --chart-grid: var(--line);
+  --chart-brush-border: var(--line);
+  --chart-tooltip-background: var(--ink);
+  --chart-tooltip-foreground: var(--paper);
+  --chart-tooltip-muted: color-mix(in oklab, var(--paper) 62%, var(--ink));
+  --chart-marker-background: var(--wash);
+  --chart-marker-border: var(--line);
+  --chart-marker-foreground: var(--ink);
+  --chart-label: var(--mid);
+  --chart-scale-mix: var(--paper);
+  --chart-scale-01: var(--wash);
+  --chart-scale-02: color-mix(in oklab, var(--chart-1) 30%, var(--chart-scale-mix));
+  --chart-scale-03: color-mix(in oklab, var(--chart-1) 52%, var(--chart-scale-mix));
+  --chart-scale-04: color-mix(in oklab, var(--chart-1) 76%, var(--chart-scale-mix));
+  --chart-scale-05: var(--chart-1);
+  --chart-scale-pattern-color: var(--paper);
+  --chart-indicator-color: var(--ink);
+  --chart-indicator-secondary-color: var(--line);
+  --chart-marker-badge-background: var(--ink);
+  --chart-marker-badge-foreground: var(--paper);
+  --chart-segment-background: var(--edge);
+  --chart-segment-line: var(--mid);
+}
+
+:root {
+  --font-sans: inherit;
   --font-serif: Georgia, serif;
   --font-mono: Menlo, monospace;
   --radius: 1.3rem;
@@ -56,6 +123,13 @@
 }
 
 @theme inline {
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-mid: var(--mid);
+  --color-line: var(--line);
+  --color-wash: var(--wash);
+  --color-flame: var(--orange);
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -106,7 +180,38 @@
   --shadow-lg: var(--shadow-lg);
   --shadow-xl: var(--shadow-xl);
   --shadow-2xl: var(--shadow-2xl);
+  --color-chart-line-primary: var(--chart-line-primary);
+  --color-chart-line-secondary: var(--chart-line-secondary);
+  --color-chart-brush-border: var(--chart-brush-border);
+  --color-chart-tooltip-background: var(--chart-tooltip-background);
+  --color-chart-tooltip-foreground: var(--chart-tooltip-foreground);
+  --color-chart-tooltip-muted: var(--chart-tooltip-muted);
+  --color-chart-scale-02: var(--chart-scale-02);
+  --color-chart-scale-03: var(--chart-scale-03);
+  --color-chart-scale-04: var(--chart-scale-04);
+  --color-chart-scale-05: var(--chart-scale-05);
+  --color-chart-segment-line: var(--chart-segment-line);
+  --color-chart-segment-background: var(--chart-segment-background);
+  --color-chart-marker-badge-foreground: var(--chart-marker-badge-foreground);
+  --color-chart-marker-badge-background: var(--chart-marker-badge-background);
+  --color-chart-indicator-secondary-color: var(--chart-indicator-secondary-color);
+  --color-chart-indicator-color: var(--chart-indicator-color);
+  --color-chart-scale-pattern-color: var(--chart-scale-pattern-color);
+  --color-chart-scale-01: var(--chart-scale-01);
+  --color-chart-scale-mix: var(--chart-scale-mix);
+  --color-chart-label: var(--chart-label);
+  --color-chart-marker-foreground: var(--chart-marker-foreground);
+  --color-chart-marker-border: var(--chart-marker-border);
+  --color-chart-marker-background: var(--chart-marker-background);
+  --color-chart-grid: var(--chart-grid);
+  --color-chart-crosshair: var(--chart-crosshair);
+  --color-chart-foreground-muted: var(--chart-foreground-muted);
+  --color-chart-foreground: var(--chart-foreground);
+  --color-chart-background: var(--chart-background);
+  --color-chart-negative: var(--chart-negative);
+  --color-chart-positive: var(--chart-positive);
 }
+
 
 /* Base styles */
 * {
@@ -116,7 +221,6 @@
 body {
   background-color: var(--background);
   color: var(--foreground);
-  font-family: var(--font-sans);
 }
 
 @layer base {
