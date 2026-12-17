@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Tinos } from "next/font/google";
 import Link from "next/link";
-import { ArrowDownToLine } from "lucide-react";
+import { ArrowDownToLine, ChevronLeft } from "lucide-react";
 import { CvText } from "@/components/cv/cv-text";
 import { Desk } from "@/components/cv/desk";
 import { CV_FILENAME, getCv } from "@/lib/cv";
@@ -41,7 +41,8 @@ export default async function CvPage() {
           <>
             <nav aria-label="Main">
               <Link href="/" className={css.home}>
-                home
+                <ChevronLeft aria-hidden />
+                Main
               </Link>
             </nav>
             <a href="/cv.pdf" download={CV_FILENAME} className={css.download}>

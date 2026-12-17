@@ -11,7 +11,13 @@
 }
 
 .home {
-  padding: 0 18px;
+  gap: 4px;
+  padding: 0 18px 0 11px;
+}
+
+.home svg {
+  width: 18px;
+  height: 18px;
 }
 
 .home:hover {

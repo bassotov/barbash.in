@@ -19,6 +19,8 @@
         "a6a1b8ef-725e-f3d0-76ef-041f2ca81d43",
         "150571ba-765d-4a80-b42e-233bf4aa9c9e",
         "d2709a48-0880-eb52-1705-bbe535f168ca",
+        "e5a046b2-b985-2e1a-59ca-ffa7eaad9dd6",
+        "ea1b8b4b-df70-21b3-21f5-69c1f5ad03c9",
         "7afdbe65-a7f8-9b58-7474-859079195f66",
         "195cd45c-8e6b-4a1f-b0b6-174b9ac01d23",
         "84f161dc-2e83-898c-0360-326c1dfa5bad",
@@ -34,6 +36,7 @@
         "78ad2b36-479a-0f31-8be0-368525320dff",
         "7d253123-3893-825c-d7ce-452fd66d5726",
         "2151be3e-6a4d-0400-1d1f-a7424adf9a49",
+        "e8bc95b3-1f13-4c72-6962-2fa2a0187449",
         "b06a48a8-f26f-e896-2e33-5edd631c6989",
         "96397cf3-5ee6-c599-69af-970c65d46af7",
         "6c116af4-5116-13a7-878b-086d500fbf1c"
@@ -112,6 +115,18 @@
       "style": "{\"_runAttributes\":[{\"isBold\":true,\"range\":[26,11]},{\"isBold\":true,\"range\":[38,28]},{\"linkURL\":\"https://drive.google.com/file/d/1odZn1THYZJTdDO604Y7r5-J1K6YggYNj/view?usp=share_link\",\"range\":[38,28]}],\"alignmentStyle\":\"left\",\"textStyle\":\"body\",\"listStyle\":\"bullet\",\"indentationLevel\":1}"
     },
     {
+      "id": "e5a046b2-b985-2e1a-59ca-ffa7eaad9dd6",
+      "type": "text",
+      "content": "Award-winning approach: another BCG team cloned it and co-won the internal Finance Automation Games 2026",
+      "style": "{\"_runAttributes\":[{\"isBold\":true,\"range\":[0,22]},{\"linkURL\":\"https://www.linkedin.com/feed/update/urn:li:activity:7508099091944366080/\",\"range\":[0,22]}],\"alignmentStyle\":\"left\",\"textStyle\":\"body\",\"listStyle\":\"bullet\",\"indentationLevel\":1}"
+    },
+    {
+      "id": "ea1b8b4b-df70-21b3-21f5-69c1f5ad03c9",
+      "type": "text",
+      "content": "Built X Tower – insights platform for BCG X teams that joins 8 data sources in one place for the first time and finds any insight in seconds",
+      "style": "{\"_runAttributes\":[{\"linkURL\":\"https://www.linkedin.com/feed/update/urn:li:activity:7527073601527767041/\",\"range\":[6,7]},{\"isBold\":true,\"range\":[16,33]},{\"isBold\":true,\"range\":[61,14]}],\"alignmentStyle\":\"left\",\"textStyle\":\"body\",\"listStyle\":\"bullet\"}"
+    },
+    {
       "id": "7afdbe65-a7f8-9b58-7474-859079195f66",
       "type": "text",
       "content": "Consultant, BCG | Moscow/London",
@@ -186,7 +201,7 @@
     {
       "id": "78ad2b36-479a-0f31-8be0-368525320dff",
       "type": "text",
-      "content": "Vibe-coding businesses | London",
+      "content": "Vibe businesses | London",
       "style": "{\"_runAttributes\":[],\"alignmentStyle\":\"left\",\"textStyle\":\"heading\",\"listStyle\":\"none\"}"
     },
     {
@@ -198,8 +213,14 @@
     {
       "id": "2151be3e-6a4d-0400-1d1f-a7424adf9a49",
       "type": "text",
-      "content": "Building and growing a portfolio of consumer tools/products (1000+ MAU; $500 YTD)",
-      "style": "{\"_runAttributes\":[{\"linkURL\":\"https://barbash.in/\",\"range\":[21,11]}],\"alignmentStyle\":\"left\",\"textStyle\":\"body\",\"listStyle\":\"bullet\"}"
+      "content": "Building and growing a portfolio of consumer tools/products (1000+ MAU; $1000 YTD)",
+      "style": "{\"_runAttributes\":[{\"isBold\":false,\"isCode\":false,\"isItalic\":false,\"isStrikethrough\":false,\"linkURL\":\"https://barbash.in/\",\"range\":[21,11]}],\"alignmentStyle\":\"left\",\"decorationStyles\":{},\"decorations\":{},\"indentationLevel\":0,\"listStyle\":\"bullet\",\"textStyle\":\"body\"}"
+    },
+    {
+      "id": "e8bc95b3-1f13-4c72-6962-2fa2a0187449",
+      "type": "text",
+      "content": "Top-1% dev on GitHub in 2026 by git-wrapped.com, with 2,800+ commits",
+      "style": "{\"_runAttributes\":[{\"isBold\":true,\"range\":[0,20]},{\"linkURL\":\"https://www.linkedin.com/feed/update/urn:li:activity:7534557242180677632/\",\"range\":[0,20]}],\"alignmentStyle\":\"left\",\"textStyle\":\"body\",\"listStyle\":\"bullet\"}"
     },
     {
       "id": "b06a48a8-f26f-e896-2e33-5edd631c6989",
