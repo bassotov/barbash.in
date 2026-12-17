@@ -29,10 +29,10 @@ export default async function NewsletterPage() {
     <SiteShell newsletter="page" under={<SayHi />}>
       <JsonLd data={libraryGraph(posts)} />
       <main>
-        {/* Pasha's own words, from "Nobody is waiting for this email". */}
+        {/* Pasha's own words. */}
         <h1 className={cn(css.intro, css.focus)} style={at(0)}>
-          <b>Above Average</b> is my newsletter about my own journey: building AI workflows at work, personal projects,
-          failures and lessons. When I have a story I want to share, I send it.
+          <b>Above Average</b> is a newsletter about my own journey: building AI workflows at work, personal projects,
+          failures and lessons. Sharing a story whenever I have one worth telling.
         </h1>
         <p className={cn(css.actions, css.focus)} style={at(1)}>
           <a href="#subscribe">
