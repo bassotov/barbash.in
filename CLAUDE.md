@@ -21,7 +21,7 @@ No test script — do not fabricate one. Type errors surface only via `npm run b
 
 ## Navigation
 
-- Routes live in `src/app/`: `/` (`page.tsx`), `/hampstead`, `/pull-ups`, `/wrapped`, plus `robots.ts` / `sitemap.ts`.
+- Routes live in `src/app/`: `/` (`page.tsx`), `/hampstead`, `/pull-ups`, `/wrapped`, `/cv` + `/cv.pdf` (text lives in Craft, not the repo: `lib/cv.ts`), plus `robots.ts` / `sitemap.ts`.
 - `/hampstead` is driven by **maplibre-gl** (`components/ui/map.tsx`, data in `lib/hampstead-places.ts`); `/pull-ups` by **recharts** (`components/pull-up-infographic.tsx`).
 - Components grouped under `components/` (`embeds/`, `bento/`, `ui/`). `cn()` is in `lib/utils.ts`.
 - Full map: **see `docs/architecture.md`**. Read `page.tsx` directly for the home-page section layout — don't trust a copied tour.
