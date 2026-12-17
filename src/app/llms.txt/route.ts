@@ -45,6 +45,7 @@ ${Object.values(PAGES)
 - [GitHub](${PROFILES.github})
 - [YouTube](${PROFILES.youtube})
 - [Telegram](${PROFILES.telegram})
+- [Instagram](${PROFILES.instagram})
 - [Spotify](${PROFILES.spotify})
 `;
   return new Response(text, { headers: { "Content-Type": "text/plain; charset=utf-8" } });

@@ -28,7 +28,7 @@ import { OtherTools } from "@/components/home/other-tools";
 import { SayHi } from "@/components/home/say-hi";
 import { JsonLd } from "@/components/site/json-ld";
 import { SiteShell } from "@/components/site/site-shell";
-import { EMAIL, NEWSLETTER, PAGES, PRODUCTS, PROFILES, WORK } from "@/content/profile";
+import { NEWSLETTER, PAGES, PRODUCTS, WORK } from "@/content/profile";
 import { homeGraph, pageMetadata } from "@/lib/seo";
 import { THEME_COLOR } from "@/lib/theme";
 import { cn } from "@/lib/utils";
@@ -61,13 +61,6 @@ type Row = {
 
 const SOKA = { href: PRODUCTS.soka.href, icon: sokaLogo };
 const BRIM = { href: PRODUCTS.brim.href, icon: brimLogo };
-
-const links = [
-  { label: "Email", href: `mailto:${EMAIL}` },
-  { label: "LinkedIn", href: PROFILES.linkedin },
-  { label: "X", href: PROFILES.x },
-  { label: "GitHub", href: PROFILES.github },
-];
 
 // User counts are the store's, rounded to ten (checked 2026-12-17).
 const groups: { title: string; rows: Row[]; extra?: ReactNode }[] = [
@@ -231,17 +224,10 @@ export default function Home() {
               <Mark {...BRIM}>Brim</Mark>.
             </span>
           </h1>
-          <p className={cn(css.links, css.focus)} style={at(2)}>
-            {links.map((link) => (
-              <Anchor key={link.label} href={link.href}>
-                {link.label}
-              </Anchor>
-            ))}
-          </p>
 
           <div className={css.ledger}>
             {groups.map((group, i) => (
-              <section key={group.title} className={cn(css.group, css.focus)} style={at(i + 3)}>
+              <section key={group.title} className={cn(css.group, css.focus)} style={at(i + 2)}>
                 <h2>{group.title}</h2>
                 <ul>
                   {group.rows.map((row) => (

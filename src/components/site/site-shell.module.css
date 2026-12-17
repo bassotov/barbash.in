@@ -98,7 +98,7 @@
   /* Room for the tall P and the closing n, so the wipe doesn't clip them. */
   margin: 0 -12px 0 -4px;
   padding: 0 12px 0 4px;
-  font-size: 42px;
+  font-size: 36px;
   line-height: 1;
   white-space: nowrap;
   /* Licorice only comes in one thin weight. */
@@ -115,6 +115,13 @@
   padding: 10px 9px;
   white-space: nowrap;
   transition: color 0.15s;
+}
+
+/* Three links and the name don't fit side by side below 430px. */
+@media (max-width: 429px) {
+  .home {
+    display: none;
+  }
 }
 
 .nav a:hover,
@@ -157,7 +164,7 @@
     padding: 24px 20px 48px;
   }
   .sign {
-    font-size: 36px;
+    font-size: 32px;
   }
   /* Phones: written large in the middle of the screen, then the camera pulls back to the header. */
   .opening .sign {
@@ -208,13 +215,13 @@
     gap: 8px;
   }
   .sign {
-    font-size: 32px;
+    font-size: 29px;
   }
 }
 
 @media (max-width: 359px) {
   .sign {
-    font-size: 28px;
+    font-size: 26px;
   }
   .nav a {
     min-width: 0;

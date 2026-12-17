@@ -29,12 +29,15 @@ export function SiteShell({ opening, newsletter, under, children }: Props) {
               Pasha Barbashin
             </Link>
             <nav className={css.nav} aria-label="Main">
-              <Link href="/" aria-current={opening ? "page" : undefined}>
+              {/* Phones drop it for room: the name beside it goes home too. */}
+              <Link href="/" aria-current={opening ? "page" : undefined} className={css.home}>
                 home
               </Link>
               <Link href="/newsletter" aria-current={newsletter === "page" ? "page" : newsletter && "true"}>
                 newsletter
               </Link>
+              {/* The footer holds every way to reach me. Pages without one send you to the homepage's. */}
+              <Link href={under ? "#contact" : "/#contact"}>contact</Link>
             </nav>
           </header>
           {children}
@@ -43,6 +46,7 @@ export function SiteShell({ opening, newsletter, under, children }: Props) {
       {under}
       {/* The bottom of the page, where the subscribe field is. The footer is pinned there, so it can't be the target itself. */}
       <i id="subscribe" className={css.end} />
+      <i id="contact" className={css.end} />
     </div>
   );
 }

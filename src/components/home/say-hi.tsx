@@ -10,8 +10,10 @@ import css from "./say-hi.module.css";
 const socials = [
   { label: "X", href: PROFILES.x },
   { label: "LinkedIn", href: PROFILES.linkedin },
+  { label: "GitHub", href: PROFILES.github },
   { label: "YouTube", href: PROFILES.youtube },
   { label: "Telegram", href: PROFILES.telegram },
+  { label: "Instagram", href: PROFILES.instagram },
 ];
 
 /** The room under the page: on larger screens the page slides up and uncovers it. */

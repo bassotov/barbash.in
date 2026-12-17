@@ -5,7 +5,7 @@ Deployed on Vercel at https://barbash.in. Repo: github.com/bassotov/page.
 
 ## Routes (`src/app/`)
 
-- `page.tsx` + `home.module.css` — home: intro sentence, links, then one ledger (Work, Products, Newsletter, Fun) driven by the `groups` array. Row previews are screenshots in `src/assets/previews/` (840×525 webp, imported). Full client tour lives in the file; read it, don't mirror it here.
+- `page.tsx` + `home.module.css` — home: intro sentence, then one ledger (Work, Products, Newsletter, Fun) driven by the `groups` array. Row previews are screenshots in `src/assets/previews/` (840×525 webp, imported). Full client tour lives in the file; read it, don't mirror it here.
 - `cv/` + `cv.pdf/` — the CV as a page and as a PDF. Content is the Craft doc "CV" (PashaOS folder), read on every request by `src/lib/cv.ts`; through its public share link, so no key. If Craft fails: last good copy, then `src/content/cv-snapshot.json`. Both routes are noindex.
   - The scene: `components/cv/desk.tsx` (layout) + `camera.ts` (opening, step back). Text sits on a real blank A4 sheet in the photo; `app/cv/scene.ts` holds its exact position and is generated together with `assets/cv-desk-*.avif`. To change the photo, rerun the scripts in `~/Documents/Claude/barbash-in-redesign/desk-pipeline/` (rect → felt → export); never edit `scene.ts` by hand.
 - `newsletter/` — Above Average, read from beehiiv: the library (`page.tsx`) and one page per issue (`[slug]/`). `src/lib/newsletter.ts` asks the beehiiv API once for every issue (key `BEEHIIV_API_KEY`, server only) and the pages refresh hourly. If beehiiv fails, the live site keeps the last good page and a build falls back to `src/content/newsletter-snapshot.json` (refresh it with `scripts/newsletter-snapshot.mjs`, instructions inside). Issue text is rebuilt from an allowlist of tags in `components/newsletter/post-body.tsx`; links to pasha.beehiiv.com become `/newsletter/…` (renamed slugs: `RENAMED`); images resize on beehiiv's own CDN. Subscribing is the beehiiv form in the footer, and `#subscribe` scrolls to it.
@@ -17,7 +17,7 @@ Deployed on Vercel at https://barbash.in. Repo: github.com/bassotov/page.
 
 ## Components (`src/components/`)
 
-- `site/` — `SiteShell`: paper background, signature, nav, and the page falling out of focus as the footer opens. Shared by every page except `/cv`.
+- `site/` — `SiteShell`: paper background, signature, nav (home, newsletter, contact: `#contact` scrolls to the footer, or to the homepage's on pages without one), and the page falling out of focus as the footer opens. Shared by every page except `/cv`.
 - `home/` — the once-per-session opening, the list of other tools and the footer (`say-hi.tsx`).
 - `charts/` — vendored from the bklit registry (`npx shadcn@latest add @bklit/<name>`). Not linted, do not hand-edit.
 - `newsletter-subscribe.tsx` — the beehiiv form, loaded after the page. Its colours are set in beehiiv.

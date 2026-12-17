@@ -21,6 +21,7 @@ export const PROFILES = {
   github: "https://github.com/bassotov",
   youtube: "https://www.youtube.com/@pasha_barbashin",
   telegram: "https://t.me/bassotov_blog",
+  instagram: "https://www.instagram.com/pasha_barbashin/",
   spotify: "https://open.spotify.com/artist/1mkiGsuSOF25ft6cRMEktM",
 };
 
