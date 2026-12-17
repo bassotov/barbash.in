@@ -54,8 +54,10 @@
   padding: 52px 24px 56px;
 }
 
-/* The footer takes the focus: over the last third of the scroll, when most of the page is gone, the rest falls back, and returns as
-   you scroll up. It starts slowly, because the first pixel of blur is the one you notice.
+/* The footer takes the focus: while it is uncovered, the rest of the page falls back, and returns as you scroll up.
+   It starts slowly, because the first pixel of blur is the one you notice. The range is the last third of the scroll,
+   but never more than the last 420px: on a long issue a third is several screens, and the text blurred long before
+   the footer showed.
    Tied to the scroll by the browser itself, so no script runs. It has no fill before its range, so a page at rest
    has no filter and its text stays sharp. Same sizes as the pinned footer (say-hi.module.css). */
 @media (min-width: 768px) and (min-height: 680px) and (prefers-reduced-motion: no-preference) {
@@ -63,7 +65,7 @@
     .recede {
       animation: recede cubic-bezier(0.4, 0, 0.75, 0.75) forwards;
       animation-timeline: scroll(root);
-      animation-range: 65% 100%;
+      animation-range: max(65%, 100% - 420px) 100%;
     }
     /* Keyboard users need to see where they are. */
     .recede:has(:focus-visible) {
