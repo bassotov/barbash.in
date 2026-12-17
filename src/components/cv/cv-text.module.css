@@ -1,0 +1,236 @@
+.a4,
+.flow {
+  /* Toner, not screen black: a little of the paper's light comes through. */
+  color: rgb(23 18 13 / 0.93);
+  text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+
+.bold {
+  font-weight: 700;
+}
+
+.italic {
+  font-style: italic;
+}
+
+.link {
+  text-decoration: underline;
+  text-decoration-thickness: from-font;
+  transition: color 0.15s;
+}
+
+.quiet:hover {
+  text-decoration: underline;
+}
+
+.link:hover {
+  color: #b34700;
+}
+
+.a4 :is(a):focus-visible,
+.flow :is(a):focus-visible {
+  outline: 2px solid #ff6900;
+  outline-offset: 2px;
+}
+
+.a4 h2,
+.flow h2 {
+  text-transform: uppercase;
+}
+
+.bullets li {
+  position: relative;
+}
+
+.bullets li::before {
+  content: "•";
+  position: absolute;
+}
+
+/* The printed sheet. --u is one PDF point, --k the shrink that keeps a longer CV on one page. */
+.a4 {
+  --u: calc(100cqw / 595.28);
+  --uk: calc(var(--u) * var(--k, 1));
+
+  padding: calc(34 * var(--uk)) calc(30 * var(--u));
+  font-size: calc(11 * var(--uk));
+  line-height: 1.2;
+  /* The PDF squeezes full lines by about this much, so the lines break in the same places. */
+  word-spacing: -0.04em;
+  text-rendering: geometricPrecision;
+}
+
+.a4 header {
+  text-align: center;
+}
+
+.a4 h1 {
+  font-size: calc(19 * var(--uk));
+  font-weight: 700;
+}
+
+.a4 .contact {
+  margin-top: calc(3 * var(--uk));
+  font-size: calc(12.5 * var(--uk));
+}
+
+.a4 section {
+  margin-top: calc(20 * var(--uk));
+  padding-top: calc(14 * var(--uk));
+  border-top: calc(0.75 * var(--u)) solid currentColor;
+}
+
+.a4 .entry,
+.a4 .untitled {
+  display: grid;
+  grid-template-columns: calc(108 * var(--u)) minmax(0, 1fr);
+}
+
+.a4 .entry {
+  margin-top: calc(13 * var(--uk));
+}
+
+.a4 .date,
+.a4 .untitled h2 {
+  padding-right: calc(6 * var(--u));
+}
+
+.a4 .lines {
+  grid-column: 2;
+}
+
+.a4 .head {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: calc(2 * var(--uk));
+  font-weight: 700;
+}
+
+.a4 .place {
+  flex-shrink: 0;
+  padding-left: calc(12 * var(--u));
+}
+
+.a4 .bullets li {
+  --in: calc((10 + var(--level) * 14) * var(--uk));
+
+  margin-top: calc(1 * var(--uk));
+  padding-left: calc(var(--in) + 11 * var(--uk));
+}
+
+.a4 .bullets li::before {
+  left: var(--in);
+}
+
+.a4 .pair {
+  display: flex;
+}
+
+.a4 .pair > :first-child {
+  flex-shrink: 0;
+  width: calc(90 * var(--uk));
+}
+
+/* Phones. */
+.flow {
+  position: relative;
+  padding: 40px 20px 48px;
+  font-size: 17px;
+  line-height: 1.4;
+}
+
+.flow header {
+  text-align: center;
+}
+
+.flow h1 {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.025em;
+}
+
+.flow .contact {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 16px;
+  margin-top: 12px;
+  font-size: 18px;
+}
+
+.flow .contact > span {
+  white-space: nowrap;
+}
+
+.flow .pipe {
+  display: none;
+}
+
+.flow section {
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid currentColor;
+}
+
+.flow .lines {
+  margin-top: 8px;
+}
+
+.flow .entry {
+  margin-top: 24px;
+}
+
+.flow .date {
+  color: rgb(23 18 13 / 0.66);
+}
+
+.flow .head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+.flow h3 {
+  text-wrap: balance;
+}
+
+.flow .place {
+  flex-shrink: 0;
+}
+
+.flow .bullets li {
+  margin-left: calc(var(--level) * 20px);
+  padding-left: 20px;
+}
+
+.flow .bullets li + li {
+  margin-top: 6px;
+}
+
+.flow .bullets li::before {
+  left: 4px;
+}
+
+.flow .pair {
+  display: flex;
+  gap: 16px;
+}
+
+.flow .pair > :first-child {
+  flex-shrink: 0;
+  width: 96px;
+}
+
+@media print {
+  .a4 {
+    color: #000;
+  }
+  .a4 .link {
+    color: inherit;
+  }
+}

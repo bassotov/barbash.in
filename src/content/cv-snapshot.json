@@ -1,0 +1,223 @@
+{
+  "rootBlockId": "e92cb0d1-62f1-84b1-f2b0-29a57c096de2",
+  "blocks": [
+    {
+      "id": "e92cb0d1-62f1-84b1-f2b0-29a57c096de2",
+      "type": "text",
+      "content": "CV",
+      "style": "{\"textStyle\":\"pageRegular\"}",
+      "blocks": [
+        "7b05cede-304d-3ef8-7591-84b55c74e6ca",
+        "459afff7-6b06-157d-bc2a-3bfeb7efc076",
+        "302df797-6c82-f766-4756-931e66dfc52a",
+        "468da815-41af-3d94-1f33-36432aa5e2b3",
+        "b84e614b-6e58-624d-3c96-c49df06d9bf4",
+        "7741df15-6bda-cb12-def6-4c74079bd464",
+        "1dadfcf7-c1ff-f0ca-b979-dd3bc5a4c5f6",
+        "9a422227-80ef-c24d-84a7-df9a5e62ca22",
+        "4b2f4306-3d26-7e2d-9595-aad9d8c5d2b9",
+        "a6a1b8ef-725e-f3d0-76ef-041f2ca81d43",
+        "150571ba-765d-4a80-b42e-233bf4aa9c9e",
+        "d2709a48-0880-eb52-1705-bbe535f168ca",
+        "7afdbe65-a7f8-9b58-7474-859079195f66",
+        "195cd45c-8e6b-4a1f-b0b6-174b9ac01d23",
+        "84f161dc-2e83-898c-0360-326c1dfa5bad",
+        "4f81e084-be46-de14-766d-0cfc97e08245",
+        "dec58c74-d205-069c-d1ce-068fa3d13860",
+        "de269471-4061-f584-01fe-0234e97a3a0f",
+        "70426d69-5509-749e-bfc8-07cbc4cc70a4",
+        "ffb9ffab-4edd-e474-9dfa-b5a3213ec571",
+        "a178725b-c059-10f2-c56a-051956863a70",
+        "dc469b4f-a805-1fa1-1e6b-84288741e794",
+        "688def88-3669-91a8-a091-a3a581516583",
+        "863da1a5-da02-a6fc-1f1d-1bdcbae4bfc6",
+        "78ad2b36-479a-0f31-8be0-368525320dff",
+        "7d253123-3893-825c-d7ce-452fd66d5726",
+        "2151be3e-6a4d-0400-1d1f-a7424adf9a49",
+        "b06a48a8-f26f-e896-2e33-5edd631c6989",
+        "96397cf3-5ee6-c599-69af-970c65d46af7",
+        "6c116af4-5116-13a7-878b-086d500fbf1c"
+      ]
+    },
+    {
+      "id": "7b05cede-304d-3ef8-7591-84b55c74e6ca",
+      "type": "text",
+      "content": "UK/London | Skilled Worker Visa | +44 7721 041852 | pasha@barbash.in",
+      "style": "{\"_runAttributes\":[{\"linkURL\":\"mailto:pasha@barbash.in\",\"range\":[52,16]}],\"alignmentStyle\":\"left\",\"textStyle\":\"body\",\"listStyle\":\"none\"}"
+    },
+    {
+      "id": "459afff7-6b06-157d-bc2a-3bfeb7efc076",
+      "type": "text",
+      "content": "Profile",
+      "style": "{\"_runAttributes\":[],\"alignmentStyle\":\"left\",\"textStyle\":\"subtitle\",\"listStyle\":\"none\"}"
+    },
+    {
+      "id": "302df797-6c82-f766-4756-931e66dfc52a",
+      "type": "text",
+      "content": "Tech and AI savvy generalist who lives in Claude Code. 6 years in MBB consulting doing client-facing hands-on transformations. 2 years in BCG X AI Strategy & Portfolio team driving AI adoption in the team of 10 and helping 3 MDs with product portfolio decisions to grow revenue.",
+      "style": "{\"_runAttributes\":[],\"alignmentStyle\":\"left\",\"textStyle\":\"body\",\"listStyle\":\"none\"}"
+    },
+    {
+      "id": "468da815-41af-3d94-1f33-36432aa5e2b3",
+      "type": "text",
+      "content": "Employment history",
+      "style": "{\"_runAttributes\":[],\"alignmentStyle\":\"left\",\"textStyle\":\"subtitle\",\"listStyle\":\"none\"}"
+    },
+    {
+      "id": "b84e614b-6e58-624d-3c96-c49df06d9bf4",
+      "type": "text",
+      "content": "AI Strategy & Portfolio Senior Manager, BCG X | London",
+      "style": "{\"_runAttributes\":[],\"alignmentStyle\":\"left\",\"textStyle\":\"heading\",\"listStyle\":\"none\"}"
+    },
+    {
+      "id": "7741df15-6bda-cb12-def6-4c74079bd464",
+      "type": "text",
+      "content": "Feb 2024 — Present",
+      "style": "{\"_runAttributes\":[],\"alignmentStyle\":\"left\",\"textStyle\":\"caption\",\"listStyle\":\"none\"}"
+    },
+    {
+      "id": "1dadfcf7-c1ff-f0ca-b979-dd3bc5a4c5f6",
+      "type": "text",
+      "content": "Facilitated GTM strategy of the AI-powered solution by promoting its capabilities across BCG MDP network, leading to the fastest product ramp-up from 0 to $8M sales in 6 months",
+      "style": "{\"_runAttributes\":[{\"isBold\":true,\"range\":[12,12]},{\"isBold\":true,\"range\":[145,31]}],\"alignmentStyle\":\"left\",\"textStyle\":\"body\",\"listStyle\":\"bullet\"}"
+    },
+    {
+      "id": "9a422227-80ef-c24d-84a7-df9a5e62ca22",
+      "type": "text",
+      "content": "Helped BCG X MDPs with 20+ product investment asks structuring and storyline to get funding from investment committee (90% approval rate vs 50% average)",
+      "style": "{\"_runAttributes\":[{\"isBold\":true,\"range\":[23,27]},{\"isBold\":true,\"range\":[119,17]}],\"alignmentStyle\":\"left\",\"textStyle\":\"body\",\"listStyle\":\"bullet\"}"
+    },
+    {
+      "id": "4b2f4306-3d26-7e2d-9595-aad9d8c5d2b9",
+      "type": "text",
+      "content": "Built X-Wizard – AI Assistant for BCG X teams that auto-connects to data sources, structures business context and can produce spreadsheets, decks, send e-mails",
+      "style": "{\"_runAttributes\":[{\"linkURL\":\"https://www.linkedin.com/feed/update/urn:li:activity:7439619153335848961/\",\"range\":[6,8]},{\"isBold\":true,\"range\":[17,28]}],\"alignmentStyle\":\"left\",\"textStyle\":\"body\",\"listStyle\":\"bullet\"}"
+    },
+    {
+      "id": "a6a1b8ef-725e-f3d0-76ef-041f2ca81d43",
+      "type": "text",
+      "content": "10x productivity & 100’s of hours saved for the team of 10 (e.g. 3-hour tasks -> 15min)",
+      "style": "{\"_runAttributes\":[{\"isBold\":true,\"range\":[0,39]}],\"alignmentStyle\":\"left\",\"textStyle\":\"body\",\"listStyle\":\"bullet\",\"indentationLevel\":1}"
+    },
+    {
+      "id": "150571ba-765d-4a80-b42e-233bf4aa9c9e",
+      "type": "text",
+      "content": "Drove adoption for my non-tech team to build custom automations and collab on Github",
+      "style": "{\"_runAttributes\":[{\"isBold\":true,\"range\":[0,14]}],\"alignmentStyle\":\"left\",\"textStyle\":\"body\",\"listStyle\":\"bullet\",\"indentationLevel\":1}"
+    },
+    {
+      "id": "d2709a48-0880-eb52-1705-bbe535f168ca",
+      "type": "text",
+      "content": "15+ happy users including COO and CFO who can’t imagine their life without it",
+      "style": "{\"_runAttributes\":[{\"isBold\":true,\"range\":[26,11]},{\"isBold\":true,\"range\":[38,28]},{\"linkURL\":\"https://drive.google.com/file/d/1odZn1THYZJTdDO604Y7r5-J1K6YggYNj/view?usp=share_link\",\"range\":[38,28]}],\"alignmentStyle\":\"left\",\"textStyle\":\"body\",\"listStyle\":\"bullet\",\"indentationLevel\":1}"
+    },
+    {
+      "id": "7afdbe65-a7f8-9b58-7474-859079195f66",
+      "type": "text",
+      "content": "Consultant, BCG | Moscow/London",
+      "style": "{\"_runAttributes\":[],\"alignmentStyle\":\"left\",\"textStyle\":\"heading\",\"listStyle\":\"none\"}"
+    },
+    {
+      "id": "195cd45c-8e6b-4a1f-b0b6-174b9ac01d23",
+      "type": "text",
+      "content": "Jun 2018 — Feb 2024",
+      "style": "{\"_runAttributes\":[],\"alignmentStyle\":\"left\",\"textStyle\":\"caption\",\"listStyle\":\"none\"}"
+    },
+    {
+      "id": "84f161dc-2e83-898c-0360-326c1dfa5bad",
+      "type": "text",
+      "content": "Optimized payroll customer journey for a private bank, reducing product activation time from 1 month to 1.5 weeks by removing unnecessary steps for onboarding",
+      "style": "{\"_runAttributes\":[{\"isBold\":true,\"range\":[10,24]},{\"isBold\":true,\"range\":[88,25]}],\"alignmentStyle\":\"left\",\"textStyle\":\"body\",\"listStyle\":\"bullet\"}"
+    },
+    {
+      "id": "4f81e084-be46-de14-766d-0cfc97e08245",
+      "type": "text",
+      "content": "Developed a GTM strategy for a fintech expansion into SEA in deposits and brokerage space; it became a $300M business in 2 years after the launch",
+      "style": "{\"_runAttributes\":[{\"isBold\":true,\"range\":[12,26]},{\"isBold\":true,\"range\":[54,3]},{\"isBold\":true,\"range\":[103,14]}],\"alignmentStyle\":\"left\",\"textStyle\":\"body\",\"listStyle\":\"bullet\"}"
+    },
+    {
+      "id": "dec58c74-d205-069c-d1ce-068fa3d13860",
+      "type": "text",
+      "content": "Led BCG’s largest mobility program: built operations from scratch to relocate 250+ personnel under high ambiguity in 6 months; found ways to make the UAE residency approvals 2x faster",
+      "style": "{\"_runAttributes\":[{\"isBold\":true,\"range\":[0,26]},{\"isBold\":true,\"range\":[36,29]},{\"isBold\":true,\"range\":[78,14]},{\"isBold\":true,\"range\":[114,12]},{\"isBold\":true,\"range\":[154,29]}],\"alignmentStyle\":\"left\",\"textStyle\":\"body\",\"listStyle\":\"bullet\"}"
+    },
+    {
+      "id": "de269471-4061-f584-01fe-0234e97a3a0f",
+      "type": "text",
+      "content": "Spearheaded the development of an enterprise platform digitising employee-driven innovations; responsible for back-end logic and UX requirements for engineers -> in the first year collected/structured 300+ ideas with $1B+ top-line potential",
+      "style": "{\"_runAttributes\":[{\"isBold\":true,\"range\":[16,37]},{\"isBold\":true,\"range\":[110,34]},{\"isBold\":true,\"range\":[201,39]}],\"alignmentStyle\":\"left\",\"textStyle\":\"body\",\"listStyle\":\"bullet\"}"
+    },
+    {
+      "id": "70426d69-5509-749e-bfc8-07cbc4cc70a4",
+      "type": "text",
+      "content": "Developed a data-driven trade spend allocation model for a beverage producer, unlocking $10M in incremental annual revenue through better accounts segmentation.",
+      "style": "{\"_runAttributes\":[{\"isBold\":true,\"range\":[12,40]},{\"isBold\":true,\"range\":[88,34]}],\"alignmentStyle\":\"left\",\"textStyle\":\"body\",\"listStyle\":\"bullet\"}"
+    },
+    {
+      "id": "ffb9ffab-4edd-e474-9dfa-b5a3213ec571",
+      "type": "text",
+      "content": "Education",
+      "style": "{\"_runAttributes\":[],\"alignmentStyle\":\"left\",\"textStyle\":\"subtitle\",\"listStyle\":\"none\"}"
+    },
+    {
+      "id": "a178725b-c059-10f2-c56a-051956863a70",
+      "type": "text",
+      "content": "Bachelor’s in economics, Novosibirsk State University | Novosibirsk",
+      "style": "{\"_runAttributes\":[],\"alignmentStyle\":\"left\",\"textStyle\":\"heading\",\"listStyle\":\"none\"}"
+    },
+    {
+      "id": "dc469b4f-a805-1fa1-1e6b-84288741e794",
+      "type": "text",
+      "content": "Jun 2014 — Jun 2018",
+      "style": "{\"_runAttributes\":[],\"alignmentStyle\":\"left\",\"textStyle\":\"caption\",\"listStyle\":\"none\"}"
+    },
+    {
+      "id": "688def88-3669-91a8-a091-a3a581516583",
+      "type": "text",
+      "content": "4.7/5 GPA; Awarded a full university scholarship in recognition of academic excellence",
+      "style": "{\"_runAttributes\":[],\"alignmentStyle\":\"left\",\"textStyle\":\"body\",\"listStyle\":\"none\"}"
+    },
+    {
+      "id": "863da1a5-da02-a6fc-1f1d-1bdcbae4bfc6",
+      "type": "text",
+      "content": "Extra-curricular activities",
+      "style": "{\"_runAttributes\":[],\"alignmentStyle\":\"left\",\"textStyle\":\"subtitle\",\"listStyle\":\"none\"}"
+    },
+    {
+      "id": "78ad2b36-479a-0f31-8be0-368525320dff",
+      "type": "text",
+      "content": "Vibe-coding businesses | London",
+      "style": "{\"_runAttributes\":[],\"alignmentStyle\":\"left\",\"textStyle\":\"heading\",\"listStyle\":\"none\"}"
+    },
+    {
+      "id": "7d253123-3893-825c-d7ce-452fd66d5726",
+      "type": "text",
+      "content": "July 2025 — Present",
+      "style": "{\"_runAttributes\":[],\"alignmentStyle\":\"left\",\"textStyle\":\"caption\",\"listStyle\":\"none\"}"
+    },
+    {
+      "id": "2151be3e-6a4d-0400-1d1f-a7424adf9a49",
+      "type": "text",
+      "content": "Building and growing a portfolio of consumer tools/products (1000+ MAU; $500 YTD)",
+      "style": "{\"_runAttributes\":[{\"linkURL\":\"https://barbash.in/\",\"range\":[21,11]}],\"alignmentStyle\":\"left\",\"textStyle\":\"body\",\"listStyle\":\"bullet\"}"
+    },
+    {
+      "id": "b06a48a8-f26f-e896-2e33-5edd631c6989",
+      "type": "text",
+      "content": "Languages",
+      "style": "{\"_runAttributes\":[],\"alignmentStyle\":\"left\",\"textStyle\":\"subtitle\",\"listStyle\":\"none\"}"
+    },
+    {
+      "id": "96397cf3-5ee6-c599-69af-970c65d46af7",
+      "type": "text",
+      "content": "English | Proficient (C1)",
+      "style": "{\"_runAttributes\":[],\"alignmentStyle\":\"left\",\"textStyle\":\"body\",\"listStyle\":\"none\"}"
+    },
+    {
+      "id": "6c116af4-5116-13a7-878b-086d500fbf1c",
+      "type": "text",
+      "content": "Russian | Native speaker",
+      "style": "{\"_runAttributes\":[],\"alignmentStyle\":\"left\",\"textStyle\":\"body\",\"listStyle\":\"none\"}"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+/* What lies in the glass bar. The glass itself is in components/cv/desk.module.css. */
+.home,
+.download {
+  display: flex;
+  align-items: center;
+  height: 44px;
+  border-radius: 22px;
+  transition:
+    background 0.2s,
+    scale 0.15s;
+}
+
+.home {
+  padding: 0 18px;
+}
+
+.home:hover {
+  background: rgb(255 255 255 / 0.45);
+}
+
+.download {
+  gap: 8px;
+  padding: 0 17px 0 20px;
+  background: #17120c;
+  color: #fff8ec;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.14),
+    0 1px 3px rgb(46 30 10 / 0.35);
+}
+
+.download:hover {
+  background: #352a1f;
+}
+
+.home:active,
+.download:active {
+  scale: 0.97;
+}
+
+.home:focus-visible,
+.download:focus-visible {
+  outline: 2px solid #b34700;
+  outline-offset: 2px;
+}
+
+.download svg {
+  width: 16px;
+  height: 16px;
+}

@@ -1,0 +1,397 @@
+/*
+ * A photo of Pasha's desk with a blank A4 sheet in it, and the CV printed on that sheet.
+ * Every length follows from --sheet and the rects in scene.ts. At rest nothing is transformed:
+ * this is the reading state, and camera.ts moves away from it and back.
+ */
+
+.scene {
+  --bar-top: calc(env(safe-area-inset-top, 0px) + 12px);
+  --bar-height: 56px;
+}
+
+.room,
+.bar {
+  --cx: calc(var(--px) + var(--pw) / 2);
+  /* Up to 940px wide. Larger only where the photo would not reach the edges of a huge screen. */
+  --sheet: min(
+    var(--full) - 48px,
+    max(940px, 0.5 * var(--full) * var(--pw) / min(var(--cx), 1 - var(--cx)), 100lvh * var(--aspect) * var(--pw))
+  );
+}
+
+.room {
+  --full: 100cqw;
+  --below-bar: calc(var(--bar-top) + var(--bar-height) + 16px);
+  --w: calc(var(--sheet) / var(--pw));
+  --h: calc(var(--w) / var(--aspect));
+  --top: max(var(--below-bar), 100lvh - (1 - var(--py)) * var(--h));
+  --left: calc(50cqw - var(--cx) * var(--w));
+  --tail: 120px;
+
+  position: relative;
+  margin-right: var(--gap, 0px);
+  container-type: inline-size;
+}
+
+.stage {
+  display: flow-root;
+  position: relative;
+  /* Or the browser takes the camera's move for a layout shift and scrolls to make up for it. */
+  overflow-anchor: none;
+  margin-right: calc(-1 * var(--gap, 0px));
+  height: max(100svh, var(--top) + var(--ph) * var(--h) + var(--tail));
+  overflow: hidden;
+  overflow: clip;
+}
+
+.world {
+  position: absolute;
+  top: calc(var(--top) - var(--py) * var(--h));
+  left: var(--left);
+  width: var(--w);
+  height: var(--h);
+  /* The corner of the page, so one camera position moves everything on it alike. */
+  transform-origin: calc(-1 * var(--left)) calc(var(--py) * var(--h) - var(--top));
+  /* Seen only until the photo arrives. */
+  background: #c6c1b8 linear-gradient(#f1f0f1, #f1f0f1) no-repeat;
+  background-position: calc(var(--px) / (1 - var(--pw)) * 100%) calc(var(--py) / (1 - var(--ph)) * 100%);
+  background-size: calc(var(--pw) * 100%) calc(var(--ph) * 100%);
+}
+
+.photo,
+.close {
+  position: absolute;
+  max-width: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.photo {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.close {
+  transition: opacity 0.5s;
+}
+
+:global(html[data-cv]) .close:not([data-ready]) {
+  opacity: 0;
+}
+
+.sheet,
+.target {
+  position: absolute;
+  top: calc(var(--py) * 100%);
+  left: calc(var(--px) * 100%);
+  width: calc(var(--pw) * 100%);
+  height: calc(var(--ph) * 100%);
+}
+
+.sheet {
+  container-type: inline-size;
+}
+
+.target {
+  visibility: hidden;
+  cursor: zoom-in;
+}
+
+:global(html[data-cv="wide"]) .target {
+  visibility: visible;
+}
+
+.target:focus-visible {
+  outline: 8px solid #ff6900;
+  outline-offset: 8px;
+}
+
+.long {
+  display: none;
+}
+
+.screen {
+  position: fixed;
+  top: 0;
+  width: 100px;
+  height: 100lvh;
+  overflow-y: scroll;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/*
+ * The menu: a strip of warm glass over the page. The tint alone keeps the dark text at AA contrast, even
+ * over solid black. The opacity has to sit on this very element, or the glass would stop blurring while it fades.
+ */
+.bar {
+  --full: 100%;
+
+  position: fixed;
+  top: var(--bar-top);
+  right: var(--gap, 0px);
+  left: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: var(--sheet);
+  height: var(--bar-height);
+  margin: 0 auto;
+  padding: 0 6px;
+  border-radius: calc(var(--bar-height) / 2);
+  background-color: rgb(255 248 236 / 0.52);
+  color: #140d06;
+  font-size: 15px;
+  font-weight: 500;
+  backdrop-filter: blur(8px) saturate(1.4);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.9),
+    inset 0 0 0 0.5px rgb(255 255 255 / 0.5),
+    inset 0 -10px 16px -12px rgb(255 255 255 / 0.6),
+    0 0 0 0.5px rgb(70 46 16 / 0.14),
+    0 2px 5px rgb(46 30 10 / 0.1),
+    0 14px 30px -10px rgb(46 30 10 / 0.38);
+}
+
+/* Chrome on a computer also bends the page at the rim, as thick glass does. */
+@media (min-width: 760px) and (pointer: fine) {
+  .bar[data-lens] {
+    backdrop-filter: blur(5px) url("#cv-glass-lens") saturate(1.4);
+  }
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .bar {
+    background-color: #f8efdf;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .bar,
+  .bar[data-lens] {
+    background-color: #f8efdf;
+    backdrop-filter: none;
+  }
+}
+
+/* The way back up. */
+.pill {
+  display: none;
+  position: fixed;
+  right: calc(max(20px, env(safe-area-inset-right)) + var(--gap, 0px));
+  bottom: max(20px, env(safe-area-inset-bottom));
+  z-index: 3;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 18px 0 15px;
+  border-radius: 22px;
+  background: #2a2119;
+  color: #fff8ec;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow:
+    0 1px 2px rgb(46 30 10 / 0.3),
+    0 8px 20px -4px rgb(46 30 10 / 0.4);
+  transition:
+    opacity 0.4s,
+    background 0.2s,
+    scale 0.15s;
+}
+
+:global(html[data-cv]) .pill {
+  display: inline-flex;
+}
+
+.pill:hover {
+  background: #43362a;
+}
+
+.pill:active {
+  scale: 0.97;
+}
+
+.pill:focus-visible {
+  outline: 2px solid #ff6900;
+  outline-offset: 3px;
+}
+
+.pill svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Camera states. */
+:global(html[data-cv="opening"]),
+:global(html[data-cv="landing"]),
+:global(html[data-cv="moving"]),
+:global(html[data-cv="wide"]) {
+  overflow: hidden;
+}
+
+/* Hiding a classic scrollbar widens the page. The layout keeps its width, and only the photo uses the gap. */
+:global(html[data-cv]:not([data-cv="read"])) :is(.room, .bar, .pill) {
+  --gap: var(--scrollbar, 0px);
+}
+
+:global(html:is([data-cv="opening"], [data-cv="landing"], [data-cv="moving"])) :is(.world, .long) {
+  will-change: transform, opacity;
+}
+
+:global(html:is([data-cv="opening"], [data-cv="landing"], [data-cv="moving"])) .sheet {
+  pointer-events: none;
+}
+
+/* camera.ts fades the bar out as it rises and in as it lands. */
+:global(html[data-cv]:not([data-cv="read"])) .bar {
+  opacity: 0;
+  pointer-events: none;
+}
+
+:global(html:is([data-cv="opening"], [data-cv="wide"])) .bar {
+  visibility: hidden;
+}
+
+:global(html[data-cv="opening"]) :is(.world, .long),
+:global(html:is([data-cv="opening"], [data-cv="landing"])) .pill {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media screen and (max-width: 759.98px) {
+  .scene {
+    --bar-top: calc(env(safe-area-inset-top, 0px) + 10px);
+  }
+
+  .room,
+  .bar {
+    --sheet: calc(var(--full) - 20px);
+  }
+
+  .room {
+    --below-bar: calc(var(--bar-top) + var(--bar-height) + 12px);
+    --top: var(--below-bar);
+    --tail: 96px;
+    /* The stretch of desk repeated beside the long sheet, as fractions of the photo. */
+    --from: calc(var(--py) + 0.1);
+    --to: calc(var(--py) + var(--ph) - 0.05);
+    --beside: 40px;
+  }
+
+  .stage {
+    height: auto;
+    min-height: 100svh;
+    padding: var(--top) 10px var(--tail);
+  }
+
+  /* The photo ends above the foot of a tall phone, so the bare desk goes on as its own reflection. */
+  .world::after {
+    content: "";
+    position: absolute;
+    inset: 100% 0 auto;
+    height: 40%;
+    background: var(--phone-photo) 0 100% / var(--w) var(--h);
+    transform: scaleY(-1);
+  }
+
+  /* The miniature is for the camera. The long sheet is what you read. */
+  :global(html:not([data-cv])) .sheet,
+  :global(html[data-cv="read"]) .sheet {
+    visibility: hidden;
+  }
+
+  .long {
+    display: block;
+    position: relative;
+    width: var(--sheet);
+    transform-origin: -10px calc(-1 * var(--top));
+  }
+
+  :global(html:is([data-cv="landing"], [data-cv="wide"])) .long {
+    opacity: 0;
+  }
+
+  :global(html[data-cv="wide"]) .long {
+    visibility: hidden;
+  }
+
+  /* Real desk all the way down: the stretch beside the sheet, mirrored back and forth… */
+  .longDesk {
+    position: absolute;
+    top: calc((var(--to) - var(--py)) * var(--h));
+    right: calc(-1 * var(--beside));
+    bottom: calc(-1 * var(--tail));
+    left: calc(-1 * var(--beside));
+    overflow: hidden;
+  }
+
+  .longDesk i,
+  .longDesk::after {
+    display: block;
+    background: var(--phone-photo) no-repeat;
+    background-size: var(--w) var(--h);
+    background-position-x: calc(var(--beside) - var(--px) * var(--w));
+  }
+
+  .longDesk i {
+    height: calc((var(--to) - var(--from)) * var(--h));
+    background-position-y: calc(-1 * var(--from) * var(--h));
+  }
+
+  .longDesk i:nth-child(odd) {
+    transform: scaleY(-1);
+  }
+
+  /* …and the photo's own foot of the sheet at the end. */
+  .longDesk::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: calc(0.12 * var(--h) + var(--tail));
+    background-position-y: calc(-1 * (var(--py) + var(--ph) - 0.12) * var(--h));
+    mask-image: linear-gradient(transparent, #000 60px);
+  }
+
+  /* The photographed sheet drawn out to the length of the text: same paper, same window light. */
+  .longPaper {
+    /* A little inside the sheet, or its lit top and bottom edges would be drawn out too. */
+    --y: calc(var(--py) + 0.015);
+    --part: calc(var(--ph) - 0.03);
+
+    position: absolute;
+    inset: 0;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .28 0 0 0 0 .26 0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23p)'/%3E%3C/svg%3E"),
+      var(--phone-photo) calc(var(--px) / (1 - var(--pw)) * 100%) calc(var(--y) / (1 - var(--part)) * 100%) /
+        calc(100% / var(--pw)) calc(100% / var(--part)),
+      #f1f0f1;
+  }
+}
+
+@media print {
+  .bar,
+  .photo,
+  .close,
+  .target,
+  .long,
+  .pill {
+    display: none !important;
+  }
+
+  .stage,
+  .world,
+  .sheet {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    background: none;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
