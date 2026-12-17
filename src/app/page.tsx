@@ -144,7 +144,7 @@ const groups: { title: string; rows: Row[]; extra?: ReactNode }[] = [
     ],
   },
   {
-    title: "Fun",
+    title: "Life & Fun",
     rows: [
       { name: "My First 10 Pull-Ups", fact: "Charts and video", href: "/pull-ups", preview: pullUps },
       { name: "Year Wrapped", links: [{ label: "2025", href: "/wrapped" }], preview: wrapped },
