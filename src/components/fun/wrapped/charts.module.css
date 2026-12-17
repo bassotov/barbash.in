@@ -1,0 +1,138 @@
+/* 53 weeks: 26 in the first half, 27 in the second. The last gap hangs outside the column, so the squares end flush.
+   Heights are reserved here because the charts only draw once they have been measured. */
+.year {
+  --gap: 3px;
+  --months: 26px;
+  display: grid;
+  grid-template-columns: minmax(0, 26fr) minmax(0, 27fr);
+  margin-right: calc(-1 * var(--gap));
+}
+
+.before,
+.after {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* Holds the chart's height: the month labels, then seven squares. */
+.before::before,
+.after::before {
+  content: "";
+  grid-area: 1 / 1;
+  padding-top: calc(var(--months) + 100% * 7 / var(--weeks));
+}
+
+.before > *,
+.after > * {
+  grid-area: 1 / 1;
+}
+
+.before {
+  --weeks: 26;
+}
+
+.after {
+  --weeks: 27;
+}
+
+/* 30 and 31 December 2024. */
+.before svg > g > g > g:nth-child(-n + 2) {
+  visibility: hidden;
+}
+
+.year svg {
+  display: block;
+}
+
+.year svg rect {
+  cursor: default !important;
+}
+
+/* bklit's tooltip panel, cut down to one line of text. */
+.tip [data-slot="tooltip-panel-surface"] {
+  min-width: 0;
+  padding: 3px 10px;
+  border: 0;
+  border-radius: 8px;
+  font-size: 15px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  box-shadow: none;
+}
+
+.tip [data-slot="tooltip-panel-surface"]::before {
+  display: none;
+}
+
+.months {
+  --label: 92px;
+  position: relative;
+}
+
+.months dl > div {
+  display: flex;
+  justify-content: space-between;
+  line-height: 30px;
+}
+
+.months dt {
+  color: var(--mid);
+}
+
+.months dd {
+  font-variant-numeric: tabular-nums;
+}
+
+.bars {
+  position: absolute;
+  /* bklit leaves headroom past the longest bar, so the box may run under the numbers without the bar doing so. */
+  inset: 0 44px 0 var(--label);
+  /* bklit puts a fixed-width bar at the top of its 30px row; this centres the 9px bar. */
+  translate: 0 10.5px;
+  pointer-events: none;
+}
+
+.line {
+  height: 214px;
+}
+
+.line svg {
+  overflow: visible;
+}
+
+.notes line {
+  stroke: var(--line);
+}
+
+.notes circle {
+  fill: var(--orange);
+  stroke: var(--paper);
+  stroke-width: 2;
+}
+
+.notes text {
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  fill: var(--mid);
+}
+
+.notes .total {
+  fill: var(--ink);
+}
+
+@media (max-width: 560px) {
+  .year {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .before {
+    width: calc(100% * 26 / 27);
+  }
+}
+
+@media (max-width: 359px) {
+  .bars {
+    right: 56px;
+  }
+}

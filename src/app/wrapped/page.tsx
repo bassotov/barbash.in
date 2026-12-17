@@ -1,7 +1,23 @@
-import type { Metadata } from "next";
-import { PullUpInfographic } from "@/components/pull-up-infographic";
-import Image from "next/image";
+import type { Metadata, Viewport } from "next";
+import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
+import type { CSSProperties, ReactNode } from "react";
+import pullUps from "@/assets/previews/pull-ups.webp";
+import github from "@/assets/wrapped/github.webp";
+import linkedin from "@/assets/wrapped/linkedin.webp";
+import spotify from "@/assets/wrapped/spotify.webp";
+import whoop from "@/assets/wrapped/whoop.webp";
+import x from "@/assets/wrapped/x.webp";
+import { MonthBars } from "@/components/fun/wrapped/month-bars";
+import { TuesdayLine } from "@/components/fun/wrapped/tuesday-line";
+import { YearHeatmap } from "@/components/fun/wrapped/year-heatmap";
+import { SiteShell } from "@/components/site/site-shell";
+import { body } from "@/content/wrapped-2025";
+import { THEME_COLOR } from "@/lib/theme";
+import { cn } from "@/lib/utils";
+import css from "./wrapped.module.css";
+
+export const viewport: Viewport = { themeColor: THEME_COLOR, viewportFit: "cover" };
 
 export const metadata: Metadata = {
   title: "2025 Wrapped",
@@ -21,149 +37,119 @@ export const metadata: Metadata = {
     images: ["/og-image.png"],
   },
 };
-import {
-  Music,
-  Activity,
-  Github,
-  Linkedin,
-  Twitter,
-  ArrowLeft,
-} from "lucide-react";
+
+/** Order in the opening: lower numbers come into focus first. */
+const at = (i: number) => ({ "--i": i }) as CSSProperties;
+
+type PartProps = {
+  i: number;
+  name: string;
+  href?: string;
+  /** The original screenshot. Comes into focus beside the part you point at, when there is room. */
+  picture: StaticImageData;
+  /** Runs the full width above the text. */
+  lead?: ReactNode;
+  children: ReactNode;
+};
+
+function Part({ i, name, href, picture, lead, children }: PartProps) {
+  const portrait = picture.height > picture.width;
+  return (
+    <section className={cn(css.block, css.focus)} style={at(i)}>
+      <div className={css.sharp}>
+        {lead && <div className={css.year}>{lead}</div>}
+        <div className={css.part}>
+          <h2>
+            {href ? (
+              <a href={href} target="_blank" rel="noreferrer">
+                {name}
+              </a>
+            ) : (
+              name
+            )}
+          </h2>
+          <div>{children}</div>
+        </div>
+      </div>
+      {/* Decorative: the text says it all. Hidden on phones, where lazy loading also skips the download. */}
+      <span className={cn(css.picture, portrait && css.portrait)} aria-hidden>
+        <Image src={picture} alt="" sizes="280px" />
+      </span>
+    </section>
+  );
+}
 
 export default function WrappedPage() {
   return (
-    <div className="min-h-screen bg-background">
-      <main className="mx-auto max-w-5xl px-4 py-8 md:py-16">
-        <Link
-          href="/"
-          className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors mb-6"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          Back
-        </Link>
-
-        <h1 className="text-3xl md:text-4xl font-bold tracking-tight mb-6">
-          2025 Wrapped
+    <SiteShell>
+      <main>
+        <h1 className={cn(css.intro, css.focus)} style={at(0)}>
+          In <b>2025</b> I started coding, launched three projects and had my music played in three countries.
         </h1>
 
-        {/* GitHub Contributions - Full width */}
-        <Link
-          href="https://github.com/bassotov"
-          target="_blank"
-          className="group relative block w-full aspect-[3.4/1] overflow-hidden rounded-xl mb-4"
-        >
-          <Image
-            src="/Github.png"
-            alt="GitHub 2025 Contributions"
-            fill
-            className="object-cover scale-105 transition-transform duration-300 group-hover:scale-[1.08]"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
-          <div className="absolute bottom-3 left-4">
-            <h3 className="text-white font-semibold text-lg flex items-center gap-2">
-              <Github className="h-5 w-5" />
-              GitHub
-            </h3>
-            <p className="text-white/70 text-sm">Started coding in July – 3 projects launched</p>
-          </div>
-        </Link>
+        <div className={css.story}>
+          <Part i={1} name="GitHub" href="https://github.com/bassotov" picture={github} lead={<YearHeatmap />}>
+            <p>
+              For 192 days, nothing. I started on 12 July and made 280 contributions by the end of the year. The busiest
+              day was Christmas, with 15.
+            </p>
+          </Part>
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          {/* WHOOP - Vertical */}
-          <Link
-            href="https://join.whoop.com/6940A345"
-            target="_blank"
-            className="group relative aspect-[9/16] overflow-hidden rounded-xl"
-          >
-            <Image
-              src="/whoop-wrapped.PNG"
-              alt="WHOOP 2025 Wrapped"
-              fill
-              className="object-cover transition-transform duration-300 group-hover:scale-105"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
-            <div className="absolute bottom-3 left-3 right-3">
-              <h3 className="text-white font-semibold text-lg flex items-center gap-2">
-                <Activity className="h-5 w-5" />
-                WHOOP
-              </h3>
-              <p className="text-white/70 text-sm">~130 workouts in 2025</p>
+          <Part i={3} name="WHOOP" href="https://join.whoop.com/6940A345" picture={whoop}>
+            <p>
+              It puts my age at 26.1, which is 2.8 years younger than I am. About 130 workouts, 149 walks and a streak of
+              349 days.
+            </p>
+            <ul className={css.days}>
+              {body.map(({ date, what, value }) => (
+                <li key={what}>
+                  <span>{date}</span>
+                  <span>{what}</span>
+                  <span>{value}</span>
+                </li>
+              ))}
+            </ul>
+          </Part>
+
+          <Part i={4} name="Spotify" href="https://open.spotify.com/artist/1mkiGsuSOF25ft6cRMEktM" picture={spotify}>
+            <p>
+              As an artist I had 3 listeners in 3 countries. They streamed me 18 times, 42 minutes in all. As a listener I
+              was in the top 1% of Sleep Token fans.
+            </p>
+          </Part>
+
+          <Part i={5} name="X" href="https://x.com/pasha_barbashin" picture={x}>
+            <p>
+              From 0 to 45 followers in six months. December brought more impressions than the five months before it put
+              together.
+            </p>
+            <div className={css.chart}>
+              <MonthBars />
             </div>
-          </Link>
+          </Part>
 
-          {/* Spotify - Vertical */}
-          <Link
-            href="https://open.spotify.com/artist/1mkiGsuSOF25ft6cRMEktM"
-            target="_blank"
-            className="group relative aspect-[9/16] overflow-hidden rounded-xl"
-          >
-            <Image
-              src="/spotify-wrapped.JPG"
-              alt="Spotify 2025 Wrapped"
-              fill
-              className="object-cover transition-transform duration-300 group-hover:scale-105"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
-            <div className="absolute bottom-3 left-3 right-3">
-              <h3 className="text-white font-semibold text-lg flex items-center gap-2">
-                <Music className="h-5 w-5" />
-                Spotify
-              </h3>
-              <p className="text-white/70 text-sm">Top-1% Sleep Token fan</p>
+          <Part i={6} name="LinkedIn" href="https://www.linkedin.com/in/bassotov/" picture={linkedin}>
+            <p>
+              Zero impressions until 20 October, 20,644 by 25 December. It climbs in steps, and every step starts on a
+              Tuesday.
+            </p>
+            <div className={css.chart}>
+              <TuesdayLine />
             </div>
-          </Link>
+          </Part>
 
-          {/* Horizontal cards container */}
-          <div className="col-span-2 row-span-1 md:row-span-1 flex flex-col gap-4 aspect-square md:aspect-auto md:h-full">
-            {/* Twitter/X - Horizontal */}
-            <Link
-              href="https://x.com/pasha_barbashin"
-              target="_blank"
-              className="group relative flex-1 overflow-hidden rounded-xl"
-            >
-              <Image
-                src="/Twitter-wrapped.png"
-                alt="X 2025 Wrapped"
-                fill
-                className="object-cover transition-transform duration-300 group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
-              <div className="absolute bottom-3 left-3 right-3">
-                <h3 className="text-white font-semibold text-lg flex items-center gap-2">
-                  <Twitter className="h-5 w-5" />
-                  X / Twitter
-                </h3>
-                <p className="text-white/70 text-sm">0 → 45 followers in 6 months</p>
-              </div>
-            </Link>
-
-            {/* LinkedIn - Horizontal */}
-            <Link
-              href="https://www.linkedin.com/in/bassotov/"
-              target="_blank"
-              className="group relative flex-1 overflow-hidden rounded-xl"
-            >
-              <Image
-                src="/LinkedIn-wrapped.png"
-                alt="LinkedIn 2025 Wrapped"
-                fill
-                className="object-cover transition-transform duration-300 group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
-              <div className="absolute bottom-3 left-3 right-3">
-                <h3 className="text-white font-semibold text-lg flex items-center gap-2">
-                  <Linkedin className="h-5 w-5" />
-                  LinkedIn
-                </h3>
-                <p className="text-white/70 text-sm">20k impressions since October</p>
-              </div>
-            </Link>
-          </div>
+          <Part i={7} name="Pull-ups" picture={pullUps}>
+            <p>
+              These got <Link href="/pull-ups">a page of their own</Link>.
+            </p>
+          </Part>
         </div>
 
-        {/* Pull-Up Progress Infographic */}
-        <PullUpInfographic />
+        <p className={cn(css.end, css.focus)} style={at(8)}>
+          <span>~ means I read it off a chart.</span>
+          <Link href="/">Home</Link>
+        </p>
       </main>
-    </div>
+    </SiteShell>
   );
 }

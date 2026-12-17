@@ -1,7 +1,11 @@
-import type { Metadata } from "next";
-import { PullUpInfographic } from "@/components/pull-up-infographic";
+import type { Metadata, Viewport } from "next";
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import css from "@/components/fun/pull-ups/pull-ups.module.css";
+import { Year } from "@/components/fun/pull-ups/year";
+import { SiteShell } from "@/components/site/site-shell";
+import { THEME_COLOR } from "@/lib/theme";
+
+export const viewport: Viewport = { themeColor: THEME_COLOR, viewportFit: "cover" };
 
 export const metadata: Metadata = {
   title: "My First 10 Pull-Ups",
@@ -24,18 +28,23 @@ export const metadata: Metadata = {
 
 export default function PullUpsPage() {
   return (
-    <div className="dark min-h-screen bg-[#0a0a0a]">
-      <main className="mx-auto max-w-3xl px-4 py-8 md:py-16">
-        <Link
-          href="/"
-          className="flex items-center gap-2 text-[#888] hover:text-white transition-colors mb-6"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          Back
-        </Link>
-
-        <PullUpInfographic forceDark />
+    <SiteShell>
+      <main>
+        <h1 className={css.intro}>
+          I spent six sessions in January 2024 doing <b>zero pull-ups</b>. On 1&nbsp;December I did <b>ten in a row</b>.
+        </h1>
+        <Year />
+        <div className={css.end}>
+          <p>The data ends in December, at ten.</p>
+          <p className={css.links}>
+            <a href="https://www.youtube.com/watch?v=k2_vdUDCmJc" target="_blank" rel="noreferrer">
+              Video
+            </a>
+            <Link href="/wrapped">2025 Wrapped</Link>
+            <Link href="/">Home</Link>
+          </p>
+        </div>
       </main>
-    </div>
+    </SiteShell>
   );
 }

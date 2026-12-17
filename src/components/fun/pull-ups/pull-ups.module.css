@@ -1,0 +1,193 @@
+/* Colours come from SiteShell. Two type sizes, like the homepage: 23px for the opening line, 15px for the rest. */
+
+.intro {
+  margin: 36px 0 0;
+  font-size: 23px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: -0.012em;
+  color: var(--mid);
+  text-wrap: pretty;
+}
+
+.intro b,
+.caption b {
+  font-weight: 500;
+  color: var(--ink);
+}
+
+/* Clips the empty ends of .plot, which are wider than the page padding on large phones. The 16px leave
+   room for the focus ring and the last month's label. */
+.figure {
+  margin: 44px -16px 0;
+  padding: 0 16px;
+  overflow-x: clip;
+}
+
+.caption {
+  color: var(--mid);
+  font-variant-numeric: tabular-nums;
+}
+
+.chart {
+  position: relative;
+  margin-top: 12px;
+  cursor: default;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.chart:focus {
+  outline: none;
+}
+
+.chart:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 8px;
+  border-radius: 4px;
+}
+
+.sets {
+  height: 282px;
+}
+
+.volume {
+  height: 314px;
+}
+
+/* bklit pads a band chart by half a column at each end. Widening it by that much puts January and December
+   flush with the text: (12 + gap) / (12 - gap), with gap 0.5. */
+.plot {
+  position: absolute;
+  inset: 0 -4.348%;
+  pointer-events: none;
+}
+
+.mark {
+  transition: opacity 0.2s;
+}
+
+.faded {
+  opacity: 0.25;
+}
+
+.rep {
+  transform-box: fill-box;
+  animation: rep 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
+@keyframes rep {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.value,
+.month {
+  font-size: 15px;
+  text-anchor: middle;
+  font-variant-numeric: tabular-nums;
+}
+
+.value {
+  fill: var(--ink);
+}
+
+.month {
+  fill: var(--mid);
+  transition: fill 0.2s;
+}
+
+.current {
+  fill: var(--ink);
+}
+
+.note {
+  font-size: 15px;
+  font-weight: 500;
+  text-anchor: end;
+  fill: var(--ink);
+}
+
+.dates {
+  margin-top: 20px;
+}
+
+.dates li {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr);
+  line-height: 30px;
+  cursor: default;
+  transition:
+    opacity 0.45s cubic-bezier(0.3, 0, 0.2, 1),
+    filter 0.45s cubic-bezier(0.3, 0, 0.2, 1);
+}
+
+.dates span {
+  color: var(--mid);
+  font-variant-numeric: tabular-nums;
+}
+
+.behind {
+  opacity: 0.45;
+  filter: blur(1.5px);
+}
+
+.text {
+  margin-top: 44px;
+  text-wrap: pretty;
+}
+
+.end {
+  margin-top: 44px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.links {
+  display: flex;
+  margin: 4px 0 0 -9px;
+}
+
+.links a {
+  padding: 8px 9px;
+  font-weight: 500;
+  text-decoration: underline transparent 1.5px;
+  text-underline-offset: 5px;
+  transition: text-decoration-color 0.15s;
+}
+
+.links a:hover {
+  text-decoration-color: var(--orange);
+}
+
+@media (max-width: 560px) {
+  .intro {
+    margin-top: 28px;
+    font-size: 21px;
+  }
+  /* Two lines are always kept, so picking a month never moves the chart under the finger. */
+  .caption {
+    min-height: 3em;
+  }
+  .links a {
+    padding: 11px 9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rep {
+    animation: none;
+  }
+  .mark,
+  .month,
+  .dates li {
+    transition: none;
+  }
+  .behind {
+    filter: none;
+  }
+}
