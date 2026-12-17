@@ -15,23 +15,27 @@
   color: var(--ink);
 }
 
-/* Rack focus, as on the homepage: the part you point at stays sharp, the rest falls back. */
+/* Rack focus: the part you point at stays sharp, the rest falls back out of focus, quickly. Each part keeps a layer of
+   its own for good: a fade that made one and dropped it when it ended is what made the parts shake and the blur step in
+   Safari. Leaving the story waits 0.1s, so crossing a gap never flashes. */
 .sharp {
+  will-change: opacity, filter;
   transition:
-    opacity 0.8s cubic-bezier(0.3, 0, 0.2, 1) 0.12s,
-    filter 0.8s cubic-bezier(0.3, 0, 0.2, 1) 0.12s;
+    opacity 0.22s cubic-bezier(0.3, 0, 0.2, 1) 0.1s,
+    filter 0.22s cubic-bezier(0.3, 0, 0.2, 1) 0.1s;
 }
 
 @media (hover: hover) {
   .story:has(.block:hover) .block:not(:hover) .sharp {
     opacity: 0.45;
     filter: blur(2px);
-    transition-duration: 0.6s;
-    transition-delay: 0.05s;
-  }
-  .block:hover .sharp {
-    transition-duration: 0.45s;
+    transition-duration: 0.14s;
     transition-delay: 0s;
+  }
+  /* A part comes into focus only once the pointer rests on it, so the ones it crosses on the way stay still. */
+  .block:hover .sharp {
+    transition-duration: 0.12s;
+    transition-delay: 0.04s;
   }
 }
 
@@ -53,20 +57,17 @@
     width: 280px;
     visibility: hidden;
     opacity: 0;
-    filter: blur(10px);
+    /* Grows out of the part instead of coming out of a blur, on a layer it keeps for good. Why: home.module.css,
+       .preview. */
     translate: 0 -50%;
+    scale: 0.96;
+    transform-origin: left center;
+    will-change: opacity, scale;
     pointer-events: none;
     transition:
       opacity 0.3s,
-      filter 0.3s,
+      scale 0.3s,
       visibility 0.3s;
-  }
-
-  /* Room for the shadow while the blur runs. Why: home.module.css, .preview::before. */
-  .picture::before {
-    content: "";
-    position: absolute;
-    inset: -52px;
   }
 
   .portrait {
@@ -86,9 +87,9 @@
   .block:is(:hover, :has(:focus-visible)) .picture {
     visibility: visible;
     opacity: 1;
-    filter: blur(0);
+    scale: 1;
     transition-duration: 0.55s;
-    transition-delay: 0.06s;
+    transition-delay: 0.08s;
     transition-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
   }
 }
@@ -212,8 +213,10 @@
   .focus {
     animation: none;
   }
-  .sharp,
-  .picture {
+  .sharp {
     filter: none !important;
+  }
+  .picture {
+    scale: none !important;
   }
 }
