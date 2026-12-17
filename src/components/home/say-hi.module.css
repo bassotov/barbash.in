@@ -1,0 +1,290 @@
+/* Colours: the --room set in globals.css. */
+.room {
+  position: relative;
+  /* Runs up behind the page's rounded corners. */
+  margin-top: -28px;
+  overflow: clip;
+  background: var(--room);
+  color: var(--room-ink);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Pinned under the page, so scrolling on lifts the page off it. Phones keep a plain section:
+   Safari tints its toolbar from sticky elements, and would paint it dark over the light page.
+   Pinned, it has to fit the window: it never scrolls, so anything taller than 680px is lost. */
+@media (min-width: 768px) and (min-height: 680px) {
+  .room {
+    position: sticky;
+    bottom: 0;
+  }
+}
+
+.inner {
+  max-width: 1088px;
+  margin: 0 auto;
+  padding: 156px 40px 16px;
+}
+
+/* In the empty band above the two columns, so it never meets the text or the field. */
+.postmark {
+  position: absolute;
+  top: 26px;
+  right: max(-22px, calc(50% - 690px));
+  width: 364px;
+  height: auto;
+  color: var(--room-ink);
+  opacity: 0.38;
+  rotate: 9deg;
+  transform-origin: 75.6% 50%;
+  pointer-events: none;
+  user-select: none;
+}
+
+.upper {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 400px;
+  gap: 40px;
+  align-items: end;
+}
+
+.title {
+  font-size: 36px;
+  font-weight: 500;
+  line-height: 1.16;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+@media (min-width: 1024px) {
+  .title > span {
+    display: block;
+  }
+}
+
+.follow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 26px;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 47px;
+  padding: 0 16px 0 20px;
+  border-radius: 99px;
+  /* The subscribe field beside them is set to the same two colours in beehiiv. */
+  border: 1px solid #3b3731;
+  background: #28251f;
+  color: var(--room-ink);
+  font-weight: 500;
+  transition:
+    background 0.2s,
+    border-color 0.2s;
+}
+
+.pill:hover {
+  border-color: #59534a;
+  background: #332f28;
+}
+
+.pill svg {
+  width: 16px;
+  height: 16px;
+  opacity: 0.55;
+}
+
+.letter {
+  font-size: 20.5px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.016em;
+  text-wrap: balance;
+}
+
+.about {
+  margin-top: 2px;
+  color: var(--room-mid);
+}
+
+/* Exactly the size of the subscribe field. */
+.form {
+  width: 400px;
+  max-width: 100%;
+  height: 47px;
+  margin-top: 16px;
+  overflow: hidden;
+  border-radius: 9px;
+  /* The field's own page is light. Without this, browsers put a solid sheet behind it in dark. */
+  color-scheme: light;
+}
+
+/* The one big thing here: 16 letters that are 7.6 times as wide as they are tall, so the size follows
+   from the width. */
+.mail {
+  container-type: inline-size;
+  margin-top: 44px;
+}
+
+.mail a {
+  display: block;
+  width: max-content;
+  margin-left: -0.07em;
+  font-size: 13.35cqw;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.05em;
+  transition: color 0.2s;
+}
+
+.mail a:hover {
+  color: var(--orange);
+}
+
+/* Sits in the space beside the descenders. */
+.copy {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  margin: 0 -10px 0 auto;
+  padding: 0 10px;
+  border-radius: 8px;
+  color: var(--room-mid);
+  cursor: pointer;
+  transition:
+    color 0.15s,
+    background 0.15s;
+}
+
+.copy:hover {
+  background: var(--room-wash);
+  color: var(--room-ink);
+}
+
+.copy svg,
+.base a svg {
+  width: 15px;
+  height: 15px;
+}
+
+.base {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--room-line);
+  color: var(--room-mid);
+  font-variant-numeric: tabular-nums;
+}
+
+.local {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.base a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 0;
+  transition: color 0.15s;
+}
+
+.base a:hover {
+  color: var(--room-ink);
+}
+
+.dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 9px;
+  border-radius: 50%;
+  background: var(--orange);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--orange) 22%, transparent);
+  vertical-align: 1.5px;
+}
+
+.room :is(a, button):focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 3px;
+}
+
+/* The newsletter title reaches under the ring here. */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .postmark {
+    width: 316px;
+  }
+}
+
+@media (max-width: 767px) {
+  .postmark {
+    top: 30px;
+    right: -18px;
+    width: 226px;
+  }
+  .upper {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 52px;
+  }
+}
+
+/* The left column is narrow here, so the headline takes a third row and the top gives some back. */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .inner {
+    padding-top: 124px;
+  }
+  .title {
+    font-size: 30px;
+  }
+}
+
+/* Two by two: four pills in a ragged wrap look accidental. */
+@media (max-width: 520px), (min-width: 768px) and (max-width: 1023px) {
+  .follow {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .inner {
+    padding: 138px 20px 20px;
+  }
+  .title {
+    font-size: 30px;
+  }
+  .copy {
+    min-height: 44px;
+    margin: 4px auto 0 -10px;
+  }
+  .base {
+    margin-top: 20px;
+  }
+  .local {
+    gap: 8px;
+  }
+}
+
+/* No room for the words beside the clock and three 40px targets. The arrow stays, the name is still read out. */
+@media (max-width: 385px) {
+  .postmark {
+    width: 196px;
+  }
+  .base a {
+    min-width: 40px;
+    justify-content: flex-end;
+  }
+  .base a span {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+}

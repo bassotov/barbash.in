@@ -5,6 +5,7 @@ export function NewsletterSubscribe() {
       className="beehiiv-embed !w-full !max-w-[432px] h-[87px] border-0 bg-transparent"
       data-test-id="beehiiv-embed"
       scrolling="no"
+      loading="lazy"
       title="Subscribe to Above Average"
     />
   );

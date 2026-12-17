@@ -1,0 +1,433 @@
+/* Colours: globals.css. Two type sizes on purpose: 20.5px for the intro, 15px for everything else. */
+
+.pic {
+  display: block;
+  width: 64px;
+  height: 64px;
+  margin-top: 36px;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 1px var(--edge),
+    0 6px 16px -6px var(--shade);
+}
+
+.intro {
+  margin: 18px 0 12px;
+  font-size: 20.5px;
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: -0.016em;
+  color: var(--mid);
+  text-wrap: pretty;
+}
+
+/* One sentence per row once the column has its full 640px. The second one is 627px wide at this size. */
+@media (min-width: 688px) {
+  .intro > span {
+    display: block;
+  }
+}
+
+.intro b {
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.mark {
+  border-radius: 4px;
+  font-weight: 500;
+  color: var(--ink);
+  white-space: nowrap;
+  transition:
+    background 0.15s,
+    box-shadow 0.15s;
+}
+
+.mark:hover {
+  background: var(--wash);
+  box-shadow: 0 0 0 4px var(--wash);
+}
+
+/* Sized to the text around it, so it scales with the phone's smaller type. The icon is 1.07em, taller than the
+   capitals (0.7em in Uncut Sans), and sits so its middle is the middle of the capitals: raised by half the
+   difference, which is negative, so it hangs a little below the baseline. */
+.mark .icon {
+  --cap: 0.7em;
+  --size: 1.07em;
+  display: inline-block;
+  width: var(--size);
+  height: var(--size);
+  margin-right: 0.24em;
+  border-radius: 0.22em;
+  vertical-align: calc((var(--cap) - var(--size)) / 2);
+}
+
+/* The ring sits outside, or a black icon would still melt into a dark page. */
+.icon {
+  flex: none;
+  border-radius: 5px;
+  box-shadow: 0 0 0 1px var(--edge);
+}
+
+/* A drawn icon, for a row without an app behind it. */
+.tile {
+  display: grid;
+  place-items: center;
+  background: var(--wash);
+  color: var(--ink);
+}
+
+.tile svg {
+  width: 62%;
+  height: 62%;
+}
+
+.row .icon {
+  width: 20px;
+  height: 20px;
+}
+
+.links {
+  display: flex;
+  margin-left: -9px;
+}
+
+.links a {
+  padding: 8px 9px;
+  font-weight: 500;
+  text-decoration: underline transparent 1.5px;
+  text-underline-offset: 5px;
+  transition: text-decoration-color 0.15s;
+}
+
+.links a:hover {
+  text-decoration-color: var(--orange);
+}
+
+.ledger {
+  margin-top: 32px;
+}
+
+.group {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr);
+  padding-top: 18px;
+}
+
+/* On the group, not the ledger, so the line comes into focus with the rest. */
+.group:first-child {
+  border-top: 1px solid var(--line);
+}
+
+.group h2 {
+  font-weight: 400;
+  line-height: 30px;
+  color: var(--mid);
+}
+
+.item {
+  position: relative;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 30px;
+  text-align: left;
+  /* Coming back into focus is the slow half. The delay also bridges the gaps between groups. */
+  transition:
+    opacity 0.8s cubic-bezier(0.3, 0, 0.2, 1) 0.12s,
+    filter 0.8s cubic-bezier(0.3, 0, 0.2, 1) 0.12s;
+}
+
+button.row {
+  cursor: pointer;
+}
+
+.text {
+  display: flex;
+  gap: 9px;
+  min-width: 0;
+}
+
+.name {
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.what {
+  color: var(--mid);
+}
+
+/* Real columns, all anchored to the right edge so every row lines up with the dates above
+   and the readers below. Left to right: star, score, review count, users, "users". Rows without a rating just leave the
+   first three empty. */
+.facts {
+  display: flex;
+  align-items: baseline;
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--mid);
+}
+
+.rating {
+  display: grid;
+  grid-template-columns: 19px 28px 38px;
+  margin-right: 12px;
+}
+
+.users {
+  display: flex;
+  gap: 0.3em;
+}
+
+/* Room for four digits, so a row that reaches a thousand does not push the ratings out of line. */
+.users > :first-child {
+  min-width: 2.6em;
+  text-align: right;
+}
+
+.fact {
+  min-width: 88px;
+  text-align: right;
+}
+
+.chevron {
+  width: 16px;
+  height: 16px;
+  margin-left: auto;
+  color: var(--mid);
+  transition: rotate 0.3s;
+}
+
+.row[aria-expanded="true"] .chevron {
+  rotate: 180deg;
+}
+
+/* Rack focus: the row you point at stays sharp, its preview comes into focus beside it, the rest falls back. */
+@media (hover: hover) {
+  .ledger:has(.item:hover) .item:not(:hover) .row {
+    opacity: 0.45;
+    filter: blur(1.5px);
+    transition-duration: 0.6s;
+    transition-delay: 0.05s;
+  }
+  .item:hover .row {
+    transition-duration: 0.45s;
+    transition-delay: 0s;
+  }
+}
+
+.ledger:has(:focus-visible) .item:not(:has(:focus-visible)) .row {
+  opacity: 0.45;
+  filter: blur(1.5px);
+}
+
+.preview {
+  display: none;
+}
+
+/* The list of other tools: unfolds under its row, or floats beside it when there is room. */
+.tools {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
+    visibility 0.35s;
+}
+
+.tools > ul {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.toolsOpen {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+
+.tools a {
+  display: block;
+  padding: 9px 12px;
+  border-radius: 8px;
+  transition: background 0.15s;
+}
+
+.tools a:hover {
+  background: var(--wash);
+}
+
+.tools a span {
+  display: block;
+  line-height: 1.4;
+}
+
+.tools a span + span {
+  color: var(--mid);
+}
+
+@media (hover: hover) and (min-width: 1280px) {
+  .preview,
+  .tools {
+    position: absolute;
+    top: 50%;
+    left: 100%;
+    display: block;
+    width: 308px;
+    /* Padding, not a gap, so the pointer can cross to the list without leaving the row. */
+    padding-left: 28px;
+    visibility: hidden;
+    opacity: 0;
+    filter: blur(10px);
+    translate: 0 -50%;
+    transition:
+      opacity 0.3s,
+      filter 0.3s,
+      visibility 0.3s;
+  }
+
+  .preview {
+    pointer-events: none;
+  }
+
+  .preview img,
+  .tools > ul {
+    display: block;
+    width: 280px;
+    border-radius: 10px;
+    box-shadow:
+      0 0 0 1px var(--edge),
+      0 18px 40px -16px var(--shade);
+  }
+
+  .preview img {
+    height: 175px;
+  }
+
+  .tools > ul {
+    padding: 6px;
+    background: var(--paper);
+  }
+
+  .chevron {
+    rotate: -90deg;
+  }
+
+  .row[aria-expanded="true"] .chevron {
+    rotate: -90deg;
+  }
+
+  .item:is(:hover, :has(:focus-visible)) :is(.preview, .tools) {
+    visibility: visible;
+    opacity: 1;
+    filter: blur(0);
+    transition-duration: 0.55s;
+    transition-delay: 0.06s;
+    transition-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+}
+
+
+/* Opening: after the name is written, the page comes into focus from the top down. */
+.focus {
+  --start: 0.85s;
+  --veil: 0.25;
+  animation: focus 0.95s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  animation-delay: calc(var(--start) + var(--i) * 110ms);
+}
+
+@keyframes focus {
+  from {
+    filter: blur(14px);
+    opacity: var(--veil);
+  }
+}
+
+@media (max-width: 560px) {
+  .pic {
+    width: 56px;
+    height: 56px;
+    margin-top: 28px;
+  }
+  /* Sized to the column (100vw less 40px of padding), so every phone breaks the lines in the same places:
+     full rows, and each logo starts one. */
+  .intro {
+    margin: 18px 0 10px;
+    font-size: min(calc((100vw - 40px) * 0.0658), 27px);
+    line-height: 1.48;
+    letter-spacing: -0.022em;
+    text-wrap: wrap;
+  }
+  .links {
+    margin-left: -11px;
+  }
+  .links a {
+    padding: 11px;
+  }
+  .ledger {
+    margin-top: 24px;
+  }
+  .group {
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: 18px;
+  }
+  .row {
+    gap: 12px;
+    min-height: 58px;
+  }
+  .row .icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+  }
+  .text {
+    flex-direction: column;
+    gap: 0;
+  }
+  .text,
+  .facts {
+    line-height: 1.4;
+  }
+  /* No room for ratings next to two lines of text. */
+  .rating {
+    display: none;
+  }
+  .fact {
+    min-width: 0;
+  }
+  .tools > ul {
+    border-radius: 12px;
+    background: var(--wash);
+  }
+  .tools a:hover {
+    background: none;
+  }
+  .tools a {
+    padding: 10px 12px;
+  }
+  /* The name sits alone in the middle first, so nothing shows behind it. */
+  .focus {
+    --start: 1.85s;
+    --veil: 0;
+    animation-delay: calc(var(--start) + var(--i) * 90ms);
+  }
+}
+
+:global(html[data-opened]) .focus {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .focus {
+    animation: none;
+  }
+  .row,
+  .preview,
+  .tools {
+    filter: none !important;
+  }
+}
