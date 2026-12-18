@@ -226,7 +226,7 @@ export default function Home() {
             </span>
           </h1>
 
-          <div className={css.ledger}>
+          <div className={css.ledger} style={at(2)}>
             {groups.map((group, i) => (
               <section key={group.title} className={cn(css.group, css.focus)} style={at(i + 2)}>
                 <h2>{group.title}</h2>

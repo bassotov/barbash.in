@@ -1,11 +1,14 @@
 /* The newsletter's two pages. Colours: globals.css. The library uses the homepage's sizes: 23px for the opening line, 15px
    for the rest. An issue is set for reading: post-body.module.css. */
 
+/* What comes into focus on the library page (.focus) starts on a whole pixel, so its heights are rounded to whole ones.
+   Why: home.module.css. */
+
 .intro {
   margin: 40px 0 0;
   font-size: 23px;
   font-weight: 400;
-  line-height: 1.5;
+  line-height: round(1.5em, 1px);
   letter-spacing: -0.012em;
   color: var(--mid);
   text-wrap: pretty;
@@ -19,6 +22,8 @@
 .actions {
   display: flex;
   gap: 4px 0;
+  /* A link's padding and one line. */
+  height: round(up, calc(1.5em + 16px), 1px);
   margin: 14px 0 0 -9px;
 }
 
@@ -43,11 +48,23 @@
   color: var(--mid);
 }
 
-/* The issues: date on the left, as the homepage puts its labels, title and subtitle on the right. */
-.issues {
+/* The line above the issues is drawn outside the list that blurs and fades in: at the top edge of that layer, Safari
+   showed it, cut it off and showed it again. Here it has no layer and fades in by colour, late, when a blurred hairline
+   would start to show: done when the list's blur is. */
+.list {
   margin-top: 26px;
   border-top: 1px solid var(--line);
+  animation: rule 0.25s ease-in backwards;
+  animation-delay: calc(var(--i) * 110ms + 0.45s);
 }
+
+@keyframes rule {
+  from {
+    border-top-color: transparent;
+  }
+}
+
+/* The issues: date on the left, as the homepage puts its labels, title and subtitle on the right. */
 
 .issue {
   position: relative;
@@ -124,6 +141,10 @@
       opacity 0.3s,
       scale 0.3s,
       visibility 0.3s;
+    /* Not there at all while the list comes into focus: it hangs outside the list's layer. Why: home.module.css,
+       .focus. */
+    animation: hold 0.7s backwards;
+    animation-delay: calc(var(--i) * 110ms);
   }
 
   .preview img {
@@ -255,15 +276,33 @@
   text-decoration-color: var(--orange);
 }
 
-/* The homepage's focus pull, without the wait for the signature. */
+/* The homepage's focus pull, without the wait for the signature. Coming into focus is two animations. The blur runs straight down to nothing in 0.7s: Safari draws any blur under 1px
+   as a full pixel's softness, and an easing that crawls the last pixel (as one curve for both did, for half a second)
+   left the page looking done but soft, then snapping sharp. The fade keeps its soft landing.
+   Each part keeps its layer for good, so nothing changes hands when the fade ends. Why: home.module.css, .focus. */
 .focus {
-  animation: focus 0.95s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  will-change: filter, opacity;
+  animation:
+    focus-blur 0.7s linear backwards,
+    focus-fade 0.95s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
   animation-delay: calc(var(--i) * 110ms);
 }
 
-@keyframes focus {
+@keyframes hold {
+  from,
+  to {
+    display: none;
+  }
+}
+
+@keyframes focus-blur {
   from {
     filter: blur(14px);
+  }
+}
+
+@keyframes focus-fade {
+  from {
     opacity: 0.25;
   }
 }
@@ -300,8 +339,13 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .focus {
+  .focus,
+  .list,
+  .preview {
     animation: none;
+  }
+  .focus {
+    will-change: auto;
   }
   .row {
     --soft: 0 !important;

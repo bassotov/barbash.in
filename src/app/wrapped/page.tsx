@@ -43,27 +43,29 @@ function Part({ i, name, href, picture, lead, children }: PartProps) {
   // Why not <Image>, and why decoding is sync: Preview in app/page.tsx.
   const { props: image } = getImageProps({ src: picture, alt: "", sizes: "280px" });
   return (
-    <section className={cn(css.block, css.focus)} style={at(i)}>
-      <div className={css.sharp}>
-        {lead && <div className={css.year}>{lead}</div>}
-        <div className={css.part}>
-          <h2>
-            {href ? (
-              <a href={href} target="_blank" rel="noreferrer">
-                {name}
-              </a>
-            ) : (
-              name
-            )}
-          </h2>
-          <div>{children}</div>
+    <div className={css.slot} style={at(i)}>
+      <section className={cn(css.block, css.focus)}>
+        <div className={css.sharp}>
+          {lead && <div className={css.year}>{lead}</div>}
+          <div className={css.part}>
+            <h2>
+              {href ? (
+                <a href={href} target="_blank" rel="noreferrer">
+                  {name}
+                </a>
+              ) : (
+                name
+              )}
+            </h2>
+            <div>{children}</div>
+          </div>
         </div>
-      </div>
-      {/* Decorative: the text says it all. Hidden on phones, where lazy loading also skips the download. */}
-      <span className={cn(css.picture, portrait && css.portrait)} aria-hidden>
-        <img {...image} alt="" decoding="sync" />
-      </span>
-    </section>
+        {/* Decorative: the text says it all. Hidden on phones, where lazy loading also skips the download. */}
+        <span className={cn(css.picture, portrait && css.portrait)} aria-hidden>
+          <img {...image} alt="" decoding="sync" />
+        </span>
+      </section>
+    </div>
   );
 }
 
@@ -134,9 +136,11 @@ export default function WrappedPage() {
           </Part>
         </div>
 
-        <p className={cn(css.end, css.focus)} style={at(8)}>
-          <span>~ means I read it off a chart.</span>
-          <Link href="/">Home</Link>
+        <p className={css.end} style={at(8)}>
+          <span className={css.focus}>
+            <span>~ means I read it off a chart.</span>
+            <Link href="/">Home</Link>
+          </span>
         </p>
       </main>
     </SiteShell>

@@ -41,26 +41,28 @@ export default async function NewsletterPage() {
           </a>
         </p>
 
-        <ol className={cn(css.issues, css.focus)} style={at(2)} aria-label="Issues, newest first">
-          {posts.map((post) => (
-            <li key={post.slug} className={css.issue}>
-              <Link href={post.path} className={css.row}>
-                <time dateTime={post.date.toISOString()}>{formatDate(post.date)}</time>
-                <span>
-                  <span className={css.title}>{post.title}</span>
-                  {post.subtitle && <span className={css.subtitle}>{post.subtitle}</span>}
-                </span>
-              </Link>
-              {post.thumbnail && (
-                // Decorative: the row says it all. Hidden on phones, where lazy loading also skips the download.
-                <span className={css.preview} aria-hidden>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={sized(post.thumbnail, 560) ?? post.thumbnail} alt="" width={280} height={147} loading="lazy" />
-                </span>
-              )}
-            </li>
-          ))}
-        </ol>
+        <div className={css.list} style={at(2)}>
+          <ol className={cn(css.issues, css.focus)} aria-label="Issues, newest first">
+            {posts.map((post) => (
+              <li key={post.slug} className={css.issue}>
+                <Link href={post.path} className={css.row}>
+                  <time dateTime={post.date.toISOString()}>{formatDate(post.date)}</time>
+                  <span>
+                    <span className={css.title}>{post.title}</span>
+                    {post.subtitle && <span className={css.subtitle}>{post.subtitle}</span>}
+                  </span>
+                </Link>
+                {post.thumbnail && (
+                  // Decorative: the row says it all. Hidden on phones, where lazy loading also skips the download.
+                  <span className={css.preview} aria-hidden>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={sized(post.thumbnail, 560) ?? post.thumbnail} alt="" width={280} height={147} loading="lazy" />
+                  </span>
+                )}
+              </li>
+            ))}
+          </ol>
+        </div>
       </main>
     </SiteShell>
   );

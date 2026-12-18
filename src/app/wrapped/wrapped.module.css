@@ -23,6 +23,17 @@
   transition:
     opacity 0.22s cubic-bezier(0.3, 0, 0.2, 1) 0.1s,
     filter 0.22s cubic-bezier(0.3, 0, 0.2, 1) 0.1s;
+  /* Cut to its box while the part comes into focus: the charts reach a few pixels past it, and a part whose layer is
+     bigger than its box shakes as it blurs. Why: home.module.css, .focus. */
+  animation: trim 0.7s backwards;
+  animation-delay: calc(var(--i) * 110ms);
+}
+
+@keyframes trim {
+  from,
+  to {
+    overflow: clip;
+  }
 }
 
 @media (hover: hover) {
@@ -68,6 +79,10 @@
       opacity 0.3s,
       scale 0.3s,
       visibility 0.3s;
+    /* Not there at all while its part comes into focus: it hangs outside the part's layer. Why: home.module.css,
+       .focus. */
+    animation: hold 0.7s backwards;
+    animation-delay: calc(var(--i) * 110ms);
   }
 
   .portrait {
@@ -109,8 +124,18 @@
   position: relative;
 }
 
-.block + .block {
+/* The lines between parts are drawn outside the parts that blur and fade in, and fade in by colour instead: at the top
+   edge of such a layer, Safari showed a line, cut it off and showed it again. Why: home.module.css, .ledger. */
+.slot + .slot {
   border-top: 1px solid var(--line);
+  animation: rule 0.25s ease-in backwards;
+  animation-delay: calc(var(--i) * 110ms + 0.45s);
+}
+
+@keyframes rule {
+  from {
+    border-top-color: transparent;
+  }
 }
 
 .part h2 {
@@ -169,14 +194,24 @@
   text-decoration-color: var(--orange);
 }
 
+/* The line is the paragraph's, the words come into focus inside it. Why: .slot. */
 .end {
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  color: var(--mid);
+  animation: rule 0.25s ease-in backwards;
+  animation-delay: calc(var(--i) * 110ms + 0.45s);
+}
+
+/* As tall as the links' targets, which would otherwise reach past the layer it comes into focus on. Why:
+   home.module.css, .focus. */
+.end > span {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: 24px;
-  padding-top: 18px;
-  border-top: 1px solid var(--line);
-  color: var(--mid);
+  margin-block: -8px;
+  padding-block: 8px;
 }
 
 .end a {
@@ -184,15 +219,31 @@
   color: var(--ink);
 }
 
-/* The homepage's focus pull, without the wait for the signature. */
+/* The homepage's focus pull, without the wait for the signature. Two animations, so the blur ends cleanly, and a layer
+   kept for good, so nothing jumps into place when the fade ends. Why: home.module.css, .focus. */
 .focus {
-  animation: focus 0.95s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  will-change: filter, opacity;
+  animation:
+    focus-blur 0.7s linear backwards,
+    focus-fade 0.95s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
   animation-delay: calc(var(--i) * 110ms);
 }
 
-@keyframes focus {
+@keyframes hold {
+  from,
+  to {
+    display: none;
+  }
+}
+
+@keyframes focus-blur {
   from {
     filter: blur(14px);
+  }
+}
+
+@keyframes focus-fade {
+  from {
     opacity: 0.25;
   }
 }
@@ -210,8 +261,15 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .focus {
+  .focus,
+  .slot,
+  .end,
+  .sharp,
+  .picture {
     animation: none;
+  }
+  .focus {
+    will-change: auto;
   }
   .sharp {
     filter: none !important;

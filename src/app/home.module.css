@@ -1,5 +1,10 @@
 /* Colours: globals.css. Two type sizes on purpose: 20.5px for the intro, 15px for everything else. */
 
+/* Line heights here are rounded to whole pixels, so that whatever the type size and however the text wraps, everything
+   that comes into focus in the opening (.focus) starts on a whole pixel. Safari draws each of them on a layer of its
+   own, and a layer that starts between two pixels is drawn up to a pixel off. The header is rounded the same way
+   (site-shell.module.css). */
+
 .pic {
   display: block;
   width: 64px;
@@ -15,7 +20,7 @@
   margin: 18px 0 12px;
   font-size: 20.5px;
   font-weight: 400;
-  line-height: 1.6;
+  line-height: round(1.6em, 1px);
   letter-spacing: -0.016em;
   color: var(--mid);
   text-wrap: pretty;
@@ -86,8 +91,13 @@
   height: 20px;
 }
 
+/* The line above the list is the ledger's, not the first group's: at the top edge of a layer that blurs and fades,
+   Safari showed it, cut it off and showed it again (.focus, below). Here it has no layer and fades in by colour, late,
+   when a blurred hairline would start to show. */
 .ledger {
   margin-top: 32px;
+  border-top: 1px solid var(--line);
+  line-height: round(1.5em, 1px);
 }
 
 .group {
@@ -96,12 +106,8 @@
   padding-top: 18px;
 }
 
-/* On the group, not the ledger, so the line comes into focus with the rest. */
-.group:first-child {
-  border-top: 1px solid var(--line);
-}
-
 .group h2 {
+  height: 30px;
   font-weight: 400;
   line-height: 30px;
   color: var(--mid);
@@ -217,9 +223,10 @@ button.row {
 }
 
 .factLinks a {
-  /* A bigger target. The negative margin keeps the row as it was. */
-  margin-block: -8px;
-  padding-block: 8px;
+  /* A bigger target. The negative margin keeps the row as it was. No taller than the row, though: in the last row it
+     would reach past the layer the group comes into focus on (.focus, below). */
+  margin-block: -3px;
+  padding-block: 3px;
   /* Grey like the facts above it. The underline alone says it is a link. */
   text-decoration: underline color-mix(in srgb, currentColor 60%, transparent) 1.5px;
   text-underline-offset: 5px;
@@ -272,6 +279,12 @@ button.row {
      layers too, and they wobble when those are dropped. A colour change is only repainted. */
   .item {
     isolation: isolate;
+  }
+  /* The wash reaches 10px past the text on both sides, so the group is that much wider: it must not reach past the
+     layer the group comes into focus on (.focus, below). */
+  .group {
+    margin-inline: -10px;
+    padding-inline: 10px;
   }
   .item::after {
     content: "";
@@ -361,6 +374,9 @@ button.row {
       opacity 0.3s,
       scale 0.3s,
       visibility 0.3s;
+    /* Not there at all while its group comes into focus: it hangs outside the group's layer (.focus, below). */
+    animation: hold 0.7s backwards;
+    animation-delay: calc(var(--start) + var(--i) * var(--step));
   }
 
   .preview {
@@ -432,17 +448,60 @@ button.row {
 }
 
 /* Opening: after the name is written, the page comes into focus from the top down. */
-.focus {
+/* Coming into focus is two animations. The blur runs straight down to nothing in 0.7s: Safari draws any blur under 1px
+   as a full pixel's softness, and an easing that crawls the last pixel (as one curve for both did, for half a second)
+   left the page looking done but soft, then snapping sharp. The fade keeps its soft landing.
+   Each part keeps its layer for good. Safari gives it one to blur and fade on and would take it away when the fade
+   ends, and what it draws on a layer and off one can differ by a pixel: that hand-over was the rows jumping into place
+   after the opening. Nothing may sit on the edge of such a layer, where a pixel's difference cuts it off, which is why
+   the line above the list is the ledger's.
+   Nothing inside may reach past its box either, drawn or not: Safari then makes the layer bigger than the box, and
+   while such a layer blurs, everything on it jumps a pixel or two up and down. So the group is as wide as the wash
+   behind its rows, a link's target is no taller than its row, and the previews, which hang beside the list, are not
+   there until the blur is over (hold). */
+.focus,
+.ledger {
   --start: 0.85s;
+  --step: 110ms;
   --veil: 0.25;
-  animation: focus 0.95s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
-  animation-delay: calc(var(--start) + var(--i) * 110ms);
 }
 
-@keyframes focus {
+.focus {
+  will-change: filter, opacity;
+  animation:
+    focus-blur 0.7s linear backwards,
+    focus-fade 0.95s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  animation-delay: calc(var(--start) + var(--i) * var(--step));
+}
+
+/* Done when the first group's blur is. */
+.ledger {
+  animation: rule 0.25s ease-in backwards;
+  animation-delay: calc(var(--start) + var(--i) * var(--step) + 0.45s);
+}
+
+@keyframes hold {
+  from,
+  to {
+    display: none;
+  }
+}
+
+@keyframes focus-blur {
   from {
     filter: blur(14px);
+  }
+}
+
+@keyframes focus-fade {
+  from {
     opacity: var(--veil);
+  }
+}
+
+@keyframes rule {
+  from {
+    border-top-color: transparent;
   }
 }
 
@@ -457,7 +516,7 @@ button.row {
   .intro {
     margin: 18px 0 10px;
     font-size: min(calc((100vw - 40px) * 0.0658), 27px);
-    line-height: 1.48;
+    line-height: round(1.48em, 1px);
     letter-spacing: -0.022em;
     text-wrap: wrap;
   }
@@ -487,7 +546,8 @@ button.row {
   }
   .text,
   .facts {
-    line-height: 1.4;
+    --row: round(1.4em, 1px);
+    line-height: var(--row);
   }
   .wide {
     display: none;
@@ -506,7 +566,7 @@ button.row {
   }
   /* The fact shares the second line with the description: same grey, same baseline. */
   .row:has(.what) .facts {
-    padding-top: 1.4em;
+    padding-top: var(--row);
   }
   /* No room for ratings next to two lines of text. */
   .rating {
@@ -514,6 +574,11 @@ button.row {
   }
   .fact {
     min-width: 0;
+  }
+  /* The row is taller here, and so is the target. */
+  .factLinks a {
+    margin-block: -8px;
+    padding-block: 8px;
   }
   .tools > ul {
     border-radius: 12px;
@@ -526,10 +591,11 @@ button.row {
     padding: 10px 12px;
   }
   /* The name sits alone in the middle first, so nothing shows behind it. */
-  .focus {
+  .focus,
+  .ledger {
     --start: 1.85s;
+    --step: 90ms;
     --veil: 0;
-    animation-delay: calc(var(--start) + var(--i) * 90ms);
   }
   /* Done before the opening ends at 3.7s (components/home/opening.tsx). */
   .scribble path {
@@ -550,14 +616,20 @@ button.row {
   }
 }
 
-:global(html[data-opened]) :is(.focus, .scribble path) {
+:global(html[data-opened]) :is(.focus, .ledger, .scribble path) {
   animation: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .focus,
+  .ledger,
+  .preview,
+  .tools,
   .scribble path {
     animation: none;
+  }
+  .focus {
+    will-change: auto;
   }
   .row {
     --soft: 0 !important;
