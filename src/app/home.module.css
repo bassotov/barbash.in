@@ -616,7 +616,14 @@ button.row {
   }
 }
 
-:global(html[data-opened]) :is(.focus, .ledger, .scribble path) {
+/* Coming back later in the session (another page, a reload): the name stays written and the stroke stays drawn, and the
+   page only comes into focus, top down, straight away, as the other pages do. */
+:global(html[data-opened]) :is(.focus, .ledger) {
+  --start: 0s;
+  --veil: 0.25;
+}
+
+:global(html[data-opened]) .scribble path {
   animation: none;
 }
 

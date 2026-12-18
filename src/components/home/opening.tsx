@@ -7,8 +7,8 @@ const KEY = "opening-seen";
 const LENGTH_MS = 3700;
 
 /**
- * Plays the opening once per tab session. The inline script runs before first paint, so a
- * reload shows the finished page straight away instead of flashing the blurred one.
+ * Plays the opening once per tab session. Later visits keep the name written and only bring the page into focus,
+ * straight away (home.module.css). The inline script runs before first paint, so a reload never flashes the opening.
  */
 export function Opening() {
   useEffect(() => {
