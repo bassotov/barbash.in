@@ -24,6 +24,9 @@ const BEAT_MS = 400;
 const DROP_MS = 2200;
 const STEP_MS = 1500;
 const SKIP_MS = 260;
+/** The desk coming into focus once the photo is ready: how long, and from how much blur on screen. */
+const FOCUS_MS = 650;
+const FOCUS_BLUR = 12;
 /** As long as the loading line takes to fade out (desk.module.css, .loading). */
 const LINE_OUT_MS = 120;
 
@@ -286,14 +289,16 @@ export function createCamera({ world, sheet, long, photo, close, screen, bar, on
     }
 
     setPhase("landing");
-    // The loading line fades out first (desk.module.css), so its words never show through the CV.
-    world.animate([{ opacity: 0 }, { opacity: 1 }], {
-      duration: FADE_MS,
-      delay: LINE_OUT_MS,
-      easing: "ease-out",
-      fill: "backwards",
+    // The desk comes into focus: the photo fades in over the blurred one while its own blur runs out. The blur runs
+    // straight down, as a slow tail under 1px would look soft to the end and then snap. The loading line fades out
+    // first (desk.module.css), so its words never show through the CV.
+    const focus = { delay: LINE_OUT_MS, fill: "backwards" } as const;
+    world.animate([{ filter: `blur(${FOCUS_BLUR / widePose().s}px)` }, { filter: "blur(0px)" }], {
+      ...focus,
+      duration: FOCUS_MS,
     });
-    await pause(LINE_OUT_MS + FADE_MS + BEAT_MS);
+    world.animate([{ opacity: 0 }, { opacity: 1 }], { ...focus, duration: FOCUS_MS * 0.6, easing: "ease-out" });
+    await pause(LINE_OUT_MS + FOCUS_MS + BEAT_MS);
     if (signal.aborted) return;
     sessionStorage.setItem(SEEN_KEY, "1");
     move("read", DROP_MS, DROP_EASE);

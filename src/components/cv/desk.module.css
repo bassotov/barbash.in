@@ -359,6 +359,11 @@
   will-change: transform, opacity;
 }
 
+/* From the start, so Safari never moves the photo by a pixel as it hands a filter layer over (camera.ts, focus). */
+:global(html:is([data-cv="opening"], [data-cv="landing"])) .world {
+  will-change: transform, opacity, filter;
+}
+
 :global(html:is([data-cv="opening"], [data-cv="landing"], [data-cv="moving"])) .sheet {
   pointer-events: none;
 }
