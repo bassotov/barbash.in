@@ -5,8 +5,8 @@ import { scene } from "@/app/cv/scene";
  *
  *   opening → landing → read ⇄ moving ⇄ wide
  *
- * `opening` is the dark moment before the photo is ready. In `read` nothing is transformed, so the
- * print is as sharp as any web page.
+ * `opening` is the moment before the photo is ready, with the desk out of focus (desk.module.css, .veil). In `read`
+ * nothing is transformed, so the print is as sharp as any web page.
  */
 type Phase = "opening" | "landing" | "read" | "moving" | "wide";
 
@@ -24,6 +24,31 @@ const BEAT_MS = 400;
 const DROP_MS = 2200;
 const STEP_MS = 1500;
 const SKIP_MS = 260;
+/** As long as the loading line takes to fade out (desk.module.css, .loading). */
+const LINE_OUT_MS = 120;
+
+/** What the opening says while it loads, for fun (desk.tsx): `first`, then lines picked at random, one every `ms`. The
+ * first `least` lines always play, however fast the page loads; more come only while it is still loading. */
+export const LOADING = {
+  first: "Structuring achievements…",
+  lines: [
+    "Sprinkling with fancy words…",
+    "Removing BS…",
+    "Mentioning AI 28 times…",
+    "Turning “helped” into “led”…",
+    "Calling Excel “data science”…",
+    "Adding a 2x2 matrix to the 2x2 matrix…",
+    "Rounding 7% up to 40%…",
+    "Deleting the third “strategic”…",
+    "Shrinking the font to fit one page…",
+    "Bolding every third word…",
+    "Asking Claude to make it pop…",
+    "Removing “passionate”…",
+    "Leveraging synergies synergistically…",
+  ],
+  ms: 1200,
+  least: 2,
+};
 const DROP_EASE = "cubic-bezier(0.5, 0, 0.14, 1)";
 const STEP_EASE = "cubic-bezier(0.5, 0, 0.16, 1)";
 
@@ -139,6 +164,17 @@ export function createCamera({ world, sheet, long, photo, close, screen, bar, on
     if (close.complete && close.naturalWidth > 1 && (phase === "read" || phase === "wide")) close.dataset.ready = "";
   };
 
+  /** A photo that comes after the page is shown fades in over the blurred desk under it, instead of popping in. */
+  const fadeInLate = () => {
+    if (photo.complete) return;
+    photo.style.opacity = "0";
+    const show = () => {
+      photo.style.opacity = "";
+      photo.animate([{ opacity: 0 }, { opacity: 1 }], { duration: FADE_MS, easing: "ease-out" });
+    };
+    photo.addEventListener("load", () => photo.decode().then(show, show), { once: true, signal });
+  };
+
   const settle = () => {
     place(target === "wide" ? widePose() : null);
     running.forEach((animation) => animation.cancel());
@@ -204,12 +240,12 @@ export function createCamera({ world, sheet, long, photo, close, screen, bar, on
     place(widePose());
 
     let skipped = false;
-    let wake = () => {};
+    const wakers = new Set<() => void>();
     const landed = new AbortController();
     skipOpening = () => {
       if (skipped) return;
       skipped = true;
-      wake();
+      wakers.forEach((wake) => wake());
       hurry();
     };
     for (const type of ["pointerdown", "keydown", "wheel", "touchstart"]) {
@@ -219,11 +255,14 @@ export function createCamera({ world, sheet, long, photo, close, screen, bar, on
     const pause = (ms: number) =>
       new Promise<void>((resolve) => {
         if (skipped) return resolve();
-        wake = resolve;
+        wakers.add(resolve);
         setTimeout(resolve, ms);
       });
 
-    await Promise.race([Promise.all([printed(sheet), printed(long)]), pause(TEXT_WAIT_MS)]);
+    await Promise.all([
+      Promise.race([Promise.all([printed(sheet), printed(long)]), pause(TEXT_WAIT_MS)]),
+      pause(LOADING.least * LOADING.ms),
+    ]);
     if (signal.aborted) return;
     const ready = await Promise.race([
       photo.decode().then(
@@ -239,6 +278,7 @@ export function createCamera({ world, sheet, long, photo, close, screen, bar, on
       sessionStorage.setItem(SEEN_KEY, "1");
       landed.abort();
       settle();
+      fadeInLate();
       for (const part of [world, bar]) {
         part.animate([{ opacity: 0 }, { opacity: 1 }], { duration: SKIP_MS, easing: "ease-out" });
       }
@@ -246,8 +286,14 @@ export function createCamera({ world, sheet, long, photo, close, screen, bar, on
     }
 
     setPhase("landing");
-    world.animate([{ opacity: 0 }, { opacity: 1 }], { duration: FADE_MS, easing: "ease-out" });
-    await pause(FADE_MS + BEAT_MS);
+    // The loading line fades out first (desk.module.css), so its words never show through the CV.
+    world.animate([{ opacity: 0 }, { opacity: 1 }], {
+      duration: FADE_MS,
+      delay: LINE_OUT_MS,
+      easing: "ease-out",
+      fill: "backwards",
+    });
+    await pause(LINE_OUT_MS + FADE_MS + BEAT_MS);
     if (signal.aborted) return;
     sessionStorage.setItem(SEEN_KEY, "1");
     move("read", DROP_MS, DROP_EASE);
@@ -297,7 +343,10 @@ export function createCamera({ world, sheet, long, photo, close, screen, bar, on
   close.addEventListener("load", revealClose, { signal });
 
   if (dataset.cv !== "read" && firstPhase() === "opening") open();
-  else setPhase("read");
+  else {
+    setPhase("read");
+    fadeInLate();
+  }
   if (close.complete) revealClose();
 
   return {

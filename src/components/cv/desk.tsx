@@ -2,9 +2,17 @@
 
 import { clsx } from "clsx";
 import { Footprints, Glasses } from "lucide-react";
-import { type CSSProperties, type ReactNode, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
+import {
+  type CSSProperties,
+  type ReactNode,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import { scene } from "@/app/cv/scene";
-import { createCamera, FIRST_PAINT_SCRIPT, PHONE } from "./camera";
+import { createCamera, FIRST_PAINT_SCRIPT, LOADING, PHONE } from "./camera";
 import css from "./desk.module.css";
 import { fitToSheet } from "./fit";
 import { Lens } from "./lens";
@@ -20,6 +28,7 @@ const geometry = {
   "--pw": paper.w,
   "--ph": paper.h,
   "--phone-photo": `url("${scene.phone.src}")`,
+  "--blur": `url("${scene.blur}")`,
 } as CSSProperties;
 
 const closeRect: CSSProperties = {
@@ -41,6 +50,34 @@ const subscribePhone = (onChange: () => void) => {
 const never = () => () => {};
 /** Chromium only. Not a feature query, because WebKit also claims to support an SVG filter here. */
 const bendsBackdrop = () => "userAgentData" in navigator;
+
+const longest = [LOADING.first, ...LOADING.lines].reduce((a, b) => (b.length > a.length ? b : a));
+
+/** The opening's loading lines. Each shimmers while it holds, then rises out as the next, picked at random, rises in. */
+function Loading({ className }: { className: string }) {
+  const [said, setSaid] = useState([LOADING.first]);
+  useEffect(() => {
+    // Never one of the last dozen, so a long wait goes round the whole list before any line comes again.
+    const left = LOADING.lines.filter((line) => !said.slice(1 - LOADING.lines.length).includes(line));
+    const next = setTimeout(() => setSaid([...said, left[Math.floor(Math.random() * left.length)]]), LOADING.ms);
+    return () => clearTimeout(next);
+  }, [said]);
+
+  const line = (i: number, out?: boolean) => (
+    <span key={i} className={clsx(css.line, out && css.out)} data-text={said[i]}>
+      {said[i]}
+    </span>
+  );
+  const at = said.length - 1;
+  return (
+    <span className={clsx(css.loading, className)}>
+      {/* As wide as the longest line, so the box never changes size as they swap. */}
+      <span className={css.sizer}>{longest}</span>
+      {at > 0 && line(at - 1, true)}
+      {line(at)}
+    </span>
+  );
+}
 
 type Props = {
   /** What lies in the glass bar. */
@@ -107,6 +144,9 @@ export function Desk({ bar, print, flow, sansClass }: Props) {
   return (
     <div className={css.scene} style={geometry}>
       <InlineScript html={FIRST_PAINT_SCRIPT} />
+      <div className={css.veil} aria-hidden>
+        <Loading className={sansClass} />
+      </div>
       <header ref={header} className={clsx(css.bar, sansClass)} data-lens={lens || undefined}>
         {bar}
       </header>

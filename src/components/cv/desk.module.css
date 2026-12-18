@@ -52,10 +52,128 @@
   height: var(--h);
   /* The corner of the page, so one camera position moves everything on it alike. */
   transform-origin: calc(-1 * var(--left)) calc(var(--py) * var(--h) - var(--top));
-  /* Seen only until the photo arrives. */
-  background: #c6c1b8 linear-gradient(#f1f0f1, #f1f0f1) no-repeat;
-  background-position: calc(var(--px) / (1 - var(--pw)) * 100%) calc(var(--py) / (1 - var(--ph)) * 100%);
-  background-size: calc(var(--pw) * 100%) calc(var(--ph) * 100%);
+  /* Seen only until the photo arrives: a blank sheet for the text, on the desk out of focus. */
+  background:
+    linear-gradient(#f1f0f1, #f1f0f1) calc(var(--px) / (1 - var(--pw)) * 100%)
+      calc(var(--py) / (1 - var(--ph)) * 100%) / calc(var(--pw) * 100%) calc(var(--ph) * 100%) no-repeat,
+    var(--blur) 0 0 / 100% 100%,
+    #c6c1b8;
+}
+
+/* The desk out of focus, from the first paint of an opening until the photo has faded in over it (camera.ts). This is
+   the camera's first pose: the photo covering the screen around the middle of the sheet, which is the photo's middle.
+   The picture is blurred already (scene.ts), so it costs no more to draw than a colour. */
+.veil {
+  display: none;
+}
+
+:global(html:is([data-cv="opening"], [data-cv="landing"])) .veil {
+  display: block;
+  position: fixed;
+  inset: 0;
+  background: #c6c1b8 var(--blur) 50% 50% / cover no-repeat;
+}
+
+/* Washed a little lighter, so the line reads cleanly on it. */
+.veil::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgb(255 250 242 / 0.4);
+}
+
+/* What the opening says while it loads (camera.ts, LOADING), in the middle of the blurred sheet. "Thinking states" from
+   transitions.dev: a line shimmers while it holds, then rises out through a small blur as the next rises in. */
+.loading {
+  --swap: 150ms;
+  --gap: 50ms;
+  --distance: 8px;
+  --soften: 2px;
+  /* One sweep across the line early in its 1.2s. */
+  --shimmer: 1500ms;
+  /* Solid colours: a see-through dark over the grey of the blur looks muddy. */
+  --base: #9a8e82;
+  --highlight: #2a2119;
+
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  font-size: 15px;
+  line-height: 1.5;
+  text-align: center;
+  transition: opacity 0.12s ease-out;
+}
+
+/* Gone before the photo is half in, so the words never show through the CV. */
+:global(html[data-cv="landing"]) .loading {
+  opacity: 0;
+}
+
+.sizer {
+  display: block;
+  visibility: hidden;
+  white-space: nowrap;
+}
+
+.line {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  color: var(--base);
+  white-space: nowrap;
+  animation: line-in var(--swap) ease-in-out var(--gap) backwards;
+}
+
+/* The shimmer: the same words again, painted with a moving band of the darker colour that shows only in the letters. */
+.line::before {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 40%, var(--highlight) 50%, transparent 60%) no-repeat;
+  background-size: 400% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer var(--shimmer) linear -0.35s infinite;
+}
+
+.out {
+  animation: line-out var(--swap) ease-in-out forwards;
+}
+
+@keyframes line-in {
+  from {
+    opacity: 0;
+    translate: 0 var(--distance);
+    filter: blur(var(--soften));
+  }
+}
+
+@keyframes line-out {
+  to {
+    opacity: 0;
+    translate: 0 calc(-1 * var(--distance));
+    filter: blur(var(--soften));
+  }
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .line,
+  .line::before {
+    animation: none;
+  }
 }
 
 .photo,
