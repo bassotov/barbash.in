@@ -30,11 +30,12 @@ const FOCUS_BLUR = 12;
 /** As long as the loading line takes to fade out (desk.module.css, .loading). */
 const LINE_OUT_MS = 120;
 
-/** What the opening says while it loads, for fun (desk.tsx): `first`, then lines picked at random, one every `ms`. The
- * first `least` lines always play, however fast the page loads; more come only while it is still loading. */
+/** What the opening says while it loads, for fun (desk.tsx): lines in a random order, one every `ms`. The first is
+ * picked by the server (app/cv/page.tsx), so it shows before any script runs. The first `least` lines always play,
+ * however fast the page loads; more come only while it is still loading. */
 export const LOADING = {
-  first: "Structuring achievements…",
   lines: [
+    "Structuring achievements…",
     "Sprinkling with fancy words…",
     "Removing BS…",
     "Mentioning AI 28 times…",

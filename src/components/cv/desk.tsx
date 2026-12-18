@@ -51,11 +51,11 @@ const never = () => () => {};
 /** Chromium only. Not a feature query, because WebKit also claims to support an SVG filter here. */
 const bendsBackdrop = () => "userAgentData" in navigator;
 
-const longest = [LOADING.first, ...LOADING.lines].reduce((a, b) => (b.length > a.length ? b : a));
+const longest = LOADING.lines.reduce((a, b) => (b.length > a.length ? b : a));
 
 /** The opening's loading lines. Each shimmers while it holds, then rises out as the next, picked at random, rises in. */
-function Loading({ className }: { className: string }) {
-  const [said, setSaid] = useState([LOADING.first]);
+function Loading({ className, first }: { className: string; first: number }) {
+  const [said, setSaid] = useState([LOADING.lines[first] ?? LOADING.lines[0]]);
   useEffect(() => {
     // Never one of the last dozen, so a long wait goes round the whole list before any line comes again.
     const left = LOADING.lines.filter((line) => !said.slice(1 - LOADING.lines.length).includes(line));
@@ -87,10 +87,12 @@ type Props = {
   /** The CV laid out for a phone. */
   flow: ReactNode;
   sansClass: string;
+  /** Which of the loading lines comes first (camera.ts, LOADING). */
+  firstLine: number;
 };
 
 /** Pasha's desk from above, with the CV printed on the sheet in the photo. */
-export function Desk({ bar, print, flow, sansClass }: Props) {
+export function Desk({ bar, print, flow, sansClass, firstLine }: Props) {
   const world = useRef<HTMLDivElement>(null);
   const long = useRef<HTMLDivElement>(null);
   const sheet = useRef<HTMLDivElement>(null);
@@ -145,7 +147,7 @@ export function Desk({ bar, print, flow, sansClass }: Props) {
     <div className={css.scene} style={geometry}>
       <InlineScript html={FIRST_PAINT_SCRIPT} />
       <div className={css.veil} aria-hidden>
-        <Loading className={sansClass} />
+        <Loading className={sansClass} first={firstLine} />
       </div>
       <header ref={header} className={clsx(css.bar, sansClass)} data-lens={lens || undefined}>
         {bar}

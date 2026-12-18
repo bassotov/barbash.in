@@ -4,7 +4,7 @@ import { cookies } from "next/headers";
 import Link from "next/link";
 import { type ReactNode, Suspense } from "react";
 import { ArrowDownToLine, ChevronLeft } from "lucide-react";
-import { SEEN_COOKIE } from "@/components/cv/camera";
+import { LOADING, SEEN_COOKIE } from "@/components/cv/camera";
 import { CvText } from "@/components/cv/cv-text";
 import { Desk } from "@/components/cv/desk";
 import { NAME } from "@/content/profile";
@@ -51,6 +51,9 @@ const ROOT =
   ":root:not([data-cv=wide]){scroll-padding:calc(env(safe-area-inset-top) + 88px) 0 76px}" +
   "@page{size:A4;margin:0}";
 
+/** A new one for every visit: the page is rendered per request (force-dynamic), and the browser takes it as sent. */
+const pickLine = () => Math.floor(Math.random() * LOADING.lines.length);
+
 async function LiveText({ cv, skin }: { cv: Promise<Cv>; skin: "a4" | "flow" }) {
   return <CvText cv={await cv} skin={skin} />;
 }
@@ -84,6 +87,7 @@ export default async function CvPage({ searchParams }: PageProps<"/cv">) {
       <style>{ROOT}</style>
       <Desk
         sansClass={sans.className}
+        firstLine={pickLine()}
         bar={
           <>
             <nav aria-label="Main">
