@@ -25,6 +25,7 @@ import xTower from "@/assets/previews/x-tower.webp";
 import xWizard from "@/assets/previews/x-wizard.webp";
 import { Opening } from "@/components/home/opening";
 import { OtherTools } from "@/components/home/other-tools";
+import { Scribble } from "@/components/home/scribble";
 import { SayHi } from "@/components/home/say-hi";
 import { JsonLd } from "@/components/site/json-ld";
 import { SiteShell } from "@/components/site/site-shell";
@@ -276,6 +277,7 @@ export default function Home() {
               </section>
             ))}
           </div>
+          <Scribble />
         </main>
       </SiteShell>
     </>
