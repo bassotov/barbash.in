@@ -321,9 +321,14 @@ button.row {
     visibility 0.35s;
 }
 
-.tools > ul {
+.toolsCard {
   min-height: 0;
   overflow: hidden;
+}
+
+/* Pictures of the tools, above the list: only where the list floats beside its row. */
+.shots {
+  display: none;
 }
 
 .toolsOpen {
@@ -384,7 +389,7 @@ button.row {
   }
 
   .preview img,
-  .tools > ul {
+  .toolsCard {
     display: block;
     width: 280px;
     border-radius: 10px;
@@ -397,9 +402,47 @@ button.row {
     height: 175px;
   }
 
-  .tools > ul {
+  .toolsCard {
     padding: 6px;
     background: var(--paper);
+  }
+
+  /* A fixed frame the size of a row's preview, so the list under it never moves. The pictures share one cell and
+     cross-fade; each keeps its layer for good, as the previews do. */
+  .shots {
+    display: grid;
+    aspect-ratio: 16 / 10;
+    margin-bottom: 6px;
+    overflow: hidden;
+    border-radius: 6px;
+    background: var(--wash);
+  }
+
+  .shots > span {
+    grid-area: 1 / 1;
+    opacity: 0;
+    will-change: opacity;
+    transition: opacity 0.25s cubic-bezier(0.3, 0, 0.2, 1);
+  }
+
+  .shots > .shown {
+    opacity: 1;
+  }
+
+  .shots img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* The wash marks the tool in the picture, so it stays on the last one pointed at. */
+  .tools a:hover {
+    background: none;
+  }
+
+  .tools a.shown {
+    background: var(--wash);
   }
 
   .chevron {
@@ -580,7 +623,7 @@ button.row {
     margin-block: -8px;
     padding-block: 8px;
   }
-  .tools > ul {
+  .toolsCard {
     border-radius: 12px;
     background: var(--wash);
   }

@@ -2,26 +2,23 @@
 
 import { ChevronDown, Puzzle } from "lucide-react";
 import { clsx } from "clsx";
-import { useId, useState } from "react";
+import { type ReactNode, useId, useState } from "react";
 import css from "@/app/home.module.css";
 
-const tools = [
-  {
-    name: "Workout Timer",
-    what: "Your text AI workouts, but engaging",
-    href: "https://workout-timer-wine.vercel.app/",
-  },
-  { name: "Deck", what: "PPTX for your agent", href: "https://github.com/bassotov/deck" },
-  {
-    name: "Contacts Cleanup",
-    what: "Sort out your contacts junkyard",
-    href: "https://github.com/bassotov/skills/tree/master/contacts-cleanup",
-  },
-];
+export type Tool = {
+  name: string;
+  what: string;
+  href: string;
+  /** The picture shown above the list, made on the server (page.tsx) so the image code stays there. */
+  shot: ReactNode;
+};
 
-/** Wide screens open the list beside the row on hover. Everywhere else a tap unfolds it below. */
-export function OtherTools() {
+/** Wide screens open the list beside the row on hover, with a picture of the tool you point at above it. Everywhere
+    else a tap unfolds the list below, without pictures. */
+export function OtherTools({ tools }: { tools: Tool[] }) {
   const [open, setOpen] = useState(false);
+  // The tool whose picture shows. It stays on the last one pointed at, so the picture never jumps as the pointer leaves.
+  const [shown, setShown] = useState(0);
   const id = useId();
 
   return (
@@ -42,16 +39,32 @@ export function OtherTools() {
         <ChevronDown className={css.chevron} aria-hidden />
       </button>
       <div id={id} className={clsx(css.tools, open && css.toolsOpen)}>
-        <ul>
-          {tools.map((tool) => (
-            <li key={tool.name}>
-              <a href={tool.href} target="_blank" rel="noreferrer">
-                <span className={css.name}>{tool.name}</span>
-                <span>{tool.what}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
+        <div className={css.toolsCard}>
+          <div className={css.shots} aria-hidden>
+            {tools.map((tool, i) => (
+              <span key={tool.name} className={clsx(i === shown && css.shown)}>
+                {tool.shot}
+              </span>
+            ))}
+          </div>
+          <ul>
+            {tools.map((tool, i) => (
+              <li key={tool.name}>
+                <a
+                  href={tool.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className={clsx(i === shown && css.shown)}
+                  onPointerEnter={() => setShown(i)}
+                  onFocus={() => setShown(i)}
+                >
+                  <span className={css.name}>{tool.name}</span>
+                  <span>{tool.what}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </li>
   );

@@ -15,16 +15,20 @@ import waterReminderLogo from "@/assets/icons/water-reminder.webp";
 import portrait from "@/assets/portrait.webp";
 import aboveAverage from "@/assets/previews/above-average.webp";
 import brim from "@/assets/previews/brim.webp";
+import contactsCleanup from "@/assets/previews/contacts-cleanup.webp";
+import deck from "@/assets/previews/deck.webp";
 import meetTranscript from "@/assets/previews/meet-transcript.webp";
+import mxTune from "@/assets/previews/mx-tune.webp";
 import pullUps from "@/assets/previews/pull-ups.webp";
 import soka from "@/assets/previews/soka.webp";
 import twitterScreenshot from "@/assets/previews/twitter-screenshot.webp";
 import waterReminder from "@/assets/previews/water-reminder.webp";
+import workoutTimer from "@/assets/previews/workout-timer.webp";
 import wrapped from "@/assets/previews/wrapped.webp";
 import xTower from "@/assets/previews/x-tower.webp";
 import xWizard from "@/assets/previews/x-wizard.webp";
 import { Opening } from "@/components/home/opening";
-import { OtherTools } from "@/components/home/other-tools";
+import { OtherTools, type Tool } from "@/components/home/other-tools";
 import { Scribble } from "@/components/home/scribble";
 import { SayHi } from "@/components/home/say-hi";
 import { JsonLd } from "@/components/site/json-ld";
@@ -59,6 +63,28 @@ type Row = {
   icon?: StaticImageData;
   preview?: StaticImageData;
 };
+
+const tools: (Omit<Tool, "shot"> & { preview: StaticImageData })[] = [
+  {
+    name: "Workout Timer",
+    what: "Your text AI workouts, but engaging",
+    href: "https://workout-timer-wine.vercel.app/",
+    preview: workoutTimer,
+  },
+  {
+    name: "MX Tune",
+    what: "MX Master without Logi Options+",
+    href: "https://github.com/bassotov/mx-tune",
+    preview: mxTune,
+  },
+  { name: "Deck", what: "PPTX for your agent", href: "https://github.com/bassotov/deck", preview: deck },
+  {
+    name: "Contacts Cleanup",
+    what: "Sort out your contacts junkyard",
+    href: "https://github.com/bassotov/skills/tree/master/contacts-cleanup",
+    preview: contactsCleanup,
+  },
+];
 
 const SOKA = { href: PRODUCTS.soka.href, icon: sokaLogo };
 const BRIM = { href: PRODUCTS.brim.href, icon: brimLogo };
@@ -128,7 +154,9 @@ const groups: { title: string; rows: Row[]; extra?: ReactNode }[] = [
         icon: meetTranscriptLogo,
       },
     ],
-    extra: <OtherTools />,
+    extra: (
+      <OtherTools tools={tools.map(({ preview, ...tool }) => ({ ...tool, shot: <PreviewImage src={preview} /> }))} />
+    ),
   },
   {
     title: "Newsletter",
@@ -176,13 +204,17 @@ const Icon = ({ src }: { src: StaticImageData }) => (
 );
 
 /** Decorative: hidden on phones, where lazy loading also skips the download. */
-function Preview({ src }: { src: StaticImageData }) {
+function PreviewImage({ src }: { src: StaticImageData }) {
   // Not <Image>, which would send its code to the browser for nothing.
   const { props } = getImageProps({ src, alt: "", width: 280, height: 175 });
+  // Decoded together with the rest of the frame, or the first hover would show the shadow around an empty box.
+  return <img {...props} alt="" decoding="sync" />;
+}
+
+function Preview({ src }: { src: StaticImageData }) {
   return (
     <span className={css.preview} aria-hidden>
-      {/* Decoded together with the rest of the frame, or the first hover would show the shadow around an empty box. */}
-      <img {...props} alt="" decoding="sync" />
+      <PreviewImage src={src} />
     </span>
   );
 }
