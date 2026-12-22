@@ -145,6 +145,10 @@ export function parseCv({ rootBlockId, blocks }: CraftShare): Cv {
   return cv;
 }
 
+/** The newest role: the first entry with a title and a date. The badges sit in the empty column under that date. */
+export const currentRole = (cv: Cv): CvEntry | undefined =>
+  cv.sections.flatMap((section) => section.entries).find((entry) => entry.title && entry.date);
+
 async function fetchCraft(cache: RequestInit): Promise<Cv> {
   const res = await fetch(SHARE_URL, {
     ...cache,

@@ -48,6 +48,70 @@
   position: absolute;
 }
 
+/* Certificates, as faint as a stamp, until you point at one. */
+.badges {
+  display: flex;
+}
+
+.badge {
+  position: relative;
+  display: block;
+}
+
+.badge img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  opacity: 0.3;
+  transition: opacity 0.15s;
+}
+
+.badge:is(:hover, :focus-visible) img {
+  opacity: 0.85;
+}
+
+.tip {
+  position: absolute;
+  /* Below, where the column is empty: above, it would cover the date and the role. */
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 1;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: #2a2119;
+  color: #fff8ec;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  word-spacing: normal;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.15s,
+    visibility 0.15s;
+}
+
+.tip > span {
+  display: block;
+  font-weight: 400;
+  opacity: 0.7;
+}
+
+.badge:focus-visible .tip {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* A tap opens the badge. On a touch screen the tip would only flash. */
+@media (hover: hover) {
+  .badge:hover .tip {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
 /* The printed sheet. --u is one PDF point, --k the shrink that keeps a longer CV on one page. */
 .a4 {
   --u: calc(100cqw / 595.28);
@@ -98,6 +162,22 @@
 
 .a4 .lines {
   grid-column: 2;
+}
+
+/* Under the date, in the same cell: the column is empty there, so they cost the page no height. */
+.a4 .entry > .date {
+  grid-area: 1 / 1;
+}
+
+.a4 .badges {
+  grid-area: 1 / 1;
+  align-self: start;
+  gap: calc(6 * var(--uk));
+  margin-top: calc(1.2em + 6 * var(--uk));
+}
+
+.a4 .badge {
+  width: calc(36 * var(--uk));
 }
 
 .a4 .head {
@@ -216,6 +296,15 @@
   left: 4px;
 }
 
+.flow .badges {
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.flow .badges li {
+  width: 64px;
+}
+
 .flow .pair {
   display: flex;
   gap: 16px;
@@ -232,5 +321,8 @@
   }
   .a4 .link {
     color: inherit;
+  }
+  .tip {
+    display: none;
   }
 }

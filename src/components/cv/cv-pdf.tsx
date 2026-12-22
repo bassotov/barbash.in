@@ -1,6 +1,8 @@
+import { readFileSync } from "node:fs";
 import path from "node:path";
-import { Document, Font, Link, Page, StyleSheet, Text, View, renderToBuffer } from "@react-pdf/renderer";
-import { CV_NAME, type Cv, type CvLine, type Span } from "@/lib/cv";
+import { Document, Font, Link, Page, Path, StyleSheet, Svg, Text, View, renderToBuffer } from "@react-pdf/renderer";
+import { type Badge, validBadges } from "@/content/badges";
+import { CV_NAME, type Cv, type CvLine, currentRole, type Span } from "@/lib/cv";
 
 // Tinos has the same letter widths as Times New Roman, so lines break like the Word original.
 const font = (file: string) => path.join(process.cwd(), "src/assets/fonts", file);
@@ -16,6 +18,8 @@ Font.register({
 Font.registerHyphenationCallback((word) => [word]);
 
 const INK = "#111111";
+/** The badges: ink at 30%, as in cv-text.module.css. A plain grey, because printers handle it better than transparency. */
+const STAMP = "#b8b8b8";
 
 const stylesAt = (k: number) =>
   StyleSheet.create({
@@ -38,6 +42,8 @@ const stylesAt = (k: number) =>
     place: { paddingLeft: 12 },
     bullet: { flexDirection: "row", marginTop: 1 * k },
     link: { color: INK, textDecoration: "underline" },
+    badges: { flexDirection: "row", gap: 6 * k, marginTop: 6 * k },
+    badge: { width: 36 * k, height: 36 * k },
   });
 
 type Styles = ReturnType<typeof stylesAt>;
@@ -88,8 +94,30 @@ function Line({ line, s, k }: { line: CvLine; s: Styles; k: number }) {
   );
 }
 
+/** Redrawn as vectors, so they stay sharp at any zoom. */
+function Badges({ badges, s }: { badges: Badge[]; s: Styles }) {
+  return (
+    <View style={s.badges}>
+      {badges.map(({ file, href }) => {
+        const svg = readFileSync(path.join(process.cwd(), "src/assets/badges", file), "utf8");
+        return (
+          <Link key={file} src={href} style={s.badge}>
+            <Svg viewBox={svg.match(/viewBox="([^"]+)"/)![1]} style={s.badge}>
+              {Array.from(svg.matchAll(/ d="([^"]+)"/g), ([, d], i) => (
+                <Path key={i} d={d} fill={STAMP} />
+              ))}
+            </Svg>
+          </Link>
+        );
+      })}
+    </View>
+  );
+}
+
 function CvDocument({ cv, k }: { cv: Cv; k: number }) {
   const s = stylesAt(k);
+  const badges = validBadges();
+  const current = currentRole(cv);
   return (
     <Document title={`${CV_NAME} – CV`} author={CV_NAME} language="en">
       <Page size="A4" style={s.page}>
@@ -119,9 +147,10 @@ function CvDocument({ cv, k }: { cv: Cv; k: number }) {
               {titled && <Text style={s.label}>{section.title}</Text>}
               {section.entries.map((entry, j) => (
                 <View key={j} style={[s.row, { marginTop: titled ? 13 * k : 0 }]}>
-                  <Text style={[s.left, titled ? {} : s.label]}>
-                    {titled ? entry.date : j === 0 ? section.title : ""}
-                  </Text>
+                  <View style={s.left}>
+                    <Text style={titled ? {} : s.label}>{titled ? entry.date : j === 0 ? section.title : ""}</Text>
+                    {entry === current && <Badges badges={badges} s={s} />}
+                  </View>
                   <View style={s.right}>
                     {entry.title && (
                       <View style={[s.head, { marginBottom: 2 * k }]} minPresenceAhead={30}>

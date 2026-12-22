@@ -1,5 +1,9 @@
 import type { CSSProperties } from "react";
-import { CV_NAME, type Cv, type CvEntry, type CvLine, type Span } from "@/lib/cv";
+import bcgAiFluency from "@/assets/badges/bcg-ai-fluency.svg";
+import claudeCertifiedArchitect from "@/assets/badges/claude-certified-architect.svg";
+import { type Badge, validBadges } from "@/content/badges";
+import { CV_NAME, type Cv, type CvEntry, type CvLine, currentRole, type Span } from "@/lib/cv";
+import { sans } from "@/lib/fonts";
 import { cn } from "@/lib/utils";
 import css from "./cv-text.module.css";
 
@@ -68,7 +72,31 @@ function Lines({ lines }: { lines: CvLine[] }) {
   });
 }
 
-function Entry({ entry }: { entry: CvEntry }) {
+const ART: Record<Badge["file"], { src: string }> = {
+  "claude-certified-architect.svg": claudeCertifiedArchitect,
+  "bcg-ai-fluency.svg": bcgAiFluency,
+};
+
+function Badges() {
+  return (
+    <ul role="list" aria-label="Certificates" className={css.badges}>
+      {validBadges().map(({ name, issuer, href, file }) => (
+        <li key={file}>
+          <a href={href} target="_blank" rel="noreferrer" aria-label={`${name}, ${issuer}`} className={css.badge}>
+            {/* eslint-disable-next-line @next/next/no-img-element -- a small SVG, nothing to optimise */}
+            <img src={ART[file].src} alt="" />
+            <span className={cn(css.tip, sans.className)} aria-hidden>
+              {name}
+              <span>{issuer} · View on Credly</span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function Entry({ entry, badges }: { entry: CvEntry; badges?: boolean }) {
   return (
     <div className={css.entry}>
       <p className={css.date}>{entry.date}</p>
@@ -81,6 +109,7 @@ function Entry({ entry }: { entry: CvEntry }) {
         </div>
         <Lines lines={entry.lines} />
       </div>
+      {badges && <Badges />}
     </div>
   );
 }
@@ -90,6 +119,7 @@ function Entry({ entry }: { entry: CvEntry }) {
  * sheet's width. `flow` is the phone version, with type you can read.
  */
 export function CvText({ cv, skin }: { cv: Cv; skin: "a4" | "flow" }) {
+  const current = currentRole(cv);
   return (
     <article className={css[skin]}>
       <header>
@@ -111,7 +141,7 @@ export function CvText({ cv, skin }: { cv: Cv; skin: "a4" | "flow" }) {
             <h2>{section.title}</h2>
             {section.entries.map((entry, j) =>
               titled ? (
-                <Entry key={j} entry={entry} />
+                <Entry key={j} entry={entry} badges={entry === current} />
               ) : (
                 <div key={j} className={css.lines}>
                   <Lines lines={entry.lines} />

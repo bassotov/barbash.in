@@ -5,8 +5,8 @@ const nextConfig: NextConfig = {
   // requestCost is in bytes: how much CSS a page may load for nothing to save one request.
   // The CSS then travels inside the HTML, which saves a round trip before anything shows.
   experimental: { cssChunking: { type: "graph", requestCost: 1000 }, inlineCss: true },
-  // The PDF route reads its fonts from disk, which Vercel only ships if they're listed here.
-  outputFileTracingIncludes: { "/cv.pdf": ["./src/assets/fonts/*.ttf"] },
+  // The PDF route reads its fonts and badges from disk, which Vercel only ships if they're listed here.
+  outputFileTracingIncludes: { "/cv.pdf": ["./src/assets/fonts/*.ttf", "./src/assets/badges/*.svg"] },
   // The Hampstead map is retired. Old links land on the homepage.
   redirects: async () => [{ source: "/hampstead", destination: "/", permanent: false }],
 };
