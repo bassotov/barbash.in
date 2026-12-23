@@ -1,0 +1,30 @@
+/* As tall as the LinkedIn tile beside it. */
+.x {
+  --chart-height: 140px;
+}
+
+/* bklit pads a band chart at each end. Widening it by that much puts the first and last columns flush with the text:
+   (6 + gap) / (6 - gap), with gap 0.3. */
+.x .columns {
+  inset-inline: -5.27%;
+}
+
+.column {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  transition: fill 0.2s;
+  animation: grow 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
+@keyframes grow {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .column {
+    transition: none;
+    animation: none;
+  }
+}

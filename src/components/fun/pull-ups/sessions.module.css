@@ -1,0 +1,53 @@
+/* The best sessions of 2026. The rest: board/board.module.css. */
+
+.sessions {
+  --chart-height: 164px;
+}
+
+/* bklit pads a band chart at each end. Why this much: pull-ups.module.css, .plates. */
+.sessions .stacks {
+  inset-inline: -2.56%;
+}
+
+/* The plates come apart on this one and come in with their month, so leaving it never plays the entrance again. */
+.set {
+  transition: transform 0.35s cubic-bezier(0.3, 1.7, 0.5, 1);
+}
+
+.open .set {
+  transform: translateY(calc(var(--plate) * -2.5px));
+}
+
+.month {
+  animation: month 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
+@keyframes month {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+/* The last months rise beside the words. Here the words are as wide as the tile, so they start under them. */
+@media (max-width: 620px) {
+  .sessions .stacks {
+    top: 36px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .set {
+    transition: none;
+  }
+  .month {
+    animation: none;
+  }
+}
+
+/* The longest session, 10-10-10-9.5, on the narrowest phones. */
+@media (max-width: 345px) {
+  .sessions figcaption > :first-child {
+    font-size: 38px;
+  }
+}

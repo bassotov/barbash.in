@@ -25,15 +25,16 @@ import twitterScreenshot from "@/assets/previews/twitter-screenshot.webp";
 import waterReminder from "@/assets/previews/water-reminder.webp";
 import workoutTimer from "@/assets/previews/workout-timer.webp";
 import wrapped from "@/assets/previews/wrapped.webp";
+import wrapped2026 from "@/assets/previews/wrapped-2026.webp";
 import xTower from "@/assets/previews/x-tower.webp";
 import xWizard from "@/assets/previews/x-wizard.webp";
 import { Opening } from "@/components/home/opening";
 import { OtherTools, type Tool } from "@/components/home/other-tools";
-import { Scribble } from "@/components/home/scribble";
 import { SayHi } from "@/components/home/say-hi";
 import { JsonLd } from "@/components/site/json-ld";
+import { Scribble } from "@/components/site/scribble";
 import { SiteShell } from "@/components/site/site-shell";
-import { NEWSLETTER, PAGES, PRODUCTS, WORK } from "@/content/profile";
+import { NEWSLETTER, PAGES, PRODUCTS, WORK, WORKOUT_TIMER } from "@/content/profile";
 import { homeGraph, pageMetadata } from "@/lib/seo";
 import { THEME_COLOR } from "@/lib/theme";
 import { cn } from "@/lib/utils";
@@ -54,8 +55,9 @@ type Row = {
   fact?: string;
   /** Something made in the job above: indented, with a line down to it. */
   sub?: boolean;
-  /** Links in place of a fact, one per year for example. Leave `href` out then: links cannot nest. */
-  links?: { label: string; href: string }[];
+  /** Links in place of a fact, one per year for example. Leave `href` and `preview` out then: links cannot nest, and each
+   *  has a preview of its own. */
+  links?: { label: string; href: string; preview: StaticImageData }[];
   /** Rounded users, shown as a number column. */
   users?: number;
   /** Chrome Web Store score and how many people gave it. */
@@ -66,9 +68,8 @@ type Row = {
 
 const tools: (Omit<Tool, "shot"> & { preview: StaticImageData })[] = [
   {
-    name: "Workout Timer",
+    ...WORKOUT_TIMER,
     what: "Your text AI workouts, but engaging",
-    href: "https://workout-timer-wine.vercel.app/",
     preview: workoutTimer,
   },
   {
@@ -89,7 +90,7 @@ const tools: (Omit<Tool, "shot"> & { preview: StaticImageData })[] = [
 const SOKA = { href: PRODUCTS.soka.href, icon: sokaLogo };
 const BRIM = { href: PRODUCTS.brim.href, icon: brimLogo };
 
-// User counts are the store's, rounded to ten (checked 2026-12-17).
+// User counts are the store's, rounded to ten (checked 2026-12-17). Sōka's are its own and Brim's are downloads (2026-12-22).
 const groups: { title: string; rows: Row[]; extra?: ReactNode }[] = [
   {
     title: "Work",
@@ -117,12 +118,12 @@ const groups: { title: string; rows: Row[]; extra?: ReactNode }[] = [
   {
     title: "Products",
     rows: [
-      { name: "Sōka", what: "Lab results as trends", users: 105, preview: soka, ...SOKA },
+      { name: "Sōka", what: "Lab results as trends", users: 155, preview: soka, ...SOKA },
       {
         name: "Brim",
         what: "Reminds you to drink water",
         whatShort: "Reminds you to drink",
-        users: 100,
+        users: 280,
         preview: brim,
         ...BRIM,
       },
@@ -175,8 +176,18 @@ const groups: { title: string; rows: Row[]; extra?: ReactNode }[] = [
   {
     title: "Life & Fun",
     rows: [
-      { name: "My First 10 Pull-Ups", fact: "Charts and video", href: "/pull-ups", preview: pullUps },
-      { name: "Year Wrapped", links: [{ label: "2025", href: "/wrapped" }], preview: wrapped },
+      {
+        name: "Pull-Ups",
+        what: "From zero to 10-10-10-10",
+        fact: "2 years",
+        href: PAGES.pullUps.path,
+        preview: pullUps,
+      },
+      { name: "Year Wrapped", links: [
+          { label: "2025", href: PAGES.wrapped.path, preview: wrapped },
+          { label: "2026", href: PAGES.wrapped2026.path, preview: wrapped2026 },
+        ],
+      },
     ],
   },
 ];
@@ -302,6 +313,7 @@ export default function Home() {
                         </span>
                       </Anchor>
                       {row.preview && <Preview src={row.preview} />}
+                      {row.links?.map((link) => <Preview key={link.href} src={link.preview} />)}
                     </li>
                   ))}
                   {group.extra}
@@ -309,7 +321,8 @@ export default function Home() {
               </section>
             ))}
           </div>
-          <Scribble />
+          {/* Comes into focus after the last group. */}
+          <Scribble className={cn(css.scribble, css.focus)} style={at(6)} />
         </main>
       </SiteShell>
     </>

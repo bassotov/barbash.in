@@ -1,0 +1,158 @@
+/* What only /pull-ups/2026 needs. Its tallest tile: sessions.module.css. The rest: board/board.module.css. */
+
+.hangings.hangings {
+  height: auto;
+  margin-block: auto;
+}
+
+/* As tall as its dots: 43 rows of 41. */
+.crowd.crowd {
+  height: auto;
+  aspect-ratio: 41 / 43;
+}
+
+/* In the flow, so the tile is as tall as what is in it. */
+.hangings > *,
+.picture > * {
+  position: static;
+}
+
+.hangings svg,
+.picture svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.strap {
+  stroke: var(--mid);
+  stroke-width: 5px;
+  stroke-linecap: round;
+}
+
+.chain {
+  stroke: var(--mid);
+  stroke-width: 3.5px;
+  stroke-linecap: round;
+  stroke-dasharray: 0.01 5;
+}
+
+.rim {
+  fill: none;
+  stroke: var(--paper);
+  stroke-opacity: 0.22;
+  stroke-width: 1.5px;
+}
+
+.hole {
+  fill: var(--paper);
+}
+
+.kg {
+  font-size: 19px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  text-anchor: middle;
+  fill: var(--paper);
+}
+
+/* Dark in both themes, because the plate is orange in both. */
+.onOrange {
+  font-size: 25px;
+  fill: var(--room);
+}
+
+.since {
+  font-size: 15px;
+  text-anchor: middle;
+  fill: var(--mid);
+  transition: fill 0.2s;
+}
+
+.swinging {
+  animation: swing 1.6s ease-out;
+}
+
+@keyframes swing {
+  15% {
+    transform: rotate(-5deg);
+  }
+  35% {
+    transform: rotate(4deg);
+  }
+  55% {
+    transform: rotate(-2.4deg);
+  }
+  75% {
+    transform: rotate(1.2deg);
+  }
+}
+
+.picture.picture {
+  height: auto;
+}
+
+.pile {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  animation: pile 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
+@keyframes pile {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+/* Under the piles, which are 17 of 274 wide. */
+.letters {
+  display: flex;
+  justify-content: space-between;
+  height: 23px;
+  margin-top: 5px;
+  font-size: 15px;
+  line-height: 21px;
+  color: var(--mid);
+}
+
+.letters span {
+  width: 6.2%;
+  text-align: center;
+  transition: color 0.2s;
+}
+
+.letters .now {
+  color: var(--ink);
+}
+
+.rep {
+  transition: fill 0.2s;
+}
+
+.ends {
+  display: flex;
+  justify-content: space-between;
+  height: 23px;
+  margin-top: 5px;
+  font-size: 15px;
+  line-height: 21px;
+}
+
+@media (max-width: 620px) {
+  .hangings svg {
+    max-width: 340px;
+    margin-inline: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .swinging,
+  .pile {
+    animation: none;
+  }
+  .since,
+  .rep,
+  .letters span {
+    transition: none;
+  }
+}

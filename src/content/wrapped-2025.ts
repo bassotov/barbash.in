@@ -1,4 +1,5 @@
 import github from "./github-2025.json";
+import { byDay, climbs, perMonth } from "./wrapped";
 
 /**
  * 2025, read off the year-end screenshots of five services.
@@ -7,23 +8,21 @@ import github from "./github-2025.json";
  * with "~" or "about".
  */
 
-const day = (iso: string) => {
-  const [y, m, d] = iso.split("-").map(Number);
-  return new Date(y, m - 1, d);
-};
-
 /** Daily GitHub contributions. Exact. */
-export const githubDays = (github.days as [string, number][]).map(([iso, count]) => ({ date: day(iso), count }));
+export const githubDays = byDay(github.days as [string, number][]);
 export const githubTotal = github.total;
 
-/** WHOOP, in the order it happened. Exact. */
-export const body = [
-  { date: "1 January", what: "Lowest recovery", value: "1%" },
-  { date: "9 January", what: "Highest strain", value: "20.5" },
-  { date: "1 June", what: "Best recovery", value: "99%" },
-  { date: "21 December", what: "Best sleep", value: "100%" },
-  { date: "21 December", what: "Longest sleep", value: "11 h 50 m" },
-];
+/** The same, by month, from January. Exact. */
+export const githubMonths = perMonth(githubDays);
+
+/** How old WHOOP says the body is, and how much younger than Pasha that is. Exact. */
+export const whoopAge = { age: 26.1, younger: 2.8 };
+
+/** Spotify for Artists: Pasha's own music in 2025. Exact. How the plays split between the listeners is not known. */
+export const spotify = { listeners: 3, countries: 3, plays: 18, minutes: 42 };
+
+/** Spotify Wrapped, as a listener: among the top per cent of the band's fans. Exact. */
+export const sleepToken = { top: 1 };
 
 /**
  * Impressions on X per month. Only October is printed on the picture (3,617). The same scale reads October as 3,617,
@@ -57,5 +56,6 @@ const linkedinTotals = [
 ];
 
 export const linkedinDays = linkedinTotals.map((total, i) => ({ date: new Date(2025, 8, 27 + i), total }));
-/** The nine Tuesdays the line steps up on: 21 October to 16 December. */
-export const linkedinSteps = linkedinDays.filter((_, i) => i >= 24 && i <= 80 && (i - 24) % 7 === 0);
+
+/** The same by month. September is left out: four days of zero. */
+export const linkedinMonths = climbs(linkedinDays);

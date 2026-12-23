@@ -1,4 +1,4 @@
-/** A year of pull-ups, 2024. */
+/** A year of pull-ups, 2025. */
 export type Month = {
   month: string;
   name: string;
@@ -72,9 +72,26 @@ export const months: Month[] = [
   },
 ];
 
-const sum = (field: "reps" | "sessions") => months.reduce((total, m) => total + m[field], 0);
+export const LAST = months.length - 1;
 
-export const totals = { reps: sum("reps"), sessions: sum("sessions") };
+const sum = (list: Month[], field: "reps" | "sessions") => list.reduce((total, m) => total + m[field], 0);
+
+export const totals = {
+  reps: sum(months, "reps"),
+  sessions: sum(months, "sessions"),
+};
+
+/** How many reps each month added to the best set. */
+export const added = months.map((m, i) => m.bestSet - (i > 0 ? months[i - 1].bestSet : 0));
+
+/** Reps done by the end of each month. */
+export const running = months.map((_, i) => sum(months.slice(0, i + 1), "reps"));
+
+/** The whole month was 28 reps, as many as one day in November. */
+export const APR = months[3];
+
+/** The most reps in a month and in a day. */
+export const NOV = months[10];
 
 /** What Pasha wrote down on 16 October. */
 export const NOTE = { month: "Oct", text: "WTF HOW??" };

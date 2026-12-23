@@ -1,0 +1,82 @@
+.workouts {
+  --lift: -3px;
+}
+
+.workouts .chart {
+  height: 150px;
+}
+
+@media (max-width: 620px) {
+  .workouts .chart {
+    height: 170px;
+  }
+}
+
+.pile {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  animation: pile 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
+@keyframes pile {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+/* All but the strength workouts rises off it. */
+.block {
+  transition: transform 0.35s cubic-bezier(0.3, 1.7, 0.5, 1);
+}
+
+.lifted {
+  transform: translateY(var(--lift));
+}
+
+/* Light, like the WHOOP card: the darkest shade of the pile would be lost on a dark one. Tailwind's copies of the
+   colours are worked out on the root, so they are set here too. */
+.legend {
+  --chart-tooltip-background: var(--paper);
+  --color-chart-tooltip-background: var(--paper);
+  --chart-tooltip-foreground: var(--ink);
+  --color-chart-tooltip-foreground: var(--ink);
+}
+
+.legend [data-slot="tooltip-panel-surface"] {
+  box-shadow:
+    0 0 0 1px var(--edge),
+    0 12px 28px -14px var(--shade);
+}
+
+.legend ul {
+  padding: 9px 12px;
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.legend i {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+
+.legend b {
+  min-width: 28px;
+  margin-left: auto;
+  font-weight: 400;
+  text-align: right;
+  color: var(--mid);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pile {
+    animation: none;
+  }
+  .block {
+    transition: none;
+  }
+}

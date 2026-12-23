@@ -1,0 +1,84 @@
+/* Three columns: the stairs, the words, and the years. Only the stairs move from row to row. */
+.stairs {
+  --width: 72px;
+  display: grid;
+  gap: 4px;
+  line-height: 24px;
+}
+
+.stairs li {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  padding-left: calc(var(--width) + 14px);
+  white-space: nowrap;
+}
+
+.stairs b {
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.stairs small {
+  margin-left: 3px;
+  color: var(--mid);
+  font-size: inherit;
+}
+
+/* An age is a plate at its end of the stairs, not a bar: from zero it would be all bar. */
+.stairs .end {
+  --plate: 52px;
+  line-height: 28px;
+}
+
+.stairs .end b {
+  position: absolute;
+  left: calc(var(--to) * (var(--width) - var(--plate)));
+  width: var(--plate);
+  border-radius: 4px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  text-align: center;
+}
+
+/* Each step is taken from where the one before it ended. When the card goes they stay as they are until it is gone. */
+.stairs i {
+  position: absolute;
+  inset-block: 0;
+  left: calc(var(--from) * var(--width));
+  width: max(3px, (var(--to) - var(--from)) * var(--width));
+  border-radius: 4px;
+  scale: 0 1;
+  transition: scale 0s 0.15s;
+}
+
+.younger i {
+  background: var(--orange);
+  transform-origin: right;
+}
+
+.older i {
+  background: var(--ink);
+  transform-origin: left;
+}
+
+[data-open] > .stairs i {
+  scale: 1;
+  transition: scale 0.3s cubic-bezier(0.2, 0.7, 0.2, 1) calc(0.12s + var(--i) * 60ms);
+
+  /* The first time, when they are new on the page. */
+  @starting-style {
+    scale: 0 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stairs i,
+  [data-open] > .stairs i {
+    scale: 1;
+    transition: none;
+  }
+}

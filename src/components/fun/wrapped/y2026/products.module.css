@@ -1,0 +1,174 @@
+/* As tall as its piles are at this width. */
+.products .chart {
+  height: auto;
+  container-type: inline-size;
+}
+
+.products .plot {
+  position: static;
+}
+
+/* --unit is a person, or a coin, with the gap. The same for all, so any two piles can be compared. */
+.shelf {
+  --unit: 10px;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  /* Room for the name over the second pile. */
+  padding-top: 12px;
+  /* The first and the last pile end where the caption and the corner do. */
+  margin: 0 calc((9 * var(--unit) - 20cqw) / 1.6);
+  font-size: 15px;
+  line-height: 20px;
+}
+
+/* The logos of all five are on one line: the tallest pile sets the height above and below it. */
+.product {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  justify-items: center;
+  pointer-events: auto;
+}
+
+.users {
+  position: relative;
+  align-self: end;
+}
+
+.users,
+.dollars {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.count {
+  font-variant-numeric: tabular-nums;
+}
+
+.users .count {
+  margin-bottom: 3px;
+}
+
+.dollars .count {
+  margin-top: 5px;
+}
+
+.people,
+.coins {
+  display: block;
+  width: calc(var(--across) * var(--unit));
+  height: calc(var(--rows) * var(--unit));
+  overflow: visible;
+}
+
+.people {
+  fill: var(--chart-2);
+}
+
+.coins {
+  fill: var(--chart-1);
+}
+
+.narrow {
+  display: none;
+}
+
+/* As grey as the logos in the corners. */
+.logo {
+  width: 34px;
+  height: 26px;
+  margin: 13px 0;
+  fill: color-mix(in srgb, var(--ink) 28%, transparent);
+  transition:
+    fill 0.2s,
+    transform 0.35s cubic-bezier(0.3, 1.7, 0.5, 1);
+}
+
+.pointed .logo {
+  fill: var(--ink);
+  transform: scale(1.12);
+}
+
+/* Looks like the tooltips of the charts. */
+.name {
+  position: absolute;
+  z-index: 1;
+  bottom: calc(100% + 3px);
+  padding: 5px 11px 6px;
+  border-radius: 10px;
+  background: var(--chart-tooltip-background);
+  color: var(--chart-tooltip-foreground);
+  line-height: 1.45;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(4px);
+  pointer-events: none;
+  transition:
+    opacity 0.15s,
+    transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.pointed .name {
+  opacity: 1;
+  transform: none;
+}
+
+/* Once, when the page opens: both piles grow out of the logo. */
+.row {
+  animation: arrive 0.35s calc(var(--i) * 45ms + 60ms) ease-out backwards;
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+  }
+}
+
+/* A hop goes through the people and the coins, away from the logo. */
+.jumping path {
+  --hop: -0.45px;
+  animation: hop 0.42s calc(var(--i) * 30ms) ease-in-out;
+}
+
+.jumping .coins path {
+  --hop: 0.45px;
+}
+
+@keyframes hop {
+  45% {
+    transform: translateY(var(--hop));
+  }
+}
+
+@container (max-width: 509px) {
+  .shelf {
+    padding-top: 22px;
+    --unit: min(10px, 100cqw / 36);
+    margin: 0 calc((6 * var(--unit) - 20cqw) / 1.6);
+  }
+  .wide {
+    display: none;
+  }
+  .narrow {
+    display: block;
+  }
+  /* Would stick out of a small phone. */
+  .product:last-child .name {
+    right: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .row,
+  .jumping path {
+    animation: none;
+  }
+  .logo,
+  .name {
+    transition: none;
+  }
+  .pointed .logo {
+    transform: none;
+  }
+}

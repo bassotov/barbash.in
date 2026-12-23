@@ -1,0 +1,16 @@
+/* In the grid of the board, across both columns. The gap of the grid adds to the margins. */
+.section {
+  grid-column: 1 / -1;
+  margin-bottom: 2px;
+  color: var(--mid);
+}
+
+.loops {
+  display: block;
+  width: 106px;
+  margin: 26px auto 18px;
+  stroke: color-mix(in srgb, var(--ink) 28%, transparent);
+  stroke-width: 1.5px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

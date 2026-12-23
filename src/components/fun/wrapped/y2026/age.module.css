@@ -1,0 +1,114 @@
+.age {
+  position: relative;
+  display: grid;
+  min-width: 0;
+}
+
+.why {
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  cursor: default;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.age .why:focus-visible {
+  border-radius: 18px;
+}
+
+/* On the line of the caption: the tile's padding, the number and the space under it. */
+.why span {
+  position: absolute;
+  top: 68px;
+  right: 20px;
+  color: var(--mid);
+  text-decoration: underline dotted from-font;
+  text-underline-offset: 4px;
+  transition: color 0.2s;
+}
+
+.why[aria-expanded="true"] span {
+  color: var(--ink);
+}
+
+/* Over the tiles under this one, or over those above it when there is more room up there. */
+.card {
+  position: absolute;
+  z-index: 1;
+  top: calc(100% + 8px);
+  right: 0;
+  left: 0;
+  padding: 16px;
+  border-radius: 10px;
+  background: var(--paper);
+  box-shadow:
+    0 0 0 1px var(--edge),
+    0 18px 40px -16px var(--shade);
+  visibility: hidden;
+  opacity: 0;
+  /* Why it scales, on a layer it keeps: home.module.css, .preview. */
+  scale: 0.96;
+  transform-origin: center top;
+  will-change: opacity, scale;
+  pointer-events: none;
+  /* Gone as soon as the pointer leaves. */
+  transition:
+    opacity 0.15s,
+    scale 0.15s,
+    visibility 0.15s;
+}
+
+.card[data-above] {
+  top: auto;
+  bottom: calc(100% + 8px);
+  transform-origin: center bottom;
+}
+
+.card[data-open] {
+  visibility: visible;
+  opacity: 1;
+  scale: 1;
+  transition-duration: 0.55s;
+  transition-delay: 0.08s;
+  transition-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* A finger may rest on the card without pressing what is under it. */
+.card[data-open="press"] {
+  pointer-events: auto;
+}
+
+/* Beside the column, on the side this tile is on. */
+@media (hover: hover) and (min-width: 1280px) {
+  .card {
+    top: 0;
+    right: calc(100% + 28px);
+    left: auto;
+    /* 300px, or what is left of the window. */
+    width: min(300px, 50vw - 360px);
+    transform-origin: right 98px;
+  }
+
+  .card[data-above] {
+    top: auto;
+    bottom: 0;
+    transform-origin: right calc(100% - 98px);
+  }
+}
+
+@media (max-width: 620px) {
+  .why span {
+    top: 66px;
+    right: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    scale: 1;
+  }
+  .why span {
+    transition: none;
+  }
+}

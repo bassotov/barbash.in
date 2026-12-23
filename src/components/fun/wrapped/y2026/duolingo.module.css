@@ -1,0 +1,79 @@
+/* As tall as the weeks, which are as wide as the tile. */
+.picture.picture {
+  height: auto;
+}
+
+.picture > * {
+  position: static;
+}
+
+/* Fades in once, when the page opens. */
+.streak {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  pointer-events: auto;
+  animation: streak 0.5s backwards;
+}
+
+@keyframes streak {
+  from {
+    opacity: 0;
+  }
+}
+
+.string {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 5px;
+}
+
+.day {
+  fill: var(--ink);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* Grows from its foot. */
+.flame {
+  fill: var(--orange);
+  transform-origin: 0 10px;
+}
+
+/* A spark runs through all the days, once, and the flame flares up. */
+.lit .day {
+  animation: spark 0.32s ease-in-out;
+}
+
+@keyframes spark {
+  40% {
+    transform: scale(1.28);
+  }
+}
+
+.lit .flame {
+  animation: flare 0.9s ease-in-out;
+}
+
+@keyframes flare {
+  20% {
+    transform: scale(1.35, 1.6);
+  }
+  40% {
+    transform: scale(1.1, 1.1) skewX(-7deg);
+  }
+  60% {
+    transform: scale(1.12, 1.3) skewX(6deg);
+  }
+  80% {
+    transform: scale(1, 0.94) skewX(-3deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .streak,
+  .lit :is(.day, .flame) {
+    animation: none;
+  }
+}

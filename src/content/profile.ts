@@ -7,7 +7,7 @@ export const SITE = "https://barbash.in";
 export const NAME = "Pasha Barbashin";
 export const EMAIL = "pasha@barbash.in";
 /** Change it when the content changes. The sitemap and the structured data show it. */
-export const UPDATED = "2026-12-17";
+export const UPDATED = "2026-12-22";
 
 export const ABOUT =
   "Pasha Barbashin does AI strategy at BCG X in London and builds health and productivity apps, including Sōka and Brim.";
@@ -78,6 +78,9 @@ export const PRODUCTS = {
   },
 } satisfies Record<string, Product>;
 
+/** Linked from the homepage and from /pull-ups. */
+export const WORKOUT_TIMER = { name: "Workout Timer", href: "https://workout-timer-wine.vercel.app/" };
+
 export const NEWSLETTER = {
   name: "Above Average",
   path: "/newsletter",
@@ -91,8 +94,18 @@ export const PAGES = {
   home: { path: "/", title: "Pasha Barbashin: AI strategy at BCG X, maker of Sōka and Brim", about: ABOUT },
   pullUps: {
     path: "/pull-ups",
+    title: "From Zero Pull-Ups to 10-10-10-10",
+    about: "Two years of Pasha Barbashin’s pull-ups, charted: from zero in January 2025 to four sets of ten in December 2026. 2,739 reps in 168 sessions.",
+  },
+  pullUps2025: {
+    path: "/pull-ups/2025",
     title: "My First 10 Pull-Ups: a year from zero, charted",
-    about: "How Pasha Barbashin went from zero pull-ups in January 2024 to ten in a row on 1 December: 979 reps in 85 sessions, month by month.",
+    about: "How Pasha Barbashin went from zero pull-ups in January 2025 to ten in a row on 1 December: 979 reps in 85 sessions, month by month.",
+  },
+  pullUps2026: {
+    path: "/pull-ups/2026",
+    title: "Pull-Ups 2026: from ten in a row to 10-10-10-10",
+    about: "Pasha Barbashin’s 2026 in pull-ups: 1,760 reps in 83 sessions, up to 15 kg on the belt, and four sets of ten on 1 December.",
   },
   newsletter: {
     path: NEWSLETTER.path,
@@ -104,5 +117,10 @@ export const PAGES = {
     path: "/wrapped",
     title: "2025 Wrapped",
     about: "Pasha Barbashin’s 2025 in numbers: 280 GitHub contributions after starting to code in July, WHOOP records, X and LinkedIn, and three Spotify listeners.",
+  },
+  wrapped2026: {
+    path: "/wrapped/2026",
+    title: "2026 Wrapped",
+    about: "Pasha Barbashin’s 2026 in numbers: 3,567 GitHub contributions, $1,161 earned by his own apps, four sets of ten pull-ups and a WHOOP age of 23.5 at 30.",
   },
 };

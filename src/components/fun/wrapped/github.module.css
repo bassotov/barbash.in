@@ -1,0 +1,95 @@
+/* 53 weeks, in 2025 and in 2026: 26 in the first half, 27 in the second. The last gap hangs outside, so the squares end flush. The height is
+   the labels and seven squares, as padding, because only that can be a share of the width. */
+.github {
+  --gap: 3px;
+  --labels: 26px;
+  /* Lighter than a dot, or a day with nothing looks like more than a day with one. */
+  --none: color-mix(in oklab, var(--mid) 17%, var(--paper));
+}
+
+.github .chart {
+  height: auto;
+  padding-top: calc(var(--labels) + (100% + var(--gap)) * 7 / 53);
+}
+
+.github .year {
+  right: calc(-1 * var(--gap));
+  display: grid;
+  grid-template-columns: minmax(0, 26fr) minmax(0, 27fr);
+  align-content: start;
+}
+
+/* Not yet. */
+.ahead {
+  opacity: 0.4;
+}
+
+.half svg {
+  display: block;
+}
+
+/* The days come in from the left, once, when the page opens: 0.45s for each, the last one 0.9s after the first. */
+.revealed svg {
+  animation: reveal 1.35s cubic-bezier(0.85, 0, 0.15, 1);
+}
+
+@keyframes reveal {
+  from,
+  to {
+    mask-image: linear-gradient(to right, #000 40%, transparent 60%);
+    mask-size: 250% 100%;
+  }
+  from {
+    mask-position: 100% 0;
+  }
+  to {
+    mask-position: 0 0;
+  }
+}
+
+.github .label {
+  font-size: 15px;
+  line-height: 20px;
+  color: var(--mid);
+  transition: color 0.2s;
+}
+
+.github .current {
+  color: var(--ink);
+}
+
+.day {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.5px;
+}
+
+.told {
+  padding: 5px 11px 6px;
+}
+
+@media (max-width: 620px) {
+  .github {
+    --between: 14px;
+  }
+  .github .chart {
+    padding-top: calc(2 * (var(--labels) + (100% + var(--gap)) * 7 / 27) + var(--between));
+  }
+  .github .year {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--between);
+  }
+  /* A week shorter, so the squares are as large as below. */
+  .half:first-child {
+    width: calc(100% * 26 / 27);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .revealed svg {
+    animation: none;
+  }
+  .github .label {
+    transition: none;
+  }
+}

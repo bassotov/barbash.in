@@ -1,0 +1,279 @@
+/* The pages made of tiles: /pull-ups and /wrapped. Colours come from SiteShell, the title and the line under it from a
+   newsletter issue. What only one page needs is in that page's own styles. */
+
+.heading {
+  font-size: 34px;
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+/* On /pull-ups it is inside a box that has the margin. */
+main > .heading {
+  margin-top: 32px;
+}
+
+.lede {
+  margin-top: 14px;
+  font-size: 20.5px;
+  line-height: 1.5;
+  letter-spacing: -0.012em;
+  color: var(--mid);
+  text-wrap: pretty;
+}
+
+/* As wide as the column of text: two tiles beside each other, or one across (.wide). */
+.board {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 32px;
+}
+
+/* Only there to be focused. The ring goes around the whole board, because every tile answers. */
+.keys {
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  pointer-events: none;
+}
+
+.keys:focus {
+  outline: none;
+}
+
+.keys:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 6px;
+}
+
+.tile {
+  --dot: color-mix(in oklab, var(--mid) 26%, var(--paper));
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 18px 20px 16px;
+  border-radius: 18px;
+  background: color-mix(in oklab, var(--wash) 60%, var(--paper));
+  box-shadow: inset 0 0 0 1px var(--edge);
+}
+
+.tile > * {
+  transition: opacity 0.2s;
+}
+
+.quiet > * {
+  opacity: 0.3;
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+/* Digits that roll fade above and below, in the padding. The margins take that padding back. The mask
+   goes on past the right edge, where a longer number leaves. Room there would make small phones scroll sideways. */
+.figure {
+  --roll: 12px;
+  position: relative;
+  display: block;
+  width: max-content;
+  margin: -11px 0 -11px -0.5em;
+  padding: var(--roll) 0 var(--roll) 0.5em;
+  font-size: 44px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+  mask-image:
+    linear-gradient(transparent, #000 var(--roll), #000 calc(100% - var(--roll)), transparent),
+    linear-gradient(to right, transparent, #000 0.5em);
+  mask-composite: intersect;
+  mask-size: calc(100% + 3em) 100%;
+  mask-repeat: no-repeat;
+  mask-clip: no-clip;
+  /* no-clip also lets go of what is above and below. */
+  overflow-y: clip;
+}
+
+.char {
+  position: relative;
+  display: inline-block;
+  white-space: pre;
+}
+
+/* The digits on the way from one to the next, under each other. A line is 56px, also in figure.tsx. */
+.strip {
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  width: 2em;
+  margin-left: -1em;
+  line-height: 56px;
+  text-align: center;
+  visibility: visible;
+}
+
+.rolling {
+  visibility: hidden;
+}
+
+.gone {
+  position: absolute;
+  top: var(--roll);
+  left: 0.5em;
+}
+
+.gone .char {
+  position: absolute;
+}
+
+.words {
+  display: block;
+  margin: 4px 0 14px;
+  color: var(--mid);
+  white-space: nowrap;
+}
+
+/* Level with the number. Faded by its colour, so .quiet can still fade it further. */
+.logo {
+  position: absolute;
+  top: 23px;
+  right: 20px;
+  height: 22px;
+  fill: color-mix(in srgb, var(--ink) 28%, transparent);
+}
+
+.logos {
+  position: absolute;
+  top: 23px;
+  right: 20px;
+  display: flex;
+  gap: 14px;
+}
+
+.logos .logo {
+  position: static;
+}
+
+.chart {
+  position: relative;
+  height: var(--chart-height, 104px);
+  margin-top: auto;
+  cursor: default;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.plot {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Marks inside the charts. */
+
+.mark {
+  transition: opacity 0.2s;
+}
+
+.faded {
+  opacity: 0.25;
+}
+
+.month {
+  font-size: 15px;
+  text-anchor: middle;
+  font-variant-numeric: tabular-nums;
+  fill: var(--mid);
+  transition: fill 0.2s;
+}
+
+.current {
+  fill: var(--ink);
+}
+
+.floor {
+  stroke: var(--line);
+}
+
+.value {
+  font-size: 15px;
+  fill: var(--ink);
+}
+
+.swap {
+  transition: fill 0.2s;
+}
+
+/* bklit's tooltip panel, as small as its text. */
+.tip [data-slot="tooltip-panel-surface"] {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  font-size: 15px;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  box-shadow: none;
+}
+
+.tip [data-slot="tooltip-panel-surface"]::before {
+  display: none;
+}
+
+/* The padding is in here because the panel cuts its corners off what it holds. */
+.story {
+  padding: 7px 12px 8px;
+}
+
+.story :is(b, span) {
+  display: block;
+}
+
+.story b {
+  font-weight: 500;
+}
+
+.story span {
+  color: var(--chart-tooltip-muted);
+}
+
+@media (max-width: 620px) {
+  /* Smaller on the smallest phones, where the first line would not fit. */
+  .heading {
+    font-size: min(29px, 7.4vw);
+  }
+  main > .heading {
+    margin-top: 24px;
+  }
+  .lede {
+    font-size: 19px;
+  }
+  .board {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 24px;
+  }
+  .tile {
+    padding: 16px 16px 14px;
+  }
+  .logo,
+  .logos {
+    top: 21px;
+    right: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile > *,
+  .mark,
+  .month,
+  .swap {
+    transition: none;
+  }
+}

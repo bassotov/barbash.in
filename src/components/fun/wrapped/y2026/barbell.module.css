@@ -1,0 +1,97 @@
+/* As tall as the two tiles beside it. */
+.barbell {
+  grid-row: span 2;
+}
+
+/* The barbell stands at the bottom and is lifted into the room above it. */
+.chart.chart {
+  display: flex;
+  flex: 1;
+  height: auto;
+}
+
+/* In the flow, so the tile is as tall as what is in it. */
+.chart > * {
+  position: static;
+  display: flex;
+  flex: 1;
+  min-width: 0;
+}
+
+.gym {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-width: 0;
+  pointer-events: auto;
+}
+
+.scene {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.floor {
+  stroke: var(--line);
+  stroke-width: 2px;
+}
+
+.bar {
+  fill: none;
+  stroke: var(--mid);
+  stroke-width: 4px;
+}
+
+.steel {
+  fill: var(--mid);
+}
+
+.plate {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: rotate(var(--tilt, 0rad));
+}
+
+/* Every rep is as wide as any other, so a lift is as long as its reps. */
+.lifts {
+  display: grid;
+  gap: 10px;
+  margin-top: 16px;
+  font-size: 15px;
+  line-height: 20px;
+}
+
+.lift {
+  display: flex;
+  justify-content: space-between;
+}
+
+.lift b {
+  font-weight: 400;
+  color: var(--mid);
+}
+
+.reps {
+  display: grid;
+  gap: 3px;
+  margin-top: 4px;
+}
+
+.rep {
+  height: 10px;
+  border-radius: 2px;
+  background: var(--ink);
+  transition: background-color 0.25s;
+}
+
+.done {
+  background: var(--orange);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rep {
+    transition: none;
+  }
+}

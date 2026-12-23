@@ -461,25 +461,25 @@ button.row {
     transition-delay: 0.08s;
     transition-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
   }
+
+  /* A row with a link per year has a preview per year, in the same order. It shows the last one, the newest, until you
+     point at another. */
+  .item .preview:has(+ .preview),
+  .item:has(.factLinks a:first-child:is(:hover, :focus-visible)):not(:has(.factLinks a:last-child:hover)) .preview:last-child {
+    visibility: hidden;
+    opacity: 0;
+    transition-delay: 0s;
+  }
+  .item:has(.factLinks a:first-child:is(:hover, :focus-visible)):not(:has(.factLinks a:last-child:hover)) .preview:has(+ .preview) {
+    visibility: visible;
+    opacity: 1;
+  }
 }
 
 
-/* A pen stroke under the list (components/home/scribble.tsx). In the opening it is drawn in, left to right, once the
+/* The pen stroke under the list (components/site/scribble.tsx). In the opening it is drawn in, left to right, once the
    last group has come into focus. */
-.scribble {
-  display: block;
-  width: 100%;
-  height: auto;
-  margin-top: 40px;
-}
-
 .scribble path {
-  /* The same line as the divider above the table. */
-  stroke: var(--line);
-  stroke-width: 1px;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  vector-effect: non-scaling-stroke;
   stroke-dasharray: 1;
   animation: draw 1.4s cubic-bezier(0.45, 0, 0.25, 1) calc(0.85s + 6 * 110ms + 0.2s) backwards;
 }

@@ -1,0 +1,60 @@
+/* As tall as the crowd, which is as wide as the tile. */
+.crowd {
+  height: auto;
+}
+
+.crowd .fit {
+  position: relative;
+}
+
+/* Feels the pointer. The chart in it does not need to. */
+.stage {
+  pointer-events: auto;
+}
+
+.stage > * {
+  pointer-events: none;
+}
+
+/* Comes in from the left, once, when the page opens: 0.4s for everybody, the last one 0.9s after the first. */
+.stage svg {
+  animation: enter 1.3s linear;
+}
+
+@keyframes enter {
+  from,
+  to {
+    mask-image: linear-gradient(to right, #000 40.9%, transparent 59.1%);
+    mask-size: 244.4% 100%;
+  }
+  from {
+    mask-position: 100% 0;
+  }
+  to {
+    mask-position: 0 0;
+  }
+}
+
+/* The outline is the colour of the tile: it keeps the ones in front apart from the ones behind. */
+.fans {
+  fill: color-mix(in oklab, var(--mid) 45%, var(--paper));
+  stroke: color-mix(in oklab, var(--wash) 60%, var(--paper));
+  stroke-width: 0.1px;
+}
+
+.me {
+  fill: var(--orange);
+}
+
+.arms {
+  fill: none;
+  stroke: var(--orange);
+  stroke-width: 0.2px;
+  stroke-linecap: round;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage svg {
+    animation: none;
+  }
+}

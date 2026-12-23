@@ -1,0 +1,129 @@
+.x {
+  --row: 26px;
+  --gap: 8px;
+  --posts: calc(3 * var(--row) + 2 * var(--gap));
+  position: relative;
+  display: grid;
+  min-width: 0;
+}
+
+/* Room for the posts. */
+.x .tile {
+  padding-bottom: calc(var(--posts) + 34px);
+}
+
+/* As tall as its nine rows of thirty. */
+.x .crowd {
+  height: auto;
+  aspect-ratio: 30 / 10.08;
+}
+
+/* Feels the pointer, also between the followers. */
+.stage {
+  height: 100%;
+  pointer-events: auto;
+}
+
+.followers {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* Comes in from the left, once, when the page opens: 0.4s for everybody, the last one 0.64s after the first. */
+.followers {
+  animation: enter 1.04s linear;
+}
+
+@keyframes enter {
+  from,
+  to {
+    mask-image: linear-gradient(to right, #000 38.1%, transparent 61.9%);
+    mask-size: 262.5% 100%;
+  }
+  from {
+    mask-position: 100% 0;
+  }
+  to {
+    mask-position: 0 0;
+  }
+}
+
+.follower {
+  fill: var(--chart-2);
+}
+
+.new {
+  fill: var(--chart-1);
+}
+
+.posts {
+  position: absolute;
+  inset: auto 20px 18px;
+  display: grid;
+  gap: var(--gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.posts a {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  height: var(--row);
+  font-size: 15px;
+  line-height: 20px;
+  white-space: nowrap;
+  color: var(--ink);
+}
+
+.bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--mid);
+}
+
+.what {
+  text-decoration: underline transparent 1px;
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.15s;
+}
+
+.views {
+  color: var(--mid);
+  font-variant-numeric: tabular-nums;
+}
+
+.posts a:focus-visible .what {
+  text-decoration-color: currentColor;
+}
+
+@media (hover: hover) {
+  .posts a:hover .what {
+    text-decoration-color: currentColor;
+  }
+}
+
+@media (max-width: 620px) {
+  .x .tile {
+    padding-bottom: calc(var(--posts) + 30px);
+  }
+  .posts {
+    inset: auto 16px 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .followers {
+    animation: none;
+  }
+  .what {
+    transition: none;
+  }
+}

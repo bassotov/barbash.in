@@ -1,37 +1,37 @@
 import type { Metadata, Viewport } from "next";
-import Link from "next/link";
-import css from "@/components/fun/pull-ups/pull-ups.module.css";
-import { Year } from "@/components/fun/pull-ups/year";
+import workoutTimer from "@/assets/previews/workout-timer.webp";
+import wrapped from "@/assets/previews/wrapped-2026.webp";
+import css from "@/components/fun/board/board.module.css";
+import { Others } from "@/components/fun/board/others";
+import { BoardAll } from "@/components/fun/pull-ups/board-all";
 import { JsonLd } from "@/components/site/json-ld";
-import { SiteShell } from "@/components/site/site-shell";
-import { PAGES } from "@/content/profile";
+import { Scribble } from "@/components/site/scribble";
+import { PAGES, WORKOUT_TIMER } from "@/content/profile";
 import { articleGraph, pageMetadata } from "@/lib/seo";
 import { THEME_COLOR } from "@/lib/theme";
 
 export const viewport: Viewport = { themeColor: THEME_COLOR, viewportFit: "cover" };
 
-export const metadata: Metadata = pageMetadata(PAGES.pullUps, "pull-ups", "My First 10 Pull-Ups by Pasha Barbashin");
+export const metadata: Metadata = pageMetadata(PAGES.pullUps, "pull-ups", "Pull-ups by Pasha Barbashin");
 
 export default function PullUpsPage() {
   return (
-    <SiteShell>
+    <>
       <JsonLd data={articleGraph(PAGES.pullUps, "pull-ups")} />
-      <main>
-        <h1 className={css.intro}>
-          I spent six sessions in January 2024 doing <b>zero pull-ups</b>. On 1&nbsp;December I did <b>ten in a row</b>.
-        </h1>
-        <Year />
-        <div className={css.end}>
-          <p>The data ends in December, at ten.</p>
-          <p className={css.links}>
-            <a href="https://www.youtube.com/watch?v=k2_vdUDCmJc" target="_blank" rel="noreferrer">
-              Video
-            </a>
-            <Link href="/wrapped">2025 Wrapped</Link>
-            <Link href="/">Home</Link>
-          </p>
-        </div>
-      </main>
-    </SiteShell>
+      <h1 className={css.heading}>
+        From zero pull-ups to <span className="whitespace-nowrap">10-10-10-10</span>
+      </h1>
+      <p className={css.lede}>
+        In January 2025 I couldn’t do a single pull-up. In December 2026 I did four sets of ten.
+      </p>
+      <BoardAll />
+      <Scribble />
+      <Others
+        projects={[
+          { name: PAGES.wrapped2026.title, href: PAGES.wrapped2026.path, preview: wrapped },
+          { ...WORKOUT_TIMER, preview: workoutTimer },
+        ]}
+      />
+    </>
   );
 }

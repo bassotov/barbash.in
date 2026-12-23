@@ -1,0 +1,28 @@
+/* Three rows of ten. */
+.age .dots {
+  height: auto;
+  aspect-ratio: 10 / 2.8;
+}
+
+.year {
+  animation: year 0.4s backwards;
+}
+
+@keyframes year {
+  from {
+    opacity: 0;
+  }
+}
+
+.off {
+  fill: none;
+  stroke: var(--orange);
+  stroke-width: 1.5px;
+  stroke-linecap: round;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .year {
+    animation: none;
+  }
+}

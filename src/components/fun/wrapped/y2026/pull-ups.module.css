@@ -1,0 +1,103 @@
+.chart.chart {
+  height: auto;
+}
+
+/* In the flow, so the tile is as tall as what is in it. */
+.chart > * {
+  position: static;
+}
+
+.chart svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+/* The arrow is level with the dates. What can be pressed is the whole tile. */
+.link::after {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: 18px;
+  content: "";
+}
+
+.link:focus-visible {
+  outline: none;
+}
+
+.link:focus-visible::after {
+  outline: 2px solid var(--orange);
+  outline-offset: 3px;
+}
+
+.link svg {
+  position: absolute;
+  right: 20px;
+  bottom: 19px;
+  width: 20px;
+  height: 20px;
+  color: var(--mid);
+  transition:
+    color 0.2s,
+    transform 0.35s cubic-bezier(0.3, 1.7, 0.5, 1);
+}
+
+/* Comes in on this one and goes up on .pile, so leaving never plays the entrance again. */
+.plates {
+  animation: plates 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
+@keyframes plates {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.pile {
+  transition: transform 0.4s cubic-bezier(0.3, 1.9, 0.5, 1);
+}
+
+.dates {
+  position: relative;
+  height: 23px;
+  margin-top: 7px;
+  font-size: 15px;
+  line-height: 21px;
+}
+
+.dates span {
+  position: absolute;
+  white-space: nowrap;
+}
+
+/* One set after another pulls itself up. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .pullUps:hover .pile {
+    transform: translateY(-7px);
+  }
+  .pullUps:hover .link svg {
+    color: var(--orange);
+    transform: translateX(3px);
+  }
+}
+
+@media (max-width: 620px) {
+  .link svg {
+    right: 16px;
+    bottom: 17px;
+  }
+}
+
+@media (max-width: 345px) {
+  .pullUps figcaption > :first-child {
+    font-size: 38px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plates {
+    animation: none;
+  }
+}

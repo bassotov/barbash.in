@@ -1,9 +1,9 @@
 import type { CSSProperties } from "react";
-import css from "@/app/home.module.css";
 import { cn } from "@/lib/utils";
+import css from "./scribble.module.css";
 
 /*
- * A pen stroke under the list: a flat line that curls into five loops on its way across, like a signature's tail.
+ * The site's divider, a pen stroke: a flat line that curls into five loops on its way across, like a signature's tail.
  * Worked out once, on the server: a point rolling along a line (x = at + b·sin t, y = −b(1 − cos t)) draws loops above
  * it wherever b is larger than a. b swells and fades across the middle, so the ends stay flat.
  */
@@ -48,10 +48,9 @@ function stroke() {
 
 const D = stroke();
 
-export function Scribble() {
+export function Scribble({ className, style }: { className?: string; style?: CSSProperties }) {
   return (
-    // Comes into focus after the last group, like the rest of the page.
-    <svg className={cn(css.scribble, css.focus)} style={{ "--i": 6 } as CSSProperties} viewBox={`0 0 ${WIDTH} ${HEIGHT}`} fill="none" aria-hidden>
+    <svg className={cn(css.scribble, className)} style={style} viewBox={`0 0 ${WIDTH} ${HEIGHT}`} fill="none" aria-hidden>
       <path d={D} pathLength={1} />
     </svg>
   );

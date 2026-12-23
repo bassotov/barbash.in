@@ -1,0 +1,105 @@
+/* In the flow, so the tile is as tall as what is in it. */
+.chart.chart {
+  height: auto;
+}
+
+.chart > * {
+  position: static;
+}
+
+.months {
+  display: flex;
+  justify-content: space-between;
+}
+
+.month {
+  width: 6.7%;
+  color: var(--mid);
+  font-size: 15px;
+  line-height: 20px;
+  text-align: center;
+  transition: color 0.2s;
+}
+
+.picked {
+  color: var(--ink);
+}
+
+.month svg {
+  display: block;
+  width: 100%;
+  margin-bottom: 7px;
+  overflow: visible;
+}
+
+.pile {
+  fill: var(--chart-2);
+  transform-box: fill-box;
+  transform-origin: bottom;
+  transition: fill 0.2s;
+  animation: pile 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
+.shown {
+  fill: var(--chart-1);
+}
+
+.none {
+  fill: none;
+  stroke: var(--mid);
+  stroke-width: 1px;
+}
+
+@keyframes pile {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+/* Over the whole tile. The arrow is where the others have their logo. */
+.link {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: 18px;
+}
+
+.link:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 3px;
+  border-radius: 18px;
+}
+
+.link svg {
+  position: absolute;
+  top: 24px;
+  right: 20px;
+  width: 20px;
+  height: 20px;
+  color: var(--mid);
+  transition:
+    color 0.2s,
+    transform 0.35s cubic-bezier(0.3, 1.7, 0.5, 1);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .link:hover svg {
+    color: var(--orange);
+    transform: translateX(3px);
+  }
+}
+
+@media (max-width: 620px) {
+  .link svg {
+    top: 22px;
+    right: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .month,
+  .pile {
+    transition: none;
+    animation: none;
+  }
+}

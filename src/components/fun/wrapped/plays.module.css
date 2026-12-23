@@ -1,0 +1,82 @@
+.plays .square {
+  width: 100%;
+  height: auto;
+  margin: auto;
+  aspect-ratio: 1;
+}
+
+/* The light on the record stays where it is while the record turns under it. The label is left out of it. */
+.record {
+  height: 100%;
+  border-radius: 50%;
+  pointer-events: auto;
+  mask-image:
+    radial-gradient(circle closest-side, #000 41%, transparent 41.5%),
+    conic-gradient(
+      from 12deg,
+      rgb(0 0 0 / 0.3),
+      #000 38deg,
+      #000 142deg,
+      rgb(0 0 0 / 0.3) 180deg,
+      #000 218deg,
+      #000 322deg,
+      rgb(0 0 0 / 0.3)
+    );
+}
+
+.disc {
+  pointer-events: none;
+  will-change: transform;
+}
+
+.groove {
+  fill: none;
+  stroke: var(--chart-2);
+  stroke-width: 2px;
+  stroke-linecap: round;
+  animation: groove 0.4s backwards;
+}
+
+@keyframes groove {
+  from {
+    opacity: 0;
+  }
+}
+
+.label {
+  fill: var(--chart-1);
+}
+
+/* The colour of the tile. */
+.hole {
+  fill: color-mix(in oklab, var(--wash) 60%, var(--paper));
+}
+
+/* Dark in both themes, because the label is orange in both. */
+.over,
+.under {
+  font-size: 15px;
+  text-anchor: middle;
+  fill: var(--room);
+}
+
+/* A curve spreads letters that stand on it and squeezes the ones inside it. */
+.over {
+  letter-spacing: -0.02em;
+}
+
+.under {
+  letter-spacing: 0.04em;
+}
+
+@media (max-width: 620px) {
+  .plays .square {
+    width: min(100%, 280px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .groove {
+    animation: none;
+  }
+}

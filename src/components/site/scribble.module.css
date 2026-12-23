@@ -1,0 +1,15 @@
+.scribble {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 40px;
+}
+
+.scribble path {
+  /* The same line as the homepage's divider above its table. */
+  stroke: var(--line);
+  stroke-width: 1px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}

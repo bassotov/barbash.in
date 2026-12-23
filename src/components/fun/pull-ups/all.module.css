@@ -1,0 +1,162 @@
+/* What only /pull-ups needs, the page with both years. The rest: board/board.module.css. */
+
+.days {
+  --chart-height: 216px;
+}
+
+/* The second number of the first tile, over the right end of its circles. */
+.row {
+  position: absolute;
+  top: 18px;
+  right: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.row > :last-child {
+  margin-top: 4px;
+  color: var(--mid);
+}
+
+.row i {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  margin-right: 3px;
+  border-radius: 50%;
+}
+
+.total {
+  --chart-height: 150px;
+}
+
+.year {
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  fill: var(--ink);
+  transition: fill 0.2s;
+}
+
+.year.away {
+  fill: var(--mid);
+}
+
+.grow {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  animation: grow 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
+@keyframes grow {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+/* In its circle. */
+.reps {
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  text-anchor: middle;
+  fill: var(--paper);
+}
+
+.reps.zero {
+  fill: var(--ink);
+}
+
+/* Dark in both themes, because the circle is orange in both. */
+.reps.onOrange {
+  fill: var(--room);
+}
+
+.climb path {
+  stroke-width: 2px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.climb path:not([fill]) {
+  fill: none;
+}
+
+.standing {
+  stroke: var(--paper);
+  stroke-width: 2px;
+}
+
+/* In the flow, so the tile is as tall as its dots. */
+.dots.dots {
+  height: auto;
+}
+
+.dots > * {
+  position: static;
+}
+
+.dots svg {
+  display: block;
+  width: 100%;
+}
+
+.dots path {
+  stroke-width: 0.76;
+  stroke-linecap: round;
+}
+
+.under {
+  position: relative;
+  height: 23px;
+  margin-top: 5px;
+  font-size: 15px;
+  line-height: 21px;
+  font-variant-numeric: tabular-nums;
+}
+
+.under span {
+  position: absolute;
+  white-space: nowrap;
+  transition: color 0.2s;
+}
+
+.under .away {
+  color: var(--mid);
+}
+
+.circle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: circle 0.4s cubic-bezier(0.3, 1.5, 0.5, 1) backwards;
+}
+
+@keyframes circle {
+  from {
+    transform: scale(0);
+  }
+}
+
+@media (max-width: 620px) {
+  /* The circles are in two rows here. */
+  .days {
+    --chart-height: 234px;
+  }
+  .days .columns {
+    top: 18px;
+  }
+  .row {
+    top: 16px;
+    right: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grow,
+  .circle {
+    animation: none;
+  }
+  .year,
+  .under span {
+    transition: none;
+  }
+}
