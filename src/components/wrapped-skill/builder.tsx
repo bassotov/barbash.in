@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, Copy, Plus, X } from "lucide-react";
+import { Copy, Plus, X } from "lucide-react";
 import { useEffect, useRef, useState, type CSSProperties, type FormEvent, type ReactNode } from "react";
 import { AUDIENCES, LOOKS, SECTIONS, SERVICES } from "@/content/wrapped-choices";
 import logos from "@/content/wrapped-logos.json";
@@ -9,6 +9,7 @@ import { LOOK_NAMES, accentOf, paperOf } from "@/lib/wrapped-maker";
 import { isOn, promptOf, type Answers } from "@/lib/wrapped-prompt";
 import css from "./builder.module.css";
 import { Demo } from "./demo";
+import { Pasted } from "./pasted";
 
 type Step = { answers: Answers; set: (change: Partial<Answers>) => void; /** The browser would not copy the prompt. */ blocked: boolean };
 
@@ -191,24 +192,15 @@ const STEPS = [
   { tab: "Prompt", title: "Last bits", about: "All of it can stay empty.", Body: Finish },
 ];
 
-const Out = ({ href, children }: { href: string; children: ReactNode }) => (
-  <a href={href} target="_blank" rel="noreferrer">
-    {children}
-  </a>
-);
-
 /** The questions, with a board beside them that answers each one. They end in a prompt that has it all in it. */
-export function Builder({ answers, onChange }: { answers: Answers; onChange: (answers: Answers) => void }) {
+export function Builder({ answers, onChange, pasting }: { answers: Answers; onChange: (answers: Answers) => void; pasting: boolean }) {
   const [at, setAt] = useState(0);
-  /** The prompt that was copied. When an answer changes after that, it is no longer the one. */
-  const [copied, setCopied] = useState("");
+  const [copied, setCopied] = useState(false);
   const [blocked, setBlocked] = useState(false);
   const title = useRef<HTMLHeadingElement>(null);
   const body = useRef<HTMLDivElement>(null);
   const { title: question, about, Body } = STEPS[at];
   const last = at === STEPS.length - 1;
-  const prompt = promptOf(answers);
-  const done = copied === prompt;
 
   // A new question is read out, and starts at its top.
   useEffect(() => {
@@ -216,11 +208,20 @@ export function Builder({ answers, onChange }: { answers: Answers; onChange: (an
     body.current?.scrollTo(0, 0);
   }, [at]);
 
+  // Opened or loaded again at #paste, with nothing copied yet: these are the questions, and that is their address.
+  useEffect(() => {
+    if (pasting && !copied) history.replaceState(null, "", "#make");
+  }, [pasting, copied]);
+
   const copy = async () => {
-    const worked = await copyText(prompt);
-    setCopied(worked ? prompt : "");
+    const worked = await copyText(promptOf(answers));
+    setCopied(worked);
     setBlocked(!worked);
+    // An address of its own, so the back button leads to the answers.
+    if (worked) location.hash = "paste";
   };
+
+  if (pasting && copied) return <Pasted />;
 
   return (
     <main className={css.builder}>
@@ -245,17 +246,11 @@ export function Builder({ answers, onChange }: { answers: Answers; onChange: (an
         </div>
         <div className={css.end}>
           <div role="status">
-            {last && done && (
-              <p>
-                <b>Now paste it</b> into <Out href="https://chatgpt.com/">ChatGPT</Out>, <Out href="https://claude.ai/new">Claude</Out>,{" "}
-                <Out href="https://gemini.google.com/app">Gemini</Out> or whatever you use. Your page is made right there.
-              </p>
-            )}
-            {last && blocked && !done && <p>Your browser would not let me copy. The prompt is above, to copy by hand.</p>}
+            {last && blocked && <p>Your browser would not let me copy. The prompt is above, to copy by hand.</p>}
           </div>
           <button type="button" className={css.main} onClick={last ? copy : () => setAt(at + 1)}>
-            {last && (done ? <Check aria-hidden /> : <Copy aria-hidden />)}
-            {last ? (done ? "Copied" : "Copy the prompt") : "Next"}
+            {last && <Copy aria-hidden />}
+            {last ? "Copy the prompt" : "Next"}
           </button>
         </div>
       </section>

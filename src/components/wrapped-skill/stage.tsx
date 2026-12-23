@@ -11,15 +11,16 @@ const listen = (changed: () => void) => {
   return () => removeEventListener("hashchange", changed);
 };
 
-/** The hero, or the questions at #make. What was answered stays while somebody goes back and forth. */
+/** The hero, the questions at #make, or where to paste the prompt at #paste. What was answered stays while somebody goes back and forth. */
 export function Stage({ children }: { children: ReactNode }) {
-  const making = useSyncExternalStore(listen, () => location.hash === "#make", () => false);
+  const at = useSyncExternalStore(listen, () => location.hash, () => "");
+  const making = at === "#make" || at === "#paste";
   const [answers, setAnswers] = useState(NOTHING);
   return (
     <>
       {/* Hidden and not gone: the film stops by itself and goes on where it was. */}
       <div hidden={making}>{children}</div>
-      {making && <Builder answers={answers} onChange={setAnswers} />}
+      {making && <Builder answers={answers} onChange={setAnswers} pasting={at === "#paste"} />}
     </>
   );
 }

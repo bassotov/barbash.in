@@ -351,17 +351,6 @@ button.section {
   text-wrap: pretty;
 }
 
-.end b {
-  font-weight: 500;
-  color: var(--ink);
-}
-
-.end a {
-  color: var(--ink);
-  text-decoration: underline var(--line) 1.5px;
-  text-underline-offset: 4px;
-}
-
 .main {
   display: flex;
   align-items: center;
@@ -403,9 +392,6 @@ button.section {
   }
   .chip[aria-pressed="false"]:hover {
     background: var(--wash);
-  }
-  .end a:hover {
-    text-decoration-color: var(--orange);
   }
 }
 

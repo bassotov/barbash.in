@@ -1,0 +1,106 @@
+.pasted {
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  padding: 64px 20px;
+  text-align: center;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+.pasted h1 {
+  /* The second line is about 12.5em with the marks, and fits in one from a tablet on. */
+  font-size: clamp(42px, min(7.2vw, 13svh), 120px);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+/* Only focused so that it is read out. */
+.pasted h1:focus {
+  outline: none;
+}
+
+/* Where the cross of the questions is: builder.module.css. */
+.back {
+  position: absolute;
+  top: clamp(12px, 2.4svh, 24px);
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: var(--mid);
+}
+
+.back svg {
+  width: 20px;
+  height: 20px;
+}
+
+.pasted a:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 3px;
+}
+
+/* A stack, the first on top, as tall as the line it stands in. */
+.chats {
+  position: relative;
+  top: -0.06em;
+  display: inline-flex;
+  vertical-align: middle;
+}
+
+/* White by night too: each mark keeps its own colours, and a black one would be lost. */
+.chats a {
+  position: relative;
+  z-index: calc(5 - var(--i));
+  display: grid;
+  place-items: center;
+  width: 1.06em;
+  height: 1.06em;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.1);
+  transition: translate 0.18s;
+  animation: arrive 0.35s calc(var(--i) * 45ms) cubic-bezier(0.2, 0.8, 0.3, 1) backwards;
+}
+
+.chats a + a {
+  margin-left: -0.2em;
+}
+
+.chats a:focus-visible {
+  z-index: 6;
+}
+
+.chats img {
+  width: 62%;
+  height: 62%;
+  object-fit: contain;
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    scale: 0.7;
+  }
+}
+
+@media (hover: hover) {
+  .chats a:hover {
+    translate: 0 -0.08em;
+  }
+  .back:hover {
+    color: var(--ink);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chats a {
+    transition: none;
+    animation: none;
+  }
+}
