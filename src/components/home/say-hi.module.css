@@ -205,6 +205,7 @@
   border-top: 1px solid var(--room-line);
   color: var(--room-mid);
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 .local {
@@ -314,11 +315,14 @@
   }
 }
 
-/* No room for the words beside the clock and three 40px targets. The arrow stays, the name is still read out. */
 @media (max-width: 385px) {
   .postmark {
     width: 196px;
   }
+}
+
+/* No room for the words beside the clock and three 40px targets. The arrow stays, the name is still read out. */
+@media (max-width: 440px) {
   .base a {
     min-width: 40px;
     justify-content: flex-end;

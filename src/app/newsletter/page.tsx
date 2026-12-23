@@ -26,7 +26,7 @@ export default async function NewsletterPage() {
   const posts = await getPosts();
 
   return (
-    <SiteShell newsletter="page" under={<SayHi />}>
+    <SiteShell under={<SayHi />}>
       <JsonLd data={libraryGraph(posts)} />
       <main>
         {/* Pasha's own words. */}

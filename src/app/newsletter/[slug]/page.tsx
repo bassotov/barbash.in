@@ -38,7 +38,7 @@ export default async function IssuePage({ params }: PageProps<"/newsletter/[slug
   const { post, newer, older, posts } = await find((await params).slug);
 
   return (
-    <SiteShell newsletter="issue" under={<SayHi />}>
+    <SiteShell under={<SayHi />}>
       <JsonLd data={issueGraph(issue(post))} />
       <main>
         <article>

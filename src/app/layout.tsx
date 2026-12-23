@@ -20,7 +20,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    // The attribute lets Next jump to the top of a new page: the smooth scrolling (site-shell.tsx) would catch it halfway.
+    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
       <body className={`${sans.className} antialiased`}>
         <ThemeProvider
           attribute="class"
