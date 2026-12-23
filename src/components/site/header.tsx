@@ -3,11 +3,10 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
+import type { FunProject } from "@/content/fun";
 import { hand } from "@/lib/hand";
 import { cn } from "@/lib/utils";
 import css from "./header.module.css";
-
-type Project = { name: string; href: string; years: { label: string; href: string }[] };
 
 /** Where the row is. `rest`: in its place on the page, and it scrolls away with it. Once out of sight it is `parked` over
  *  the top of the screen, from where it can come down (`shown`) and go back up (`hidden`). */
@@ -23,7 +22,7 @@ const READING = 40;
  * fold out of it from their word in the nav. On phones the whole nav does, from a burger button. No popover, dialog or
  * scroll-driven animation: this has to work in browsers without them.
  */
-export function Header({ contact, projects }: { contact: string; projects: Project[] }) {
+export function Header({ contact, projects }: { contact: string; projects: FunProject[] }) {
   const path = usePathname();
   const [open, setOpen] = useState(false);
   const [row, setRow] = useState<Row>("rest");
@@ -127,12 +126,18 @@ export function Header({ contact, projects }: { contact: string; projects: Proje
                 </button>
                 <div id="projects" className={css.projects}>
                   <ul aria-labelledby="fun">
-                    {projects.map(({ name, href, years }) => (
+                    {projects.map(({ name, href, years, standalone }) => (
                       <li key={name}>
                         {/* When it opens one of the years, that year is the one marked. */}
-                        <Link href={href} aria-current={years.some((year) => year.href === href) ? undefined : here(href)}>
-                          {name}
-                        </Link>
+                        {standalone ? (
+                          <a href={href} target="_blank">
+                            {name}
+                          </a>
+                        ) : (
+                          <Link href={href} aria-current={years.some((year) => year.href === href) ? undefined : here(href)}>
+                            {name}
+                          </Link>
+                        )}
                         {years.map((year) => (
                           <Link
                             key={year.href}

@@ -7,6 +7,8 @@ const nextConfig: NextConfig = {
   experimental: { cssChunking: { type: "graph", requestCost: 1000 }, inlineCss: true },
   // The PDF route reads its fonts and badges from disk, which Vercel only ships if they're listed here.
   outputFileTracingIncludes: { "/cv.pdf": ["./src/assets/fonts/*.ttf", "./src/assets/badges/*.svg"] },
+  // The birthday card is a page of its own, built elsewhere into public/papa (docs/architecture.md).
+  rewrites: async () => [{ source: "/papa", destination: "/papa/index.html" }],
   // The Hampstead map is retired. Old links land on the homepage.
   redirects: async () => [{ source: "/hampstead", destination: "/", permanent: false }],
 };

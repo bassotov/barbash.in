@@ -419,8 +419,11 @@
   .fun li:nth-child(2) {
     --late: 0.17s;
   }
-  .nav > :nth-child(4) {
+  .fun li:nth-child(3) {
     --late: 0.2s;
+  }
+  .nav > :nth-child(4) {
+    --late: 0.23s;
   }
 
   .nav > a,

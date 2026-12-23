@@ -19,6 +19,7 @@ import contactsCleanup from "@/assets/previews/contacts-cleanup.webp";
 import deck from "@/assets/previews/deck.webp";
 import meetTranscript from "@/assets/previews/meet-transcript.webp";
 import mxTune from "@/assets/previews/mx-tune.webp";
+import papa from "@/assets/previews/papa.webp";
 import pullUps from "@/assets/previews/pull-ups.webp";
 import soka from "@/assets/previews/soka.webp";
 import twitterScreenshot from "@/assets/previews/twitter-screenshot.webp";
@@ -34,6 +35,7 @@ import { SayHi } from "@/components/home/say-hi";
 import { JsonLd } from "@/components/site/json-ld";
 import { Scribble } from "@/components/site/scribble";
 import { SiteShell } from "@/components/site/site-shell";
+import { FUN } from "@/content/fun";
 import { NEWSLETTER, PAGES, PRODUCTS, WORK, WORKOUT_TIMER } from "@/content/profile";
 import { homeGraph, pageMetadata } from "@/lib/seo";
 import { THEME_COLOR } from "@/lib/theme";
@@ -51,6 +53,8 @@ type Row = {
   whatShort?: string;
   /** Left out, the row is plain text. */
   href?: string;
+  /** On this site but not a page of this app: a plain link that opens in a new tab. */
+  standalone?: boolean;
   /** Anything that is not a user count: dates, a kind of thing. */
   fact?: string;
   /** Something made in the job above: indented, on a line that branches off to each of them. */
@@ -191,6 +195,14 @@ const groups: { title: string; rows: Row[]; extra?: ReactNode }[] = [
           { label: "2026", href: PAGES.wrapped2026.path, preview: wrapped2026 },
         ],
       },
+      {
+        name: FUN.papa.name,
+        what: "Interactive card",
+        fact: "In Russian",
+        href: FUN.papa.href,
+        standalone: true,
+        preview: papa,
+      },
     ],
   },
 ];
@@ -198,16 +210,18 @@ const groups: { title: string; rows: Row[]; extra?: ReactNode }[] = [
 /** Order in the opening: lower numbers come into focus first. */
 const at = (i: number) => ({ "--i": i }) as CSSProperties;
 
-function Anchor({ href, className, children }: { href?: string; className?: string; children: ReactNode }) {
+type AnchorProps = { href?: string; standalone?: boolean; className?: string; children: ReactNode };
+
+function Anchor({ href, standalone, className, children }: AnchorProps) {
   if (!href) return <div className={className}>{children}</div>;
-  if (href.startsWith("/"))
+  if (href.startsWith("/") && !standalone)
     return (
       <Link href={href} className={className}>
         {children}
       </Link>
     );
   return (
-    <a href={href} className={className} target={href.startsWith("http") ? "_blank" : undefined} rel="noreferrer">
+    <a href={href} className={className} target={standalone || href.startsWith("http") ? "_blank" : undefined} rel="noreferrer">
       {children}
     </a>
   );
@@ -279,7 +293,7 @@ export default function Home() {
                 <ul>
                   {group.rows.map((row) => (
                     <li key={row.name} className={css.item}>
-                      <Anchor href={row.href} className={cn(css.row, row.sub && css.sub)}>
+                      <Anchor href={row.href} standalone={row.standalone} className={cn(css.row, row.sub && css.sub)}>
                         {row.icon && <Icon src={row.icon} />}
                         <span className={css.text}>
                           <span className={css.name}>
