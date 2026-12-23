@@ -53,10 +53,10 @@ type Row = {
   href?: string;
   /** Anything that is not a user count: dates, a kind of thing. */
   fact?: string;
-  /** Something made in the job above: indented, with a line down to it. */
+  /** Something made in the job above: indented, on a line that branches off to each of them. */
   sub?: boolean;
-  /** Links in place of a fact, one per year for example. Leave `href` and `preview` out then: links cannot nest, and each
-   *  has a preview of its own. */
+  /** Links in place of a fact, one per year, oldest first. The rest of the row opens the last one. Leave `href` and
+   *  `preview` out then: links cannot nest, and each has a preview of its own. */
   links?: { label: string; href: string; preview: StaticImageData }[];
   /** Rounded users, shown as a number column. */
   users?: number;
@@ -177,13 +177,16 @@ const groups: { title: string; rows: Row[]; extra?: ReactNode }[] = [
     title: "Life & Fun",
     rows: [
       {
-        name: "Pull-Ups",
-        what: "From zero to 10-10-10-10",
-        fact: "2 years",
+        name: "Pull-Ups Journey",
+        what: "Infographics",
+        fact: "10 × 4",
         href: PAGES.pullUps.path,
         preview: pullUps,
       },
-      { name: "Year Wrapped", links: [
+      {
+        name: "Wrapped",
+        what: "Infographics",
+        links: [
           { label: "2025", href: PAGES.wrapped.path, preview: wrapped },
           { label: "2026", href: PAGES.wrapped2026.path, preview: wrapped2026 },
         ],
@@ -279,7 +282,15 @@ export default function Home() {
                       <Anchor href={row.href} className={cn(css.row, row.sub && css.sub)}>
                         {row.icon && <Icon src={row.icon} />}
                         <span className={css.text}>
-                          <span className={css.name}>{row.name}</span>
+                          <span className={css.name}>
+                            {row.links ? (
+                              <Anchor href={row.links.at(-1)?.href} className={css.cover}>
+                                {row.name}
+                              </Anchor>
+                            ) : (
+                              row.name
+                            )}
+                          </span>
                           {row.what && <span className={cn(css.what, row.whatShort && css.wide)}>{row.what}</span>}
                           {row.whatShort && <span className={cn(css.what, css.narrow)}>{row.whatShort}</span>}
                         </span>

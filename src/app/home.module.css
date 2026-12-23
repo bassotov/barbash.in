@@ -149,23 +149,33 @@ button.row {
   cursor: pointer;
 }
 
-/* A rounded corner from the job above to what was made there. */
+/* One line down from the job above, with a rounded branch to each thing made there. It ends in the last branch. */
 .sub {
   position: relative;
   padding-left: 24px;
 }
 
-.sub::before {
+.sub::before,
+.item:has(+ .item > .sub) > .sub::after {
   content: "";
   position: absolute;
-  top: 1px;
+  top: 0;
   left: 4px;
-  width: 11px;
-  height: 14px;
-  /* Fades by colour, which needs no layer. */
-  border: solid color-mix(in srgb, var(--mid) calc(55% * (1 - var(--soft) * 0.45)), transparent);
-  border-width: 0 0 1.5px 1.5px;
+  /* The colour of the line above the list. Fades by colour, which needs no layer. */
+  border: 0 solid color-mix(in oklab, var(--line) calc(100% - var(--soft) * 45%), var(--paper));
+  border-left-width: 1.5px;
+}
+
+/* Turns in level with the middle of the name. */
+.sub::before {
+  width: 12px;
+  height: 16px;
+  border-bottom-width: 1.5px;
   border-bottom-left-radius: 6px;
+}
+
+.item:has(+ .item > .sub) > .sub::after {
+  bottom: 0;
 }
 
 .text {
@@ -217,12 +227,21 @@ button.row {
   text-align: right;
 }
 
+/* The link on the name of a row with several links: it takes clicks anywhere on the row, under the others. */
+.cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
 .factLinks {
   display: flex;
   gap: 14px;
 }
 
 .factLinks a {
+  position: relative;
+  z-index: 1;
   /* A bigger target. The negative margin keeps the row as it was. No taller than the row, though: in the last row it
      would reach past the layer the group comes into focus on (.focus, below). */
   margin-block: -3px;
@@ -235,7 +254,9 @@ button.row {
     text-decoration-color 0.15s;
 }
 
-.factLinks a:hover {
+/* Pointing at the rest of the row marks the year it opens. */
+.factLinks a:hover,
+.item:has(.cover:hover) .factLinks a:last-child {
   color: var(--ink);
   text-decoration-color: var(--orange);
 }
@@ -574,10 +595,6 @@ button.row {
     gap: 14px;
     min-height: 68px;
   }
-  /* One line of text and no icon. */
-  .row:not(:has(.what, .icon)) {
-    min-height: 52px;
-  }
   .row .icon {
     width: 36px;
     height: 36px;
@@ -601,11 +618,9 @@ button.row {
   .sub {
     padding-left: 28px;
   }
-  /* Turns in level with the name. */
   .sub::before {
-    top: 2px;
-    width: 14px;
-    height: 20px;
+    width: 15px;
+    height: 23px;
   }
   /* The fact shares the second line with the description: same grey, same baseline. */
   .row:has(.what) .facts {
