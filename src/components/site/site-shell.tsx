@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { hand } from "@/lib/hand";
 import { cn } from "@/lib/utils";
 import { BrowserBars } from "./browser-bars";
+import { Menu } from "./menu";
 import css from "./site-shell.module.css";
 
 type Props = {
@@ -28,9 +29,8 @@ export function SiteShell({ opening, newsletter, under, children }: Props) {
             <Link href="/" className={cn(css.sign, hand.className)}>
               Pasha Barbashin
             </Link>
-            <nav className={css.nav} aria-label="Main">
-              {/* Phones drop it for room: the name beside it goes home too. */}
-              <Link href="/" aria-current={opening ? "page" : undefined} className={css.home}>
+            <Menu>
+              <Link href="/" aria-current={opening ? "page" : undefined}>
                 home
               </Link>
               <Link href="/newsletter" aria-current={newsletter === "page" ? "page" : newsletter && "true"}>
@@ -38,7 +38,7 @@ export function SiteShell({ opening, newsletter, under, children }: Props) {
               </Link>
               {/* The footer holds every way to reach me. Pages without one send you to the homepage's. */}
               <Link href={under ? "#contact" : "/#contact"}>contact</Link>
-            </nav>
+            </Menu>
           </header>
           {children}
         </div>

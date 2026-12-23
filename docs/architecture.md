@@ -20,7 +20,7 @@ Deployed on Vercel at https://barbash.in. Repo: github.com/bassotov/page.
 ## Components (`src/components/`)
 
 - `site/scribble.tsx` — the looped pen-stroke divider, on the homepage and `/pull-ups`.
-- `site/` — `SiteShell`: paper background, signature, nav (home, newsletter, contact: `#contact` scrolls to the footer, or to the homepage's on pages without one), and the page falling out of focus as the footer opens. Shared by every page except `/cv`.
+- `site/` — `SiteShell`: paper background, signature, nav (`menu.tsx`, a burger with a popover card up to 560px; home, newsletter, contact: `#contact` scrolls to the footer, or to the homepage's on pages without one), and the page falling out of focus as the footer opens. Shared by every page except `/cv`.
 - `home/` — the once-per-session opening, the list of other tools and the footer (`say-hi.tsx`).
 - `charts/` — vendored from the bklit registry (`npx shadcn@latest add @bklit/<name>`). Not linted, do not hand-edit.
 - `newsletter-subscribe.tsx` — the beehiiv form, loaded after the page. Its colours are set in beehiiv.
