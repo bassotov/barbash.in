@@ -129,4 +129,9 @@ export const PAGES = {
     about:
       "A free, open-source skill by Pasha Barbashin for Claude, ChatGPT, Codex, Cursor and other AI agents. It asks about your year and makes one page of it, from your own numbers. Copy one prompt to start.",
   },
+  wrappedMake: {
+    path: "/wrapped-skill/make",
+    title: "Your year, drawn from a chat",
+    about: "Paste what your AI wrote about your year and it turns into a page of infographics, right in your browser. Nothing is uploaded.",
+  },
 };

@@ -1,0 +1,212 @@
+.paste {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+  margin-top: 24px;
+}
+
+.main,
+.second {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 24px 1px 20px;
+  border-radius: 999px;
+  font-size: 17px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    scale 0.15s;
+}
+
+.main {
+  color: var(--primary-foreground);
+  background: var(--orange);
+}
+
+.second {
+  color: var(--ink);
+  background: color-mix(in oklab, var(--wash) 60%, var(--paper));
+  box-shadow: inset 0 0 0 1px var(--edge);
+}
+
+.second:disabled {
+  color: var(--mid);
+  cursor: default;
+}
+
+.main:active,
+.second:active {
+  scale: 0.98;
+}
+
+:is(.main, .second):focus-visible {
+  border-radius: 999px;
+  outline-color: var(--ink);
+}
+
+:is(.main, .second) svg {
+  width: 18px;
+  height: 18px;
+}
+
+.quiet {
+  color: var(--mid);
+  text-decoration: underline var(--line) 1.5px;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.paste textarea {
+  display: block;
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 14px;
+  resize: vertical;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* Smaller, and an iPhone zooms in on it. */
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--ink);
+  background: color-mix(in oklab, var(--wash) 60%, var(--paper));
+  box-shadow: inset 0 0 0 1px var(--edge);
+}
+
+.paste textarea:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 2px;
+}
+
+.wrong {
+  margin-top: 18px;
+  padding: 14px 18px 16px;
+  border-radius: 18px;
+  background: color-mix(in oklab, var(--orange) 9%, var(--paper));
+  text-wrap: pretty;
+}
+
+.wrong b {
+  font-weight: 500;
+}
+
+.wrong ul {
+  margin-bottom: 8px;
+  overflow-wrap: anywhere;
+}
+
+.wrong .quiet {
+  color: var(--ink);
+}
+
+.result {
+  margin-top: 40px;
+  /* The header may be back over the top of the screen. */
+  scroll-margin-top: 76px;
+}
+
+.looks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.looks :is(button, label) {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 14px 0 9px;
+  border-radius: 999px;
+  color: var(--mid);
+  box-shadow: inset 0 0 0 1px var(--edge);
+  cursor: pointer;
+}
+
+.looks button[aria-pressed="true"] {
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1.5px var(--ink);
+}
+
+.looks i {
+  width: 22px;
+  height: 22px;
+  border: 6px solid var(--paper-of);
+  border-radius: 50%;
+  background: var(--accent-of);
+  box-shadow: 0 0 0 1px var(--edge);
+}
+
+.looks input {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  background: none;
+  cursor: pointer;
+}
+
+.looks input::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.looks input::-webkit-color-swatch {
+  border: 0;
+  border-radius: 50%;
+}
+
+.take {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 18px 0 22px;
+}
+
+.page {
+  display: block;
+  width: 100%;
+  border: 0;
+  border-radius: 18px;
+  box-shadow: 0 0 0 1px var(--edge);
+}
+
+/* As large as the picture, and out of sight. Hidden altogether, it would not be drawn. */
+.camera {
+  position: fixed;
+  top: 0;
+  left: -10000px;
+  border: 0;
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .main:hover {
+    background: color-mix(in oklab, var(--orange) 90%, var(--ink));
+  }
+  .quiet:hover {
+    text-decoration-color: var(--orange);
+  }
+  .looks button:hover {
+    color: var(--ink);
+  }
+}
+
+@media (max-width: 620px) {
+  /* The page has its own margin. This one's would be the second. */
+  .page {
+    width: calc(100% + 40px);
+    margin-inline: -20px;
+    border-radius: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .main,
+  .second {
+    transition: none;
+  }
+}

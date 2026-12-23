@@ -69,7 +69,7 @@ export function CopyPrompt({ prompt, children }: Props) {
         <p role="status">
           {done === "copied" && (
             <>
-              <b>Now paste it into a new chat</b> in Claude, ChatGPT Work, Codex or Cursor. <a href="#where">Which one?</a>
+              <b>Now paste it into a new chat</b> in ChatGPT, Claude, Gemini or whatever you use. <a href="#where">How it goes in each</a>
             </>
           )}
           {done === "blocked" && (
@@ -96,9 +96,9 @@ export function SendToComputer({ link, title }: { link: string; title: string })
   };
   return (
     <p className={css.send}>
-      On your phone now? The Claude app can make it right there. For the others,{" "}
+      Works on your phone too. Rather do it at a desk?{" "}
       <a href={`mailto:?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(link)}`} onClick={send}>
-        send this page to your computer
+        Send this page to your computer
       </a>
       .
     </p>

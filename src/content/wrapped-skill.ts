@@ -19,7 +19,7 @@ Use the open-source skill in the "wrapped" folder of ${REPO}. Check it like any 
 
 Start with what you already know about my year. Then ask me a few quick questions with choices, so I can answer with a tap. Publish nothing without my yes.
 
-Can't download or run it here? Say so, ask me to attach ${ZIP}, and ask me the questions meanwhile.`;
+Can't run code here? Follow wrapped/reference/chat.md instead: you ask and write the board, and I paste it at ${SITE + PAGES.wrappedMake.path}, which draws it.`;
 
 const q = encodeURIComponent(PROMPT);
 
@@ -40,6 +40,11 @@ export type Tool = {
  */
 export const TOOLS: Tool[] = [
   {
+    name: "Any AI chat",
+    how: "ChatGPT, Gemini, Claude, on a free plan and on a phone. It asks the questions and writes your year as a block of text. You paste that on the page below, and it is drawn there, in your browser.",
+    link: { label: "Paste a year, or try it with an invented one", href: PAGES.wrappedMake.path },
+  },
+  {
     name: "Claude",
     how: "A new chat in the app or on claude.ai, on any plan, also on a phone. If it says it can’t run code, turn on “Code execution and file creation” in Settings, Capabilities. Save the page it gives you: the chat’s own files don’t last.",
     open: { label: "Open the Claude app with the prompt filled in", href: `claude://claude.ai/new?q=${q}` },
@@ -52,8 +57,7 @@ export const TOOLS: Tool[] = [
   },
   {
     name: "ChatGPT and Codex",
-    how: "Best in Work or Codex. On the web and on a phone Work needs a paid plan, in the desktop app it doesn’t. When it asks to go online, that is to fetch the skill from github.com. An ordinary chat can’t download it, so attach the skill as a file there.",
-    link: { label: "Download wrapped.zip", href: ZIP },
+    how: "An ordinary chat works as above. Work and Codex can build the whole page themselves, with drawings made only for you. On the web and on a phone Work needs a paid plan, in the desktop app it doesn’t. When it asks to go online, that is to fetch the skill from github.com.",
     open: { label: "Open the ChatGPT desktop app with the prompt filled in", href: `codex://new?prompt=${q}` },
     keep: { how: "To keep it:", code: "npx skills add bassotov/skills --skill wrapped -g" },
   },
