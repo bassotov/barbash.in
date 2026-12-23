@@ -73,6 +73,14 @@
   background: #1c1a17;
 }
 
+/* There the film fades out below (hero.module.css). */
+@media (min-aspect-ratio: 1 / 1) {
+  .buttons {
+    top: 8px;
+    bottom: auto;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .film video,
   .buttons svg {

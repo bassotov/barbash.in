@@ -185,7 +185,7 @@ function Finish({ answers, set, blocked }: Step) {
 }
 
 const STEPS = [
-  { tab: "Apps", title: "What did you use this year?", about: "That’s where your numbers are.", Body: Services },
+  { tab: "Apps", title: "What do you want to highlight?", about: "Pick the apps that have your numbers.", Body: Services },
   { tab: "Board", title: "What should be on it?", about: "Take what you like, and add what only you have.", Body: Contents },
   { tab: "Look", title: "How should it look?", about: "", Body: Looks },
   { tab: "Prompt", title: "Last bits", about: "All of it can stay empty.", Body: Finish },

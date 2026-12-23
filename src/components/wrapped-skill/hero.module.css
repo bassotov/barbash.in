@@ -61,28 +61,33 @@
   outline-offset: 3px;
 }
 
-/* Wider than tall: the wide film (also in film.tsx), with the title and the button in one row over it. */
+/* Wider than tall: the wide film (also in film.tsx), down to the end of the screen, where it fades into the page. The
+   button is in the middle of that, as the one thing left to look at. */
 @media (min-aspect-ratio: 1 / 1) {
   .hero {
-    --pad: clamp(16px, 3svh, 32px);
-    --gap: clamp(12px, 2.4svh, 24px);
+    --pad: clamp(14px, 3.4svh, 36px);
+    --gap: clamp(12px, 2.8svh, 28px);
     --shape: 16 / 9;
-    --around: calc(2 * var(--pad) + var(--gap) + 52px);
-    --width: min(100vw - 2 * max(var(--pad), 20px), max(320px, (100svh - var(--around)) * 16 / 9), 1760px);
-    --size: clamp(21px, var(--width) * 0.036, 48px);
+    --size: clamp(24px, 5.6svh, 64px);
+    --around: calc(var(--pad) + var(--gap) + 1.12 * var(--size));
     grid-template:
-      "title button" minmax(52px, auto)
-      "film film" auto / minmax(0, 1fr) auto;
-    justify-items: start;
-    align-items: center;
-    column-gap: 24px;
-    width: var(--width);
-    margin-inline: auto;
-    padding-inline: 0;
-    text-align: left;
+      "title" auto
+      "film" auto / minmax(0, 1fr);
+    padding-bottom: 0;
   }
   .film {
-    width: 100%;
+    /* Gone where the button begins, so nothing of the film sticks out around it. */
+    mask-image: linear-gradient(#000 60%, rgb(0 0 0 / 0.5) 72%, rgb(0 0 0 / 0.12) 81%, transparent 87%);
+  }
+  .button {
+    grid-area: film;
+    align-self: end;
+    z-index: 1;
+    min-height: clamp(56px, 10.5svh, 116px);
+    margin-bottom: clamp(14px, 5svh, 64px);
+    padding: 0 clamp(36px, 7.5svh, 84px) 2px;
+    font-size: clamp(19px, 3.5svh, 38px);
+    letter-spacing: -0.015em;
   }
 }
 
