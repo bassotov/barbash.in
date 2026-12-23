@@ -127,7 +127,7 @@ export const PAGES = {
     path: "/wrapped-skill",
     title: "Make your own Wrapped",
     about:
-      "A free, open-source skill by Pasha Barbashin for Claude, ChatGPT, Codex, Cursor and other AI agents. It asks about your year and makes one page of it, from your own numbers. Copy one prompt to start.",
+      "A free, open-source skill by Pasha Barbashin for Claude, ChatGPT, Codex, Cursor and other AI agents. It makes one page of your year, from your own numbers. Choose what goes on it, copy the prompt, and paste it into the AI you use.",
   },
   wrappedMake: {
     path: "/wrapped-skill/make",

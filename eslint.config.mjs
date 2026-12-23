@@ -7,7 +7,7 @@ const eslintConfig = defineConfig([
   ...nextTs,
   // Override default ignores of eslint-config-next.
   globalIgnores([
-    // The skill's own code, copied by scripts/wrapped-boards.mjs.
+    // The skill's own code, copied by scripts/wrapped-maker.mjs.
     "public/wrapped-skill/**",
     // Default ignores of eslint-config-next:
     ".next/**",

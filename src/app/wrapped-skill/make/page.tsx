@@ -7,7 +7,7 @@ import { Maker } from "@/components/wrapped-skill/maker";
 import { PAGES } from "@/content/profile";
 import { pageMetadata } from "@/lib/seo";
 import { THEME_COLOR } from "@/lib/theme";
-import css from "../page.module.css";
+import css from "./page.module.css";
 
 export const viewport: Viewport = { themeColor: THEME_COLOR, viewportFit: "cover" };
 
@@ -17,7 +17,7 @@ export const metadata: Metadata = pageMetadata(PAGES.wrappedMake, "wrapped-skill
 export default function MakePage() {
   return (
     <SiteShell under={<SayHi />}>
-      <main className={`${css.page} ${css.last}`}>
+      <main className={css.page}>
         <h1 className={board.heading}>Paste it here, and there’s your year</h1>
         <p className={board.lede}>
           Your AI wrote your year as a block of text. This turns it into your page, in your browser. I never see it. No block yet?{" "}

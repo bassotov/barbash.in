@@ -1,0 +1,15 @@
+.page {
+  margin-bottom: 56px;
+}
+
+.page a {
+  text-decoration: underline var(--line) 1.5px;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 0.15s;
+}
+
+@media (hover: hover) {
+  .page a:hover {
+    text-decoration-color: var(--orange);
+  }
+}

@@ -4,8 +4,8 @@ import { Pause, Play, Volume2, VolumeX } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import css from "./film.module.css";
 
-/** The wide cut, from where the page is a column and not a phone. Also in film.module.css. */
-const WIDE = "(min-width: 720px)";
+/** The wide cut, on screens wider than tall. Also in hero.module.css, which gives the film its shape. */
+const WIDE = "(min-aspect-ratio: 1/1)";
 
 type Props = {
   /** What a screen reader says it is. */
@@ -73,7 +73,7 @@ export function Film({ label, sound, wide }: Props) {
   };
 
   return (
-    <div className={css.film} data-wide={wide || undefined} data-ready={(ready && !failed) || undefined}>
+    <div className={css.film} data-ready={(ready && !failed) || undefined}>
       <picture>
         {wide && <source media={WIDE} srcSet="/video/wrapped-skill-wide.jpg" />}
         <img src="/video/wrapped-skill.jpg" alt="" fetchPriority="high" />

@@ -1,7 +1,7 @@
 /**
  * The skill's build.py and looks.py for the browser: what a chat wrote in, one HTML file out. For people whose AI can
  * talk but not run code (/wrapped-skill/make). Their numbers never leave the browser. The looks, typefaces and rules are
- * the skill's own (content/wrapped-rules.json, made by scripts/wrapped-boards.mjs), and so is the page code.
+ * the skill's own (content/wrapped-rules.json, made by scripts/wrapped-maker.mjs), and so is the page code.
  *
  * Unlike build.py it draws what it can: a tile with a mistake is left out and named, and the others are there.
  */
@@ -381,7 +381,7 @@ async function typography(look: Look, letters: Set<number>, name: string) {
 }
 
 async function logos(t: Any) {
-  const marks = t.logo_svg?.d ? [t.logo_svg] : [];
+  const marks = [t.logo_svg ?? []].flat().filter((mark: Any) => mark?.d);
   for (const name of [t.logo ?? []].flat()) {
     const slug = String(name).toLowerCase().replace(/[^a-z\d]/g, "");
     for (const version of ["13", "latest"]) {

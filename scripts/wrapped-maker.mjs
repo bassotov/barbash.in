@@ -1,31 +1,14 @@
-// What /wrapped-skill takes from the skill: the three example boards, built by it, and what /wrapped-skill/make needs to
-// build one in the browser (its page code, its typeface, and its looks and rules as data). Run it when the skill changes:
-//   node scripts/wrapped-boards.mjs ~/Documents/GitHub/skills/wrapped
+// What /wrapped-skill/make takes from the skill to build a board in the browser: its page code, its typeface, and its looks
+// and rules as data. Run it when the skill changes:
+//   node scripts/wrapped-maker.mjs ~/Documents/GitHub/skills/wrapped
 import { execFileSync } from "node:child_process";
-import { cp, mkdir, mkdtemp, readFile, writeFile } from "node:fs/promises";
-import { tmpdir } from "node:os";
+import { cp, mkdir, readFile, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const skill = resolve(process.argv[2] ?? "");
-const out = fileURLToPath(new URL("../public/wrapped-skill/", import.meta.url));
-const temp = await mkdtemp(join(tmpdir(), "boards-"));
-await mkdir(out, { recursive: true });
-
-for (const name of ["mira", "theo", "anya"]) {
-  const folder = join(temp, name);
-  await cp(join(skill, "examples", name), folder, { recursive: true });
-  const file = join(folder, "wrapped.json");
-  // Invented people stay out of search engines. Their other years and their addresses do not exist.
-  const board = JSON.parse(await readFile(file, "utf8"));
-  await writeFile(file, JSON.stringify({ ...board, years: undefined, url: undefined, noindex: true }));
-  process.stdout.write(execFileSync("python3", [join(skill, "scripts/build.py"), folder], { encoding: "utf8" }));
-  await cp(join(folder, "site/index.html"), join(out, `${name}.html`));
-}
-console.log(`Three boards in ${out}`);
-
-// The maker. Only lib/wrapped-maker.ts is written for the browser; everything it knows comes from here.
-const make = join(out, "make");
+// Only lib/wrapped-maker.ts is written for the browser; everything it knows comes from here.
+const make = fileURLToPath(new URL("../public/wrapped-skill/make/", import.meta.url));
 await mkdir(make, { recursive: true });
 for (const file of ["board.css", "board.js", "pictures.js", "fonts/UncutSans-Regular.woff2", "fonts/UncutSans-Medium.woff2", "fonts/UncutSans-LICENSE.txt"])
   await cp(join(skill, "app", file), join(make, file.replace("fonts/", "")));

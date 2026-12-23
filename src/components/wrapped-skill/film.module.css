@@ -1,11 +1,7 @@
-/* As large as the first screen allows with the title above it and the button under it. The space is there before anything
-   loads: --around is what the title, the button and the header take. */
+/* Fills the box the page gives it (hero.module.css), so its space is there before anything loads. */
 .film {
-  --around: 282px;
   position: relative;
-  aspect-ratio: 4 / 5;
-  width: min(100%, max(220px, (100svh - var(--around)) * 0.8));
-  margin-top: 20px;
+  height: 100%;
   overflow: hidden;
   border-radius: 18px;
   background: var(--wash);
@@ -75,17 +71,6 @@
 
 .buttons button:hover svg {
   background: #1c1a17;
-}
-
-@media (min-width: 720px) {
-  .film {
-    --around: 340px;
-    margin-top: 28px;
-  }
-  .film[data-wide] {
-    aspect-ratio: 16 / 9;
-    width: min(100%, max(420px, (100svh - var(--around)) * 16 / 9));
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
