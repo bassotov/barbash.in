@@ -32,7 +32,6 @@ const KEEP: Record<string, string> = {
   code: "code",
   pre: "pre",
   mark: "mark",
-  table: "table",
   thead: "thead",
   tbody: "tbody",
   tr: "tr",
@@ -41,7 +40,7 @@ const KEEP: Record<string, string> = {
 };
 const DROP = new Set(["style", "script", "noscript", "template", "form", "input", "button", "svg", "head", "title"]);
 /** React allows no text between these, not even a space. */
-const NO_TEXT = new Set(["table", "thead", "tbody", "tr", "ul", "ol"]);
+const NO_TEXT = new Set(["thead", "tbody", "tr", "ul", "ol"]);
 const WIDTHS = [640, 960, 1280, 1920];
 
 const hasClass = (node: Element, name: string) => (node.attribs.class ?? "").split(/\s+/).includes(name);
@@ -183,6 +182,18 @@ export async function PostBody({ html, slugs }: { html: string; slugs: Set<strin
       case "span":
         // A highlight in the editor. Every other colour belongs to the email and stays behind.
         return /background-color:/.test(attribs.style ?? "") ? <mark>{all(children)}</mark> : all(children);
+      case "table": {
+        // beehiiv puts the rows straight into the table. A browser adds the tbody itself, and React would then find a page
+        // that is not the one it rendered.
+        const parts = children.filter(isTag);
+        const rows = parts.filter((part) => part.name === "tr");
+        return (
+          <table>
+            {all(parts.filter((part) => part.name !== "tr"))}
+            {rows.length > 0 && <tbody>{all(rows)}</tbody>}
+          </table>
+        );
+      }
       case "iframe": {
         const video = attribs.src?.match(/youtube(?:-nocookie)?\.com\/embed\/([\w-]+)/)?.[1];
         if (!video) return null;
