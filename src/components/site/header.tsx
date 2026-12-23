@@ -2,44 +2,52 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { hand } from "@/lib/hand";
 import { cn } from "@/lib/utils";
 import css from "./header.module.css";
 
 type Project = { name: string; href: string; years: { label: string; href: string }[] };
 
-/** In px of scrolling. The row leaves its place on the page after `REST` (the column's top padding on phones), can hide
- *  after `ROW` (its height), and takes less than `JITTER` for a finger at rest. With the menu open, `READING` means you
- *  are back to reading, and the menu folds away. */
-const REST = 17;
-const ROW = 64;
+/** Where the row is. `rest`: in its place on the page, and it scrolls away with it. Once out of sight it is `parked` over
+ *  the top of the screen, from where it can come down (`shown`) and go back up (`hidden`). */
+type Row = "rest" | "parked" | "shown" | "hidden";
+
+/** In px of scrolling. Less than `JITTER` is a finger at rest. With the menu open, `READING` means you are back to
+ *  reading, and the menu folds away. */
 const JITTER = 6;
 const READING = 40;
 
 /**
- * The signature and the nav. On phones it is a blurred row that hides as you scroll down and comes back as you scroll up,
- * and the nav folds out of it from a burger button, with the fun projects in it. No popover, dialog or scroll-driven
- * animation: this has to work in browsers without them.
+ * The signature and the nav: a row that hides as you scroll down and comes back as you scroll up. The fun projects
+ * fold out of it from their word in the nav. On phones the whole nav does, from a burger button. No popover, dialog or
+ * scroll-driven animation: this has to work in browsers without them.
  */
 export function Header({ contact, projects }: { contact: string; projects: Project[] }) {
   const path = usePathname();
   const [open, setOpen] = useState(false);
-  const [stuck, setStuck] = useState(false);
-  const [away, setAway] = useState(false);
+  const [row, setRow] = useState<Row>("rest");
   const header = useRef<HTMLElement>(null);
-  const burger = useRef<HTMLButtonElement>(null);
+  /** The button that opened the menu, for Escape to go back to. */
+  const opener = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     let last = window.scrollY;
+    const top = header.current!;
     const onScroll = () => {
       // Safari scrolls past both ends and springs back, which is not you changing direction.
       const end = document.documentElement.scrollHeight - window.innerHeight;
       const y = Math.max(0, Math.min(window.scrollY, end));
-      setStuck(y > REST);
-      if (y > ROW && Math.abs(y - last) < JITTER) return;
-      setAway(y > ROW && y > last);
-      last = y;
+      const still = Math.abs(y - last) < JITTER;
+      const next = y > last ? "hidden" : "shown";
+      const above = parseFloat(getComputedStyle(top).getPropertyValue("--above"));
+      const { offsetHeight } = top;
+      setRow((now) => {
+        if (y <= above) return "rest";
+        if (now === "rest") return y < offsetHeight ? "rest" : "parked";
+        return still || (now === "parked" && next === "hidden") ? now : next;
+      });
+      if (!still) last = y;
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -55,7 +63,7 @@ export function Header({ contact, projects }: { contact: string; projects: Proje
     const onKey = ({ key }: KeyboardEvent) => {
       if (key !== "Escape") return;
       close();
-      burger.current?.focus();
+      opener.current?.focus();
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     document.addEventListener("focusin", onFocus);
@@ -68,23 +76,26 @@ export function Header({ contact, projects }: { contact: string; projects: Proje
   }, [open]);
 
   const here = (href: string) => (path === href ? "page" : undefined);
+  const toggle = (event: MouseEvent<HTMLButtonElement>) => {
+    opener.current = event.currentTarget;
+    setOpen(!open);
+  };
 
   return (
     <>
       <div className={cn(css.scrim, open && css.dim)} onClick={() => setOpen(false)} aria-hidden />
-      <header ref={header} className={cn(css.top, stuck && css.stuck, open ? css.open : away && css.away)}>
+      <header ref={header} className={cn(css.top, css[row], open && css.open)}>
         <div className={css.surface}>
           <Link href="/" className={cn(css.sign, hand.className)} onClick={() => setOpen(false)}>
             Pasha Barbashin
           </Link>
           <button
-            ref={burger}
             type="button"
             className={css.burger}
             aria-label="Menu"
             aria-expanded={open}
             aria-controls="menu"
-            onClick={() => setOpen(!open)}
+            onClick={toggle}
           >
             <i />
             <i />
@@ -101,29 +112,41 @@ export function Header({ contact, projects }: { contact: string; projects: Proje
               <Link href="/newsletter" aria-current={here("/newsletter") ?? (path.startsWith("/newsletter/") || undefined)}>
                 newsletter
               </Link>
-              {/* Phones only: on larger screens the homepage's list has room for these. */}
               <div className={css.fun}>
-                <span id="fun">fun projects</span>
-                <ul aria-labelledby="fun">
-                  {projects.map(({ name, href, years }) => (
-                    <li key={name}>
-                      {/* When it opens one of the years, that year is the one marked. */}
-                      <Link href={href} aria-current={years.some((year) => year.href === href) ? undefined : here(href)}>
-                        {name}
-                      </Link>
-                      {years.map((year) => (
-                        <Link
-                          key={year.href}
-                          href={year.href}
-                          aria-label={`${name} ${year.label}`}
-                          aria-current={here(year.href)}
-                        >
-                          {year.label}
+                {/* A heading on phones, where the menu is open already. */}
+                <span id="fun">fun</span>
+                <button
+                  type="button"
+                  aria-expanded={open}
+                  aria-controls="projects"
+                  data-here={projects.some(({ href, years }) => [href, ...years.map((year) => year.href)].includes(path)) || undefined}
+                  onClick={toggle}
+                >
+                  fun
+                  <i />
+                </button>
+                <div id="projects" className={css.projects}>
+                  <ul aria-labelledby="fun">
+                    {projects.map(({ name, href, years }) => (
+                      <li key={name}>
+                        {/* When it opens one of the years, that year is the one marked. */}
+                        <Link href={href} aria-current={years.some((year) => year.href === href) ? undefined : here(href)}>
+                          {name}
                         </Link>
-                      ))}
-                    </li>
-                  ))}
-                </ul>
+                        {years.map((year) => (
+                          <Link
+                            key={year.href}
+                            href={year.href}
+                            aria-label={`${name} ${year.label}`}
+                            aria-current={here(year.href)}
+                          >
+                            {year.label}
+                          </Link>
+                        ))}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
               <Link href={contact}>contact</Link>
             </nav>

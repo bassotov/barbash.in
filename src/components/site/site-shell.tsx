@@ -21,11 +21,9 @@ export function SiteShell({ opening, under, children }: Props) {
       {/* Safari colours its bars and the overscroll area from these, not from the wrapper. */}
       <style>{`:root,body{background-color:var(--paper)}:root{overscroll-behavior-y:none;scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}}`}</style>
       <div className={cn(css.site, !under && css.last)} data-opening={opening}>
-        <div className={cn(css.column, under && css.recede)}>
-          {/* The footer holds every way to reach me. Pages without one send you to the homepage's. */}
-          <Header contact={under ? "#contact" : "/#contact"} projects={Object.values(FUN)} />
-          {children}
-        </div>
+        {/* The footer holds every way to reach me. Pages without one send you to the homepage's. */}
+        <Header contact={under ? "#contact" : "/#contact"} projects={Object.values(FUN)} />
+        <div className={cn(css.column, under && css.recede)}>{children}</div>
       </div>
       {under}
       {/* The bottom of the page, where the subscribe field is. The footer is pinned there, so it can't be the target itself. */}

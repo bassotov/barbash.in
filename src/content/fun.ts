@@ -1,6 +1,6 @@
 import { PAGES } from "./profile";
 
-/** The fun projects and their years, oldest first: the switch on their pages, and the menu on phones. */
+/** The fun projects and their years, oldest first: the switch on their pages, and the header's menu. */
 export const FUN = {
   pullUps: {
     name: "Pull-Ups",

@@ -1,24 +1,111 @@
-/* Larger screens: one line, the signature and the nav. The boxes that make it a menu on phones are not there. */
+/* A row that comes back to the top of the screen as you scroll up, and leaves with the page when the footer comes. The
+   page dissolves under it: no line, and nothing shows through behind the name and the words. The menu folds out of the
+   row, which is why both are drawn on one surface. The surface lies over the page, so nothing below moves, and starts at
+   the very top, so an open menu has no gap over it: held, that part is above the screen. */
 .top {
-  /* The height of a nav link (its padding and one line), rounded up to a whole pixel. Everything below the header then
-     starts on one, which the pages' openings need to end still. Why: home.module.css. */
   --pad: 10px;
+  --glide: cubic-bezier(0.2, 0.7, 0.2, 1);
+  /* The row's height, and how far under it the page dissolves. */
+  --row: calc(1.5em + 2 * var(--pad) + 20px);
+  --melt: 24px;
+  position: relative;
+  /* Over the charts' tooltips (50). */
+  z-index: 60;
+  /* One nav link and 10px on both sides, rounded up to a whole pixel. Everything below the header then starts on one,
+     which the pages' openings need to end still. Why: home.module.css. The first line is for browsers without round(). */
+  height: calc(var(--above) + var(--row));
+  height: round(up, calc(var(--above) + var(--row)), 1px);
+  margin-bottom: -10px;
+  /* While the surface is away, clicks go to the page. */
+  pointer-events: none;
+}
+
+.surface {
+  position: absolute;
+  inset: 0 0 auto;
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: 16px;
-  height: round(up, calc(1.5em + 2 * var(--pad)), 1px);
+  min-height: 100%;
+  /* As wide as the screen, with its content on the column (site-shell.module.css). */
+  padding: calc(var(--above) + 10px) max(var(--side), calc(50% - 320px)) 10px;
+  pointer-events: auto;
+  transition:
+    transform 0.4s var(--glide),
+    background-color 0.15s,
+    box-shadow 0.3s,
+    border-radius 0.3s;
+}
+/* What the page dissolves into. No blur: whatever is bright under it would glow through, and browsers whose own bar is
+   see-through would show a second one on top. */
+.surface::after {
+  content: "";
+  position: absolute;
+  inset: 100% 0 auto;
+  height: var(--melt);
+  background: linear-gradient(
+    var(--paper),
+    color-mix(in srgb, var(--paper) 86%, transparent) 25%,
+    color-mix(in srgb, var(--paper) 50%, transparent) 50%,
+    color-mix(in srgb, var(--paper) 14%, transparent) 75%,
+    transparent
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
 }
 
-.surface,
-.fold {
-  display: contents;
+.parked,
+.shown,
+.hidden {
+  position: sticky;
+  top: calc(-1 * var(--above));
+}
+:is(.parked, .shown, .hidden) .surface {
+  background-color: var(--paper);
+}
+:is(.parked, .shown, .hidden):not(.open) .surface::after {
+  opacity: 1;
+}
+/* Not while somebody is in it, with the menu or with a keyboard. */
+:is(.parked, .hidden):not(.open, :has(:focus-visible)) .surface {
+  /* All of it, with what is under the row. */
+  transform: translateY(calc(-100% - var(--melt)));
+}
+/* It is out of sight already, and must not be seen leaving. */
+.parked:not(.open, :has(:focus-visible)) .surface,
+.parked .surface::after {
+  transition: none;
+}
+.open .surface {
+  border-radius: 0 0 28px 28px;
+  background-color: var(--paper);
+  box-shadow:
+    0 0 0 1px var(--edge),
+    0 24px 50px -24px var(--shade);
 }
 
-.scrim,
-.burger,
-.fun {
-  display: none;
+.scrim {
+  position: fixed;
+  /* Starts behind the row, not at the top of the screen: WebKit colours the browser's bar from what is pinned there, and
+     the bar stayed grey after the menu was gone. */
+  inset: 64px 0 0;
+  z-index: 55;
+  background: rgb(28 26 23 / 0.14);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  opacity: 0;
+  visibility: hidden;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    opacity 0.3s,
+    visibility 0.3s;
+}
+.dim {
+  opacity: 1;
+  visibility: visible;
 }
 
 .sign {
@@ -34,21 +121,150 @@
   -webkit-text-stroke: 0.25px currentColor;
 }
 
+.burger {
+  display: none;
+}
+
+.fold {
+  display: contents;
+}
+
 .nav {
+  --gap: 9px;
   display: flex;
-  margin-right: -9px;
+  align-items: flex-start;
+  margin-right: calc(-1 * var(--gap));
   color: var(--mid);
 }
 
-.nav > a {
-  padding: var(--pad) 9px;
+.nav > a,
+.fun > button {
+  padding: var(--pad) var(--gap);
   white-space: nowrap;
   transition: color 0.15s;
 }
 
 .nav > a:hover,
-.nav > a[aria-current] {
+.nav > a[aria-current],
+.fun > button:is(:hover, [data-here], [aria-expanded="true"]) {
   color: var(--ink);
+}
+
+.fun > button {
+  cursor: pointer;
+}
+.fun > button i {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin: 0 1px 3px 6px;
+  border: solid;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+  transition: transform 0.3s var(--glide);
+}
+.open .fun > button i {
+  transform: translateY(3px) rotate(225deg);
+}
+
+.fun li {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.fun li a {
+  padding: 9px 0;
+}
+.fun li a:first-child {
+  margin-right: auto;
+  padding-right: 24px;
+}
+.fun li a + a {
+  margin-left: 18px;
+  color: var(--mid);
+  font-variant-numeric: tabular-nums;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 5px;
+}
+/* The page you are on. */
+.top .fun li a[aria-current] {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--orange);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+
+/* Larger screens: the words stay in the row, and the projects fold out under theirs. */
+@media (min-width: 561px) {
+  .fun > span {
+    display: none;
+  }
+
+  /* Folds by its grid row. A browser that can't animate one just opens it. No wider than its word, so the other words
+     stay where they are: the list reaches past it, and is only cut at the bottom. */
+  .projects {
+    display: grid;
+    grid-template-rows: 0fr;
+    width: 0;
+    margin-left: var(--gap);
+    clip-path: inset(0 -320px);
+    visibility: hidden;
+    transition:
+      grid-template-rows 0.4s var(--glide),
+      visibility 0.4s;
+  }
+  .open .projects {
+    grid-template-rows: 1fr;
+    visibility: visible;
+  }
+  /* Ends where "contact" does, which is the end of the column. It is wider than the two words, so it starts before its
+     own. The numbers are its width and theirs. */
+  .projects ul {
+    width: 10.6em;
+    margin-left: calc(6.975em - 10.6em);
+    min-height: 0;
+    color: var(--ink);
+  }
+  .fun li:last-child {
+    margin-bottom: 14px;
+  }
+  .fun li {
+    opacity: 0;
+    transform: translateY(-8px);
+    transition:
+      opacity 0.15s,
+      transform 0.15s;
+  }
+  .open .fun li {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.35s 0.06s,
+      transform 0.45s var(--glide) 0.06s;
+  }
+  .open .fun li + li {
+    transition-delay: 0.1s;
+  }
+  .fun li a {
+    transition: color 0.15s;
+  }
+  .fun li a:first-child {
+    padding-right: 0;
+  }
+  .fun li a + a {
+    margin-left: 11px;
+  }
+  .fun li a + a:hover {
+    color: var(--ink);
+  }
+  .fun li a:first-child:not([aria-current]):hover {
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 5px;
+  }
 }
 
 /* Opening (the homepage: `opening` in site-shell.tsx), larger screens: the name is written in place, then the page comes
@@ -87,74 +303,20 @@
   }
 }
 
-/* Phones: a row that comes back to the top of the screen as you scroll up, and leaves with the page when the footer
-   comes. The menu folds out of the row, which is why both are drawn on one surface. The surface lies over the page, so
-   nothing below moves. */
+/* Phones: the whole nav folds out of the row. */
 @media (max-width: 560px) {
   .top {
-    position: sticky;
-    top: 0;
-    /* Over the charts' tooltips (50). */
-    z-index: 60;
-    display: block;
-    height: 64px;
-    margin: 0 -20px -7px;
-    /* While the surface is away, taps go to the page. */
-    pointer-events: none;
+    --row: 64px;
+    margin-bottom: -7px;
   }
 
   .surface {
-    position: absolute;
-    inset: 0 0 auto;
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     grid-template-rows: 64px auto;
     align-items: center;
-    padding: 0 20px;
-    pointer-events: auto;
-    background-color: color-mix(in srgb, var(--paper) 82%, transparent);
-    -webkit-backdrop-filter: blur(18px) saturate(1.5);
-    backdrop-filter: blur(18px) saturate(1.5);
-    transition:
-      transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
-      background-color 0.3s,
-      box-shadow 0.3s,
-      border-radius 0.3s;
-  }
-  .stuck .surface {
-    box-shadow: 0 1px 0 var(--edge);
-  }
-  /* Not while somebody is in it with a keyboard. */
-  .away:not(:has(:focus-visible)) .surface {
-    transform: translateY(-110%);
-  }
-  .open .surface {
-    border-radius: 0 0 28px 28px;
-    background-color: color-mix(in srgb, var(--paper) 94%, transparent);
-    box-shadow:
-      0 0 0 1px var(--edge),
-      0 24px 50px -24px var(--shade);
-  }
-
-  .scrim {
-    position: fixed;
-    inset: 0;
-    z-index: 55;
-    display: block;
-    background: rgb(28 26 23 / 0.14);
-    -webkit-backdrop-filter: blur(3px);
-    backdrop-filter: blur(3px);
-    opacity: 0;
-    visibility: hidden;
-    cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
-    transition:
-      opacity 0.3s,
-      visibility 0.3s;
-  }
-  .dim {
-    opacity: 1;
-    visibility: visible;
+    gap: 0;
+    padding: var(--above) var(--side) 0;
   }
 
   .sign {
@@ -180,7 +342,7 @@
     width: 20px;
     border-top: 1.5px solid;
     transform: translateY(-3.5px);
-    transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition: transform 0.3s var(--glide);
   }
   .burger i + i {
     transform: translateY(3.5px);
@@ -197,10 +359,10 @@
     grid-column: 1 / -1;
     display: grid;
     grid-template-rows: 0fr;
-    margin: 0 -20px;
+    margin: 0 calc(-1 * var(--side));
     visibility: hidden;
     transition:
-      grid-template-rows 0.4s cubic-bezier(0.2, 0.7, 0.2, 1),
+      grid-template-rows 0.4s var(--glide),
       visibility 0.4s;
   }
   .open .fold {
@@ -210,10 +372,11 @@
 
   .nav {
     flex-direction: column;
+    align-items: stretch;
     min-width: 0;
     min-height: 0;
     margin: 0;
-    padding: 0 20px;
+    padding: 0 var(--side);
     overflow: hidden;
     font-size: 20px;
     letter-spacing: -0.01em;
@@ -239,7 +402,7 @@
     transform: none;
     transition:
       opacity 0.35s var(--late),
-      transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) var(--late);
+      transform 0.45s var(--glide) var(--late);
   }
   .nav > :nth-child(1) {
     --late: 0.05s;
@@ -266,14 +429,11 @@
     padding: 9px 0;
   }
 
-  .fun {
-    display: block;
+  .fun > button {
+    display: none;
   }
   /* The branches of the homepage's list (home.module.css, .sub). */
   .fun li {
-    position: relative;
-    display: flex;
-    align-items: center;
     padding-left: 26px;
   }
   .fun li::before,
@@ -294,25 +454,7 @@
   .fun li:not(:last-child)::after {
     bottom: 0;
   }
-  .fun li a {
-    padding: 9px 0;
-  }
-  .fun li a:first-child {
-    margin-right: auto;
-    padding-right: 24px;
-  }
-  .fun li a + a {
-    margin-left: 18px;
-    color: var(--mid);
-    font-variant-numeric: tabular-nums;
-    text-decoration: underline;
-    text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
-    text-decoration-thickness: 1.5px;
-    text-underline-offset: 5px;
-  }
-  /* The page you are on. */
-  .top .nav a[aria-current] {
-    color: var(--ink);
+  .top .nav > a[aria-current] {
     text-decoration: underline;
     text-decoration-color: var(--orange);
     text-decoration-thickness: 2px;
@@ -332,22 +474,14 @@
   [data-opening] .burger {
     animation:
       arrive-blur 0.7s linear 2.1s backwards,
-      arrive-late 0.95s cubic-bezier(0.2, 0.7, 0.2, 1) 2.1s backwards;
-  }
-
-  /* Nothing to blur with: the row is paper, or the page would show through it. */
-  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-    .surface,
-    .open .surface {
-      background-color: var(--paper);
-    }
+      arrive-late 0.95s var(--glide) 2.1s backwards;
   }
 }
 
 /* A window too low for the whole menu: it scrolls. */
 @media (max-width: 560px) and (max-height: 440px) {
   .nav {
-    max-height: calc(100vh - 64px);
+    max-height: calc(100vh - 64px - var(--above));
     overflow-y: auto;
     overscroll-behavior: contain;
   }
@@ -378,9 +512,12 @@
     will-change: auto;
   }
   .top .surface,
+  .top .surface::after,
   .scrim,
   .top .fold,
   .top .burger i,
+  .top .fun > button i,
+  .top .projects,
   .top .nav > *,
   .top .fun li {
     transition: none;

@@ -8,6 +8,10 @@
 }
 
 .site {
+  /* The column, and the header's row over it (header.module.css). */
+  --side: 24px;
+  /* Over the row. The row brings another 10px of its own. */
+  --above: 42px;
   position: relative;
   z-index: 1;
   isolation: isolate;
@@ -51,7 +55,7 @@
 .column {
   max-width: 688px;
   margin: 0 auto;
-  padding: 52px 24px 56px;
+  padding: 0 var(--side) 56px;
 }
 
 /* The footer takes the focus: while it is uncovered, the rest of the page falls back, and returns as you scroll up.
@@ -90,9 +94,10 @@
     /* 17px on most iPhones, back to 15px on the smallest, where rows would start to wrap. */
     font-size: clamp(15px, 4.25vw, 17px);
     border-radius: 0 0 22px 22px;
+    --side: 20px;
+    --above: 17px;
   }
-  /* The row above the page brings another 7px of its own (header.module.css). */
   .column {
-    padding: 17px 20px 48px;
+    padding-bottom: 48px;
   }
 }

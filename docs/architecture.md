@@ -20,7 +20,7 @@ Deployed on Vercel at https://barbash.in. Repo: github.com/bassotov/page.
 ## Components (`src/components/`)
 
 - `site/scribble.tsx` — the looped pen-stroke divider, on the homepage and `/pull-ups`.
-- `site/` — `SiteShell`: paper background, header, and the page falling out of focus as the footer opens. Shared by every page except `/cv`. `header.tsx`: the signature and the nav (home, newsletter, contact: `#contact` scrolls to the footer, or to the homepage's on pages without one). Up to 560px it is a blurred row that hides on the way down and returns on the way up, and the nav, with the fun projects in it, folds out of it.
+- `site/` — `SiteShell`: paper background, header, and the page falling out of focus as the footer opens. Shared by every page except `/cv`. `header.tsx`: the signature and the nav (home, newsletter, contact: `#contact` scrolls to the footer, or to the homepage's on pages without one). It is a row that hides on the way down and returns on the way up. The fun projects fold out of it from their word in the nav; up to 560px the whole nav does, from a burger button.
 - `content/fun.ts` — the fun projects and their years, for the year switch and the phone menu. A new year goes here.
 - `home/` — the once-per-session opening, the list of other tools and the footer (`say-hi.tsx`).
 - `charts/` — vendored from the bklit registry (`npx shadcn@latest add @bklit/<name>`). Not linted, do not hand-edit.
