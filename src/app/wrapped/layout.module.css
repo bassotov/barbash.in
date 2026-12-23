@@ -1,0 +1,24 @@
+/* The years, and across from them the way to make a board of your own. */
+.top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.top > a {
+  /* Level with the years, and as easy to hit. */
+  padding: 8px 0 9px;
+  line-height: 1.4;
+  color: var(--mid);
+  text-decoration: underline var(--line) 1.5px;
+  text-underline-offset: 5px;
+  transition:
+    color 0.15s,
+    text-decoration-color 0.15s;
+}
+
+.top > a:hover {
+  color: var(--ink);
+  text-decoration-color: var(--orange);
+}

@@ -7,7 +7,7 @@ export const SITE = "https://barbash.in";
 export const NAME = "Pasha Barbashin";
 export const EMAIL = "pasha@barbash.in";
 /** Change it when the content changes. The sitemap and the structured data show it. */
-export const UPDATED = "2026-12-22";
+export const UPDATED = "2026-12-23";
 
 export const ABOUT =
   "Pasha Barbashin does AI strategy at BCG X in London and builds health and productivity apps, including Sōka and Brim.";
@@ -122,5 +122,11 @@ export const PAGES = {
     path: "/wrapped/2026",
     title: "2026 Wrapped",
     about: "Pasha Barbashin’s 2026 in numbers: 3,567 GitHub contributions, $1,161 earned by his own apps, four sets of ten pull-ups and a WHOOP age of 23.5 at 30.",
+  },
+  wrappedSkill: {
+    path: "/wrapped-skill",
+    title: "Make your own Wrapped",
+    about:
+      "A free, open-source skill by Pasha Barbashin for Claude, ChatGPT, Codex, Cursor and other AI agents. It asks about your year and makes one page of it, from your own numbers. Copy one prompt to start.",
   },
 };
