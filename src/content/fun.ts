@@ -30,7 +30,7 @@ export const FUN = {
   },
   /** Not in PAGES, so it stays out of the sitemap and llms.txt: it is a family card, and noindex. */
   papa: {
-    name: "Papa’s Birthday",
+    name: "Dad’s Birthday",
     href: "/papa",
     years: [],
     standalone: true,
