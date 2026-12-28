@@ -1,5 +1,5 @@
 // Refreshes the copy of the newsletter that a build falls back to when beehiiv is down. Run it with the key loaded:
-//   node --env-file=.env.local scripts/newsletter-snapshot.mjs
+//   agent-secrets run BEEHIIV_API_KEY -- node scripts/newsletter-snapshot.mjs
 import { writeFile } from "node:fs/promises";
 
 const POSTS_URL =
