@@ -1,11 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import fourByTen from "@/assets/previews/four-by-ten.webp";
 import workoutTimer from "@/assets/previews/workout-timer.webp";
 import wrapped from "@/assets/previews/wrapped-2026.webp";
 import css from "@/components/fun/board/board.module.css";
 import { Others } from "@/components/fun/board/others";
 import { Board2026 } from "@/components/fun/pull-ups/board-2026";
 import { Title } from "@/components/fun/pull-ups/title";
+import { VIDEO_2026 } from "@/components/fun/pull-ups/videos";
 import { JsonLd } from "@/components/site/json-ld";
 import { Scribble } from "@/components/site/scribble";
 import { PAGES, WORKOUT_TIMER } from "@/content/profile";
@@ -20,13 +20,7 @@ export default function PullUps2026Page() {
   return (
     <>
       <JsonLd data={articleGraph(PAGES.pullUps2026, "pull-ups-2026")} />
-      <Title
-        video="https://www.youtube.com/watch?v=cBPtueBNMIY"
-        label="From ten in a row to 10-10-10-10, the video on YouTube"
-        clip="/video/four-by-ten.mp4"
-        poster={fourByTen}
-        start="From ten in a row"
-      >
+      <Title video={VIDEO_2026} start="From ten in a row">
         to <span className="whitespace-nowrap">10-10-10-10</span>
       </Title>
       <p className={css.lede}>

@@ -1,4 +1,5 @@
-/* What only the pull-ups pages of one year need. The rest: board/board.module.css. */
+/* What only the pull-ups pages of one year need, and the links to the videos on all three. The rest:
+   board/board.module.css. */
 
 /* As far under the years as .heading is on /pull-ups. */
 .title {
@@ -6,23 +7,23 @@
   margin-top: 32px;
 }
 
-/* The button and the start of the title stay on one line. */
-.title h1 span {
+/* The button and the start of the text stay on one line. */
+.video span {
   white-space: nowrap;
 }
 
-.title h1 a {
+.video {
   text-decoration: underline transparent 2px;
   text-underline-offset: 6px;
   transition: text-decoration-color 0.15s;
 }
 
-.title h1 a:hover {
+.video:hover {
   text-decoration-color: var(--orange);
 }
 
 /* YouTube's button in our orange, as tall as the capitals beside it. */
-.title h1 svg {
+.video svg {
   display: inline-block;
   width: auto;
   height: 0.7em;
@@ -31,7 +32,7 @@
   fill: var(--orange);
 }
 
-.title h1 svg path + path {
+.video svg path + path {
   fill: var(--paper);
 }
 

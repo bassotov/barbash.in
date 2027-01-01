@@ -1,5 +1,24 @@
 /* What only /pull-ups needs, the page with both years. The rest: board/board.module.css. */
 
+/* The two videos, under the text. The clips go beside this row. */
+.videos {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 28px;
+  /* The links have 10px of their own above and below. */
+  margin-block: 8px -10px;
+  font-size: 17px;
+  letter-spacing: -0.01em;
+}
+
+/* Tall enough to tap. */
+.videos a {
+  display: block;
+  padding-block: 10px;
+  text-underline-offset: 4px;
+}
+
 .days {
   --chart-height: 216px;
 }
