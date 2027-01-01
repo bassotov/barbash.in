@@ -7,7 +7,7 @@ export const SITE = "https://barbash.in";
 export const NAME = "Pasha Barbashin";
 export const EMAIL = "pasha@barbash.in";
 /** Change it when the content changes. The sitemap and the structured data show it. */
-export const UPDATED = "2026-12-23";
+export const UPDATED = "2027-01-01";
 
 export const ABOUT =
   "Pasha Barbashin does AI strategy at BCG X in London and builds health and productivity apps, including Sōka and Brim.";

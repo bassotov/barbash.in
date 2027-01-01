@@ -1,12 +1,12 @@
-/* What only /pull-ups/2025 needs. The rest: board/board.module.css. */
+/* What only the pull-ups pages of one year need. The rest: board/board.module.css. */
 
-/* As far under the years as .heading is on the other two pages. */
+/* As far under the years as .heading is on /pull-ups. */
 .title {
   position: relative;
   margin-top: 32px;
 }
 
-/* The button and "From zero pull-ups" stay on one line. */
+/* The button and the start of the title stay on one line. */
 .title h1 span {
   white-space: nowrap;
 }
@@ -46,8 +46,9 @@
     top: -12px;
     left: calc(100% + 28px);
     display: block;
+    /* Its height is its own: one video is taller than the other. */
     width: 220px;
-    height: 330px;
+    height: auto;
     border-radius: 10px;
     background: var(--wash);
     box-shadow:

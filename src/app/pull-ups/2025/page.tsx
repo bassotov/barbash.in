@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import tenInARow from "@/assets/previews/ten-in-a-row.webp";
 import workoutTimer from "@/assets/previews/workout-timer.webp";
 import wrapped from "@/assets/previews/wrapped.webp";
 import css from "@/components/fun/board/board.module.css";
@@ -19,7 +20,15 @@ export default function PullUps2025Page() {
   return (
     <>
       <JsonLd data={articleGraph(PAGES.pullUps2025, "pull-ups-2025")} />
-      <Title video="https://www.youtube.com/watch?v=k2_vdUDCmJc" />
+      <Title
+        video="https://www.youtube.com/watch?v=k2_vdUDCmJc"
+        label="From zero pull-ups to ten in a row, the video on YouTube"
+        clip="/video/ten-in-a-row.mp4"
+        poster={tenInARow}
+        start="From zero pull-ups"
+      >
+        to ten in a row
+      </Title>
       <p className={css.lede}>
         In 2025 I defeated my nemesis. I learned how to do a straight pull-up. By December I did 10 in a row. Here’s the
         visual journey.

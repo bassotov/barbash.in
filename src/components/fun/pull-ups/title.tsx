@@ -1,12 +1,27 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import poster from "@/assets/previews/ten-in-a-row.webp";
+import type { StaticImageData } from "next/image";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 import board from "@/components/fun/board/board.module.css";
 import css from "./pull-ups.module.css";
 
-/** The title is the link to the video. Pointing at it plays the set of ten beside the page, where there is room. */
-export function Title({ video }: { video: string }) {
+type Props = {
+  /** The video on YouTube. */
+  video: string;
+  /** What a screen reader says for the link. */
+  label: string;
+  /** A silent cut of the video, in public/. */
+  clip: string;
+  /** The first frame of the clip. Its size is the clip's, twice what it is on the page. */
+  poster: StaticImageData;
+  /** The start of the title, kept on one line with the button. */
+  start: string;
+  /** The rest of it. */
+  children: ReactNode;
+};
+
+/** The title is the link to the video. Pointing at it plays the clip beside the page, where there is room. */
+export function Title({ video, label, clip: src, poster, start, children }: Props) {
   const clip = useRef<HTMLVideoElement>(null);
   const [shown, setShown] = useState(false);
 
@@ -40,7 +55,7 @@ export function Title({ video }: { video: string }) {
           href={video}
           target="_blank"
           rel="noreferrer"
-          aria-label="From zero pull-ups to ten in a row, the video on YouTube"
+          aria-label={label}
           onPointerEnter={show}
           onPointerLeave={hide}
           onFocus={(event) => event.currentTarget.matches(":focus-visible") && show()}
@@ -56,9 +71,9 @@ export function Title({ video }: { video: string }) {
               <path d="M27.4 3.1A3.5 3.5 0 0 0 24.9.6C22.7 0 14 0 14 0S5.3 0 3.1.6A3.5 3.5 0 0 0 .6 3.1C0 5.3 0 10 0 10s0 4.7.6 6.9a3.5 3.5 0 0 0 2.5 2.5C5.3 20 14 20 14 20s8.7 0 10.9-.6a3.5 3.5 0 0 0 2.5-2.5c.6-2.2.6-6.9.6-6.9s0-4.7-.6-6.9Z" />
               <path d="m11.2 14.3 7.3-4.3-7.3-4.3Z" />
             </svg>
-            From zero pull-ups
+            {start}
           </span>{" "}
-          to ten in a row
+          {children}
         </a>
       </h1>
       {/* Decorative: the link says where it goes. */}
@@ -66,10 +81,10 @@ export function Title({ video }: { video: string }) {
         ref={clip}
         className={css.clip}
         data-shown={shown || undefined}
-        src="/video/ten-in-a-row.mp4"
+        src={src}
         poster={poster.src}
-        width={220}
-        height={330}
+        width={poster.width / 2}
+        height={poster.height / 2}
         muted
         loop
         playsInline
